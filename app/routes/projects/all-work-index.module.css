@@ -84,7 +84,7 @@
 }
 
 @media (max-width: 350px) {
-  .card { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
+  .card { grid-template-columns: minmax(0, 1fr) 88px; gap: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

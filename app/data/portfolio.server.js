@@ -1,5 +1,9 @@
 import { featuredProjects, zhFeaturedProjects, projects, zhProjects } from './projects';
-import { getProjectIndexPreview, helmlineApprovalCrop } from './project-index-previews';
+import {
+  getProjectIndexPreview,
+  helmlineApprovalCrop,
+  helmlineRequestCrop,
+} from './project-index-previews';
 
 // An opening points to the original, numbered section. Keep those deep links stable
 // even when a detail from further down the page is also shown above the fold.
@@ -33,8 +37,7 @@ export function getHomeProjects(locale = 'en') {
       context: opening.context,
       image: opening.image,
       alt: opening.alt,
-      crop:
-        slug === 'helmline' ? { x: 12, y: 524, width: 1296, height: 894 } : opening.crop,
+      crop: slug === 'helmline' ? helmlineRequestCrop : opening.crop,
       laptop:
         modelAlt && cover
           ? {

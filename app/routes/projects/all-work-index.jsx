@@ -113,7 +113,7 @@ export function AllWorkIndex({ project, locale }) {
                         key={`${image.src}-${imageIndex}`}
                         image={image}
                         paired={item.preview.layout === 'pair'}
-                        loading={index < 2 ? 'eager' : 'lazy'}
+                        loading={index < 2 && imageIndex === 0 ? 'eager' : 'lazy'}
                       />
                     ))}
                   </div>

@@ -1,9 +1,6 @@
-import helmlineEn01 from '~/assets/helmline-screen-en-01.webp';
 import helmlineEn03 from '~/assets/helmline-screen-en-03.webp';
-import helmlineZh01 from '~/assets/helmline-screen-zh-01.webp';
 import helmlineZh03 from '~/assets/helmline-screen-zh-03.webp';
-import trekHome from '~/assets/trekassist-home-alert.jpg';
-import trekMap from '~/assets/trekassist-map-mammoth.jpg';
+import trekSettings from '~/assets/trekassist-settings.jpg';
 import porscheNavigation from '~/assets/porsche-prototype.jpg';
 import porscheHome from '~/assets/porsche-interface-home.jpg';
 import sayitRecording from '~/assets/sayit-popover-recording.png';
@@ -25,9 +22,9 @@ const focus = (src, width, height, alt, crop, note) => ({
   layout: 'single', images: [detail(src, width, height, alt, crop)], note,
 });
 
-const helmlineSessionCrop = { x: 48, y: 350, width: 1224, height: 970 };
+export const helmlineRequestCrop = { x: 12, y: 524, width: 1296, height: 894 };
 export const helmlineApprovalCrop = { x: 48, y: 350, width: 1224, height: 1060 };
-const trekCrop = { x: 0, y: 68, width: 800, height: 532 };
+const trekPowerCrop = { x: 355, y: 70, width: 445, height: 384 };
 const porscheNavigationCrop = { x: 125, y: 60, width: 875, height: 640 };
 const porscheHomeCrop = { x: 0, y: 60, width: 1000, height: 640 };
 const sayitRecordingCrop = { x: 24, y: 446, width: 578, height: 304 };
@@ -41,14 +38,8 @@ const lemonBrowseCrop = { x: 24, y: 143, width: 380, height: 663 };
 
 const previews = {
   helmline: {
-    en: pair([
-      detail(helmlineEn03, 1320, 2868, 'Helmline released action approval controls with fictional demo content', helmlineApprovalCrop),
-      detail(helmlineEn01, 1320, 2868, 'Helmline released session list with fictional demo content', helmlineSessionCrop),
-    ]),
-    zh: pair([
-      detail(helmlineZh03, 1320, 2868, 'Helmline 正式版操作审批控件，使用虚构演示内容', helmlineApprovalCrop),
-      detail(helmlineZh01, 1320, 2868, 'Helmline 正式版会话列表，使用虚构演示内容', helmlineSessionCrop),
-    ]),
+    en: focus(helmlineEn03, 1320, 2868, 'Helmline demo request with two ways to approve and one to deny', helmlineRequestCrop),
+    zh: focus(helmlineZh03, 1320, 2868, 'Helmline 演示请求中可以允许一次、允许本次会话或拒绝', helmlineRequestCrop),
   },
   shengjian: {
     en: single('/projects/shengjian/cover-v2-en.webp', 1600, 1000, 'Shengjian classroom review product cover with fictional lesson content'),
@@ -60,14 +51,8 @@ const previews = {
       `/projects/clipmori/cover-${locale}-640.webp 640w, /projects/clipmori/cover-${locale}-1120.webp 1120w, /projects/clipmori/cover-${locale}.webp 1672w`)],
   }])),
   trekassist: {
-    en: pair([
-      detail(trekHome, 800, 600, 'TrekAssist prototype showing a weather warning and map, tour, and safety task entries', trekCrop),
-      detail(trekMap, 800, 600, 'TrekAssist map prototype with weather warning and emergency controls', trekCrop),
-    ]),
-    zh: pair([
-      detail(trekHome, 800, 600, 'TrekAssist 原型中的天气提醒，以及地图、导览与安全任务入口', trekCrop),
-      detail(trekMap, 800, 600, 'TrekAssist 地图原型中的天气提醒与紧急求助控件', trekCrop),
-    ]),
+    en: focus(trekSettings, 800, 600, 'Low Power Mode at the bottom of Battery and Device Care', trekPowerCrop),
+    zh: focus(trekSettings, 800, 600, '“电池与设备维护”页面最下面的省电模式开关', trekPowerCrop),
   },
   'porsche-digital-interface': {
     en: pair([

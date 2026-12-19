@@ -29,7 +29,13 @@ async function renderDirectory(locale, query = '') {
     ...content,
     sections: content.sections.map(section => ({ ...section, items: section.items.map(item => ({
       ...item,
-      preview: { layout: 'single', images: [{ src: '/example.webp', width: 800, height: 600, alt: item.title }], note: 'Prototype · illustrative data' },
+      preview: {
+        layout: 'pair',
+        images: ['first', 'second'].map(key => ({
+          src: '/' + key + '.webp', width: 800, height: 600, alt: item.title,
+        })),
+        note: 'Prototype · illustrative data',
+      },
     })) })),
   };
   const handler = createStaticHandler([{ path, element: React.createElement(AllWorkIndex, { project, locale }) }]);
@@ -64,5 +70,7 @@ test('the directory exposes a no-JavaScript GET form and localized case and cont
     assert.match(html, new RegExp(`href="${prefix}/contact"`));
     assert.match(html, /role="status" aria-live="polite"/);
     assert.equal((html.match(/class="sourceNote"/g) ?? []).length, 10);
+    assert.equal((html.match(/src="\/first\.webp"[^>]*loading="eager"/g) ?? []).length, 2);
+    assert.equal((html.match(/src="\/second\.webp"[^>]*loading="lazy"/g) ?? []).length, 10);
   }
 });
