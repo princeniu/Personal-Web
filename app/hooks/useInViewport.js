@@ -10,7 +10,7 @@ export function useInViewport(
   const [isUnobserved, setIsUnobserved] = useState(false);
 
   useEffect(() => {
-    if (!elementRef?.current) return;
+    if (!elementRef?.current || typeof IntersectionObserver === 'undefined') return;
 
     const observer = new IntersectionObserver(([entry]) => {
       const { isIntersecting, target } = entry;

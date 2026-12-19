@@ -1,4 +1,10 @@
-import { featuredProjects, zhFeaturedProjects, projects, zhProjects } from './projects';
+import {
+  imageAssets,
+  featuredProjects,
+  zhFeaturedProjects,
+  projects,
+  zhProjects,
+} from './projects';
 import {
   getProjectIndexPreview,
   helmlineApprovalCrop,
@@ -20,13 +26,33 @@ function getOpening(project) {
   };
 }
 
-// Keep the catalogs and unneeded device textures out of the homepage payload.
+// Send only the images that appear on the device screens. The opening image
+// remains available independently of WebGL, including before hydration.
+function homeDevice(project, locale) {
+  const { modelType } = project.summary;
+  const screens = {
+    helmline:
+      locale === 'zh'
+        ? [imageAssets.helmlineScreenZh01, imageAssets.helmlineScreenZh03]
+        : [imageAssets.helmlineScreenEn01, imageAssets.helmlineScreenEn03],
+    trekassist: [imageAssets.trekassistHomeAlert],
+    'porsche-digital-interface': [imageAssets.porscheHome],
+    shengjian: [project.sections.find(section => section.type === 'hero-image')?.image],
+    'etongue-sensory-platform': [imageAssets.etongueEarlyPrototypePoster],
+  }[project.slug];
+
+  if (!screens?.every(image => image?.src)) return;
+  return {
+    type: modelType,
+    textures: screens.map(({ src, srcSet }) => ({ src, srcSet })),
+  };
+}
+
 export function getHomeProjects(locale = 'en') {
   const featured = locale === 'zh' ? zhFeaturedProjects : featuredProjects;
   return featured.map(project => {
     const { slug, path, summary } = project;
-    const { title, description, ctaLabel, modelAlt } = summary;
-    const cover = project.sections.find(section => section.type === 'hero-image')?.image;
+    const { title, description, ctaLabel } = summary;
     const opening = getOpening(project);
     return {
       slug,
@@ -38,13 +64,7 @@ export function getHomeProjects(locale = 'en') {
       image: opening.image,
       alt: opening.alt,
       crop: slug === 'helmline' ? helmlineRequestCrop : opening.crop,
-      laptop:
-        modelAlt && cover
-          ? {
-              texture: { src: cover.src },
-              alt: modelAlt,
-            }
-          : undefined,
+      device: homeDevice(project, locale),
     };
   });
 }

@@ -1,113 +1,152 @@
-.content {
-  position: relative;
-  max-width: var(--workWidth);
-  margin: auto;
+.summary {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 46%;
-  gap: clamp(32px, 5vw, 86px);
   align-items: center;
-  padding-block: clamp(var(--space3XL), 10svh, var(--space4XL));
-  border-top: 1px solid var(--workRule);
+  min-height: 84svh;
+  padding-block: var(--space2XL);
 
-  &::before {
-    content: '';
-    position: absolute;
-    inset: -1px auto auto 0;
-    width: 76px;
-    height: 7px;
-    background-color: var(--primary);
-    clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+  @media (--mediaTablet) {
+    min-height: auto;
+    padding-block: var(--space3XL);
   }
 
-  &[data-reverse='true'] {
-    grid-template-columns: 46% minmax(0, 1fr);
-
-    & .visual {
-      grid-area: 1 / 1;
-    }
-  }
-
-  @media (max-width: 880px) {
-    &, &[data-reverse='true'] {
-      grid-template-columns: 100%;
-      gap: var(--spaceXL);
-      padding-block: var(--space2XL) var(--space3XL);
-
-      & .visual {
-        grid-area: auto;
-      }
-    }
+  @media (--mediaMobile) {
+    padding-block: var(--space2XL) var(--space3XL);
   }
 }
 
-.context {
-  display: flex;
-  align-items: baseline;
-  gap: var(--spaceM);
-  color: var(--textLight);
-  font-size: var(--fontSizeBodyS);
-  line-height: 1.45;
+.content {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  gap: clamp(48px, 5vw, 80px);
+  align-items: center;
+  width: 100%;
+  max-width: var(--maxWidthL);
+  margin-inline: auto;
 
-  & span {
-    font-variant-numeric: tabular-nums;
-    color: var(--primaryText);
-    font-weight: var(--fontWeightMedium);
+  .summary[data-reverse='true'] & {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+  }
+
+  @media (--mediaTablet) {
+    &, .summary[data-reverse='true'] & {
+      grid-template-columns: 100%;
+      justify-items: center;
+      gap: var(--spaceXL);
+    }
   }
 }
 
 .details {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+
+  @media (--mediaTablet) {
+    width: min(100%, 480px);
+  }
+
   & h2 {
-    font-size: clamp(2rem, 3.4vw, 3.25rem);
-    letter-spacing: -.04em;
-    font-weight: var(--fontWeightMedium);
-    line-height: 1.12;
     color: var(--textTitle);
-    margin-block: 12px var(--spaceM);
+    font-size: var(--fontSizeH3);
+    font-weight: var(--fontWeightMedium);
+    letter-spacing: -.03em;
+    line-height: var(--lineHeightTitle);
+    margin-bottom: var(--spaceL);
     text-wrap: balance;
   }
+}
 
-  & a {
-    min-height: 44px;
-    margin-top: var(--spaceL);
-  }
-
-  @media (--mediaMobile) {
-    & h2 {
-      margin-block: var(--spaceM);
-    }
-
-    & a {
-      height: 46px;
-      margin-top: var(--spaceL);
-    }
-  }
+.index {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: var(--spaceM);
+  align-items: center;
+  color: var(--primaryText);
+  font-size: var(--fontSizeBodyS);
+  font-weight: var(--fontWeightMedium);
+  margin-bottom: var(--spaceXL);
 }
 
 .description {
   color: var(--textBody);
-  font-size: var(--fontSizeBodyL);
+  font-size: var(--fontSizeBodyM);
   line-height: var(--lineHeightBody);
-  max-width: 48ch;
-  text-wrap: pretty;
 }
 
-.visual {
-  display: block;
-  position: relative;
-  color: var(--textBody);
-  text-decoration: none;
-  width: 100%;
+.context {
+  border-top: 1px solid var(--workRule);
+  padding-top: var(--spaceM);
+  color: var(--textLight);
+  font-size: var(--fontSizeBodyS);
+  line-height: var(--lineHeightBody);
+  margin-block: var(--spaceL) var(--spaceXL);
+}
 
-  @media (--mediaUseMotion) {
-    transition: transform var(--durationM) var(--bezierFastoutSlowin);
+@media (--mediaUseMotion) {
+  .details :is(h2, .description, .context, .action, .index span) {
+    transition: opacity var(--durationXL) ease var(--appear),
+      transform var(--durationXL) var(--bezierFastoutSlowin) var(--appear);
+  }
 
-    &:hover {
-      transform: translateY(-4px);
+  /* Cancel even an entrance already in progress when tabbing into the case. */
+  .summary:focus-within .details > * {
+    transition: none;
+  }
+
+  .details h2 { --appear: var(--durationXS); }
+  .description { --appear: var(--durationM); }
+  .context { --appear: var(--durationL); }
+  .action { --appear: var(--durationXL); }
+  .index span { --appear: 1.1s; }
+
+  .summary[data-visible='false']:not(:focus-within) {
+    & :is(h2, .description, .context, .action, .index span) {
+      opacity: 0;
+      transform: translateY(var(--spaceL));
+      transition: none;
+    }
+
+    & .index span {
+      transform: translateX(calc(-1 * var(--spaceM)));
     }
   }
 }
 
-/* The static product capture stays in place until a device has actually rendered. */
+.visual {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.25;
+  text-decoration: none;
+  color: var(--textBody);
+
+  .summary[data-reverse='true'] & {
+    grid-area: 1 / 1;
+  }
+
+  &[data-device='phone'] {
+    aspect-ratio: 4 / 5;
+    width: min(100%, 62svh);
+    justify-self: center;
+  }
+
+  @media (--mediaTablet) {
+    grid-area: 1 / 1;
+    width: min(100%, 590px);
+
+    &[data-device='phone'] {
+      width: min(100%, 420px, 56svh);
+    }
+  }
+}
+
+.still {
+  width: 100%;
+  transition: opacity var(--durationS) ease;
+}
+
 .device {
   position: absolute;
   inset: 0;
@@ -115,14 +154,104 @@
 }
 
 .model {
-  width: 144%;
+  width: 154%;
   aspect-ratio: 1.2;
-  top: 50%;
-  left: 50%;
+  top: 55%;
+  left: 55%;
   transform: translate(-50%, -50%);
+
+  .summary[data-reverse='true'] & {
+    left: 45%;
+  }
+
+  @media (min-width: 1380px) {
+    width: 160%;
+    top: 54%;
+    left: 59%;
+
+    .summary[data-reverse='true'] & {
+      left: 41%;
+    }
+  }
+
+  @media (--mediaTablet) {
+    &, .summary[data-reverse='true'] & {
+      left: 50%;
+      width: 123%;
+      top: 56%;
+    }
+  }
+
+  .visual[data-device='phone'] & {
+    width: 108%;
+    aspect-ratio: 7 / 10;
+    left: 46%;
+    top: 50%;
+  }
 }
 
-.visual:has(.model[data-loaded='true'] canvas) > :first-child {
+.svg {
+  position: absolute;
+  width: 92%;
+  right: -14%;
+  bottom: -4%;
+  fill: var(--textTitle);
   opacity: 0;
-  transition: opacity var(--durationM);
+
+  .visual[data-device='phone'] & {
+    width: 100%;
+    right: 0;
+    bottom: 12%;
+  }
+
+  @media (--mediaTablet) {
+    right: 0;
+    width: 78%;
+    bottom: 4%;
+  }
+}
+
+/* Give the 3D entrance a clear stage. Bring the static image back if
+   loading stalls, the module fails, or the canvas loses its context. */
+.visual[data-enhance='true'] .still {
+  opacity: 0;
+  transition: none;
+}
+
+.visual:has(.device):not(:has(.model[data-loaded='true'] canvas)) .still {
+  opacity: 1;
+  transition: opacity var(--durationS) ease 2s;
+}
+
+.visual:has(.model):not(:has(canvas)) .still {
+  transition-delay: 0s;
+}
+
+.loader {
+  opacity: 0;
+  animation: waiting 1.4s ease .6s;
+}
+
+@keyframes waiting {
+  20%, 80% { opacity: 1; }
+}
+
+.device:has(.model[data-loaded='true']) .loader,
+.device:has(.model):not(:has(canvas)) .loader {
+  display: none;
+}
+
+.visual:has(.model[data-loaded='true'] canvas) {
+  & .svg {
+    opacity: 1;
+    transition: opacity 1.2s ease 1.1s;
+  }
+
+  &[data-device='phone'] .svg {
+    transition-delay: 800ms;
+  }
+
+  :global(body[data-theme='light']) & .svg {
+    opacity: .7;
+  }
 }

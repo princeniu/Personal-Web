@@ -159,7 +159,7 @@ import trekassistYellowstoneSignBgLarge from '~/assets/trekassist-yellowstone-si
 import trekassistYellowstoneSignBgPlaceholder from '~/assets/trekassist-yellowstone-sign-bg-placeholder.jpg';
 import trekassistYellowstoneSignBg from '~/assets/trekassist-yellowstone-sign-bg.jpg';
 
-const imageAssets = {
+export const imageAssets = {
   helmlineHistoryCoreEn: {
     src: helmlineHistoryCoreEn, srcSet: `${helmlineHistoryCoreEn} 1600w`, width: 1600, height: 1000,
   },

@@ -108,7 +108,8 @@ export const Model = ({
     const surface = canvas.current;
     const onContextLost = () => setWebglFailed(true);
     surface.addEventListener('webglcontextlost', onContextLost);
-    renderer.current.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Supersample the screen details even on a 1x display.
+    renderer.current.setPixelRatio(2);
     renderer.current.setSize(clientWidth, clientHeight);
     renderer.current.outputColorSpace = SRGBColorSpace;
 
@@ -304,7 +305,9 @@ export const Model = ({
     renderer.current.render(scene.current, camera.current);
   }, [blurShadow, rotationX, rotationY]);
 
-  // Handle mouse move animation
+  // The open keyboard swings farther out than the phones. Keep its
+  // leading edge clear of the adjacent case link.
+  const tilt = models[0]?.animation === ModelAnimationType.LaptopOpen ? 0.3 : 0.5;
   useEffect(() => {
     const onMouseMove = throttle(event => {
       const { innerWidth, innerHeight } = window;
@@ -314,8 +317,8 @@ export const Model = ({
         y: (event.clientY - innerHeight / 2) / innerHeight,
       };
 
-      rotationY.set(position.x / 2);
-      rotationX.set(position.y / 2);
+      rotationY.set(position.x * tilt);
+      rotationX.set(position.y * tilt);
     }, 100);
 
     if (isInViewport && !reduceMotion) {
@@ -325,7 +328,7 @@ export const Model = ({
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
     };
-  }, [isInViewport, reduceMotion, rotationX, rotationY]);
+  }, [isInViewport, reduceMotion, rotationX, rotationY, tilt]);
 
   // Handle window resize
   useEffect(() => {

@@ -33,17 +33,12 @@ export function Home() {
             locale={locale}
           />
         ))}
-        {/* Older links used the fifth slot for E-Tongue. Only show it at that anchor. */}
-        <div id="project-5" className={styles.formerProject}>
-          <a
-            id="project-5-title"
-            href={localizePath('/projects/etongue-sensory-platform', locale)}
-          >
-            {isZh ? '查看 E-Tongue 研究原型' : 'View the E-Tongue research prototype'} →
-          </a>
-        </div>
-        <div className={styles.allWork}>
+        <div className={styles.allWorkCta}>
+          <span className={styles.allWorkEyebrow}>
+            {isZh ? '查看完整作品集' : 'Explore the full portfolio'}
+          </span>
           <Button
+            className={styles.allWorkButton}
             href={localizePath('/projects/all-work', locale)}
             iconEnd="arrow-right"
             iconHoverShift
