@@ -1,7 +1,7 @@
 export const profileContent = {
   heading: 'Hi, I’m Prince.',
   description:
-    "I studied computer engineering at Purdue and now study human factors engineering at Tufts. I’m looking for product design, UX and human factors roles, especially on teams building AI products.\n\nI like working on the moments when software needs a decision from someone. At Porsche Asia Pacific, I mapped how a car should respond to a voice command. In Helmline, I designed the approval flow and wrote the SwiftUI code that enforces it.\n\nI’m happy to walk through the prototypes, the test findings or the implementation.",
+    "I studied computer engineering at Purdue and earned my master’s in human factors engineering at Tufts. I’m looking for product design, UX and human factors roles, especially on teams building AI products.\n\nI like working on the moments when software needs a decision from someone. At Porsche Asia Pacific, I mapped how a car should respond to a voice command. In Helmline, I designed the approval flow and wrote the SwiftUI code that enforces it.\n\nI’m happy to walk through the prototypes, the test findings or the implementation.",
   ctaLabel: 'Send me a message',
   resumeLabel: 'Download resume (PDF)',
 };

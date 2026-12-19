@@ -91,9 +91,9 @@ export function personSchema() {
     image: `${url}/social-image.png`,
     jobTitle: config.role,
     description:
-      'Product designer studying human factors at Tufts and building tools for people working with AI.',
-    affiliation: { '@type': 'EducationalOrganization', name: 'Tufts University' },
+      'Zhuo (Prince) Niu builds tools for people working with AI and holds an MS in Human Factors Engineering from Tufts University.',
     alumniOf: [
+      { '@type': 'EducationalOrganization', name: 'Tufts University' },
       { '@type': 'EducationalOrganization', name: 'Purdue University' },
     ],
     knowsAbout: [

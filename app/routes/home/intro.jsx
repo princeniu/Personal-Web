@@ -33,8 +33,8 @@ export function Intro({ locale }) {
         <div className={styles.about}>
           <p className={styles.positioning}>
             {zh
-              ? '我做产品设计，也写代码。我在塔夫茨大学读人因工程，关注人怎样使用和控制 AI。'
-              : 'I’m a product designer studying human factors at Tufts. I build tools that let people check and control what AI does.'}
+              ? '我做产品设计，也写代码，关注人怎样理解和控制 AI。我在塔夫茨大学读完了人因工程硕士。'
+              : 'I’m a product designer with an MS in human factors from Tufts. I build tools that let people check and control what AI does.'}
           </p>
           <nav
             className={styles.actions}
