@@ -34,3 +34,15 @@ export function validateContactFields(formData, content) {
     },
   };
 }
+
+// A 2xx response alone does not confirm delivery. Only display known text fields.
+export function contactResult(ok, payload, failedMessage) {
+  if (ok && payload?.success === true && !payload.errors) return { success: true };
+  const errors = {};
+  for (const key of ['email', 'message', 'form']) {
+    const error = payload?.errors?.[key];
+    if (typeof error === 'string' && error.trim()) errors[key] = error;
+  }
+  if (!Object.keys(errors).length) errors.form = failedMessage;
+  return { errors, values: payload?.values };
+}

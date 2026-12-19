@@ -162,3 +162,20 @@ test('missing or malformed hash targets exit without leaving pending work', () =
   assert.equal(harness.listeners.size, 0);
   assert.equal(harness.timers.size, 0);
 });
+
+test('pending contact fields protect the submitted text and become editable on retry', () => {
+  const { TextArea } = loadModule('app/components/input/text-area.jsx');
+  const { Input } = loadModule('app/components/input/input.jsx', {
+    '~/components/icon': { Icon: () => null },
+    './text-area': { TextArea },
+  });
+  for (const multiline of [false, true]) {
+    const render = sending => renderToStaticMarkup(React.createElement(Input, {
+      label: 'Draft', value: 'Unsent text', multiline, readOnly: sending, onChange() {},
+    }));
+    const tag = multiline ? 'textarea' : 'input';
+    assert.match(render(true), new RegExp('<' + tag + '[^>]*readonly=""', 'i'));
+    assert.doesNotMatch(render(false), /readonly/i);
+    assert.match(render(false), /Unsent text/);
+  }
+});

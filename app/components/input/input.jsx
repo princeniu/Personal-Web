@@ -1,8 +1,6 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
 import { Icon } from '~/components/icon';
-import { tokens } from '~/components/theme-provider/theme';
-import { Transition } from '~/components/transition';
-import { classes, cssProps, msToNum } from '~/utils/style';
+import { classes } from '~/utils/style';
 import { TextArea } from './text-area';
 import styles from './input.module.css';
 
@@ -15,8 +13,10 @@ export const Input = ({
   style,
   error,
   onBlur,
+  onInvalid,
   autoComplete,
   required,
+  readOnly,
   maxLength,
   type,
   onChange,
@@ -25,7 +25,6 @@ export const Input = ({
 }) => {
   const [focused, setFocused] = useState(false);
   const generatedId = useId();
-  const errorRef = useRef();
   const inputId = id || `${generatedId}input`;
   const labelId = `${inputId}-label`;
   const errorId = `${inputId}-error`;
@@ -60,6 +59,9 @@ export const Input = ({
           className={styles.input}
           id={inputId}
           aria-labelledby={labelId}
+          aria-invalid={!!error}
+          onInvalid={onInvalid}
+          placeholder=" "
           aria-describedby={error ? errorId : undefined}
           onFocus={() => setFocused(true)}
           onBlur={handleBlur}
@@ -67,31 +69,19 @@ export const Input = ({
           onChange={onChange}
           autoComplete={autoComplete}
           required={required}
+          readOnly={readOnly}
           maxLength={maxLength}
           type={type}
           name={name}
         />
         <div className={styles.underline} data-focused={focused} />
       </div>
-      <Transition unmount in={error} timeout={msToNum(tokens.base.durationM)}>
-        {({ visible, nodeRef }) => (
-          <div
-            ref={nodeRef}
-            className={styles.error}
-            data-visible={visible}
-            id={errorId}
-            role="alert"
-            style={cssProps({
-              height: visible ? errorRef.current?.getBoundingClientRect().height : 0,
-            })}
-          >
-            <div className={styles.errorMessage} ref={errorRef}>
-              <Icon icon="error" />
-              {error}
-            </div>
-          </div>
-        )}
-      </Transition>
+      {error && (
+        <div className={styles.errorMessage} id={errorId} role="alert">
+          <Icon icon="error" />
+          {error}
+        </div>
+      )}
     </div>
   );
 };

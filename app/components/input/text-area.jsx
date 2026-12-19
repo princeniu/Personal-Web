@@ -26,6 +26,7 @@ export const TextArea = ({
   const handleChange = event => {
     onChange(event);
 
+    if (!textareaDimensions) return;
     const { lineHeight, paddingHeight } = textareaDimensions;
     const previousRows = event.target.rows;
     event.target.rows = minRows;

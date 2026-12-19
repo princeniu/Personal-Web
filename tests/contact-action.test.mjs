@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { contactResult } from '../app/routes/contact/contact-validation.js';
 import { createContactAction } from '../app/routes/contact/contact-action.server.js';
 import { contactContent as enContact } from '../app/data/site-content.js';
 import { contactContent as zhContact } from '../app/data/content/zh/site-content.js';
@@ -140,4 +141,15 @@ test('the honeypot does not call the sender', async () => {
   const { run, sent } = setup();
   assert.equal((await run(request({ name: 'bot', email: 'reader@example.com', message: 'Hello' }))).status, 200);
   assert.equal(sent.length, 0);
+});
+
+test('only an explicit successful contact response confirms delivery', () => {
+  const fallback = 'Unable to confirm';
+  assert.deepEqual(contactResult(true, { success: true }, fallback), { success: true });
+  for (const payload of [null, {}, { success: 'true' }, { errors: {} }, { errors: { form: {} } }]) {
+    assert.equal(contactResult(true, payload, fallback).errors.form, fallback);
+  }
+  assert.equal(contactResult(false, { success: true }, fallback).errors.form, fallback);
+  const fields = { errors: { email: 'Invalid' }, values: { email: 'a@b' } };
+  assert.deepEqual(contactResult(false, fields, fallback), fields);
 });

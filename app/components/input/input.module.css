@@ -65,7 +65,8 @@
       transition: transform var(--durationM) var(--bezierFastoutSlowin);
     }
 
-    &[data-focused='true'] {
+    &[data-focused='true'],
+    .content:focus-within & {
       transform: scale3d(1, 1, 1);
     }
   }
@@ -86,25 +87,10 @@
     }
 
     &[data-filled='true'],
-    &[data-focused='true'] {
-      color: color-mix(in lab, var(--text) 54%, transparent);
+    &[data-focused='true'],
+    &:has(+ .input:is(:focus, :not(:placeholder-shown))) {
+      color: var(--textBody);
       transform: scale(0.8) translateY(calc(var(--spaceL) * -1));
-    }
-  }
-
-  .error {
-    transition-property: opacity;
-    transition-duration: var(--durationM);
-    transition-timing-function: var(--bezierFastoutSlowin);
-    height: var(--height);
-    opacity: 0;
-
-    @media (--mediaUseMotion) {
-      transition-property: height, opacity;
-    }
-
-    &[data-visible='true'] {
-      opacity: 1;
     }
   }
 
