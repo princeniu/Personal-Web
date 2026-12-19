@@ -2,11 +2,11 @@ export const allWorkProject = {
   "slug": "all-work",
   "title": "全部项目",
   "indexLayout": true,
-  "description": "我独立开发的产品、与工程团队合作的项目，以及做过可用性测试的原型。",
+  "description": "这里有我独立做的产品、实习时交给工程团队的设计，还有和同学一起测试的原型。",
   "roles": [],
   "summary": {
     "title": "全部项目",
-    "description": "覆盖 UX、人因工程与软件实现的产品、实习工作和研究原型。",
+    "description": "这里有我独立做的产品、实习时交给工程团队的设计，还有和同学一起测试的原型。",
     "modelType": "laptop",
     "modelAlt": "额外作品集项目概览"
   },
@@ -22,8 +22,8 @@ export const allWorkProject = {
           "timeframe": "2026 年 9 月",
           "context": "个人产品",
           "status": "Web 应用 · 仅限受邀用户",
-          "description": "我把声间的回听起点放在疑问标记前 10 秒，方便对照双语原文和课件。",
-          "evidence": "一段 51 分 56 秒的真实录音完成了云端归档。",
+          "description": "我把课堂上的疑问标在录音里。哪怕译文后来重新分了段，点开标记，听到的还是当时那段话。",
+          "evidence": "邀请制 Web 应用 · 一段 51 分 56 秒的真实录音已完成云端归档",
           "href": "/zh/projects/shengjian"
         },
         {
@@ -33,8 +33,8 @@ export const allWorkProject = {
           "timeframe": "2026 年 9 月",
           "context": "个人产品",
           "status": "macOS 早期版本",
-          "description": "我做了一个 Mac 剪贴板工具。粘贴之前可以先查找、看全文，再选格式。",
-          "evidence": "早期版本有真机检查记录，安装包已签名并通过公证。",
+          "description": "在 Mac 上找回以前复制的文字，按空格看全文，再决定怎么贴。",
+          "evidence": "9 月的早期版有真机检查记录，安装包已签名并公证。",
           "href": "/zh/projects/clipmori"
         },
         {
@@ -44,8 +44,8 @@ export const allWorkProject = {
           "timeframe": "2026 年",
           "context": "个人产品",
           "status": "iOS · App Store 1.0 版",
-          "description": "我把拒绝请求做成了一步。允许 AI 智能体执行操作前，无论授权一次还是整个会话，都要先验证身份。",
-          "evidence": "我在 iPhone 真机上测试，随后发布了 1.0 版。",
+          "description": "电脑上的 AI 智能体想执行操作，我在 iPhone 上可以只允许一次、允许整个会话，或直接拒绝。",
+          "evidence": "独立开发 · 1.0 版已在 App Store 发布",
           "href": "/zh/projects/helmline"
         },
         {
@@ -55,8 +55,8 @@ export const allWorkProject = {
           "timeframe": "2026 年 3–4 月",
           "context": "个人产品",
           "status": "macOS 公开版本 · v1.0.5",
-          "description": "我设计了快捷键听写，录音时不用离开正在写作的窗口。",
-          "evidence": "签名发布的 macOS 版本支持用 Whisper 在本机转写。",
+          "description": "我把听写放进 Mac 菜单栏，手不用离开键盘就能开始和停止录音。",
+          "evidence": "v1.0.5 已签名并公证。Whisper 模型下载后可以离线转写。",
           "href": "/zh/projects/sayit"
         },
         {
@@ -66,8 +66,8 @@ export const allWorkProject = {
           "timeframe": "2026 年 5 月至今",
           "context": "个人系统",
           "status": "运行中 · 公开 Starter Vault",
-          "description": "我把项目决定和来源连起来，情况变化时能回到原文复核。",
-          "evidence": "公开的 Starter Vault 包含复核模板和链接检查。",
+          "description": "一个项目改过几次主意，接着做时该听哪一版？我把当前决定和依据放进同一页。",
+          "evidence": "我把复核模板和链接检查工具整理成了公开的 Starter Vault。",
           "href": "/zh/projects/knowledgeos"
         },
         {
@@ -77,8 +77,8 @@ export const allWorkProject = {
           "timeframe": "2025 年 9–12 月",
           "context": "Tufts",
           "status": "团队研究原型",
-          "description": "我和团队一起测试黄石公园的电子墨水屏导览器，改了省电设置的入口。",
-          "evidence": "9 人里有 7 人在开启省电模式时出过错。修改后的布局暂无复测结果。",
+          "description": "我参与测试了黄石公园导览器。屏幕能显示还剩多少电，游客该去哪里开省电模式？",
+          "evidence": "9 人中有 7 人在这项任务上出过错。改过的入口还没复测。",
           "href": "/zh/projects/trekassist"
         },
         {
@@ -88,8 +88,8 @@ export const allWorkProject = {
           "timeframe": "2024 年 6–9 月",
           "context": "Porsche Asia Pacific 实习",
           "status": "车载导航原型",
-          "description": "我梳理了司机发出语音指令后，车机从确认到出错重试的反馈。",
-          "evidence": "我向工程团队交付了 4 套交互流程和至少 12 份组件规范。",
+          "description": "在保时捷亚太实习时，我把语音指令、屏幕反馈和没听清时的重试路径画在同一张流程图上。",
+          "evidence": "交付 4 套交互流程和至少 12 份高保真组件规范",
           "href": "/zh/projects/porsche-digital-interface"
         },
         {
@@ -99,8 +99,8 @@ export const allWorkProject = {
           "timeframe": "2024 年 9–12 月",
           "context": "软硬件项目",
           "status": "iOS 和 Android 可运行原型",
-          "description": "我把读数和提醒分开处理。短暂前倾会改变读数，但不会触发提醒。",
-          "evidence": "iOS 和 Android 客户端都实现了蓝牙传感器配对和重连。",
+          "description": "俯身拿东西和一直弓着背，单看一秒很难分清。我给蓝牙坐姿传感器做的应用会等一等再提醒。",
+          "evidence": "iOS 和 Android 原型 · 蓝牙配对、断线重连和延迟提醒",
           "href": "/zh/projects/posture-checker"
         },
         {
@@ -110,8 +110,8 @@ export const allWorkProject = {
           "timeframe": "2025 年",
           "context": "Human Factor Product Design",
           "status": "早期决策支持原型",
-          "description": "我参与设计了两套界面，评审员填写问卷，食品研发人员对照仪器读数和品尝结果。",
-          "evidence": "3 位评审员试填问卷，帮我们发现了评分尺度不一致的问题。",
+          "description": "我和团队把品尝和分析分成两套界面，评审员填写问卷，食品研发人员查看结果。",
+          "evidence": "3 位评审员试填了问卷。研发端的建议仍是演示。",
           "href": "/zh/projects/etongue-sensory-platform"
         },
         {
@@ -121,8 +121,8 @@ export const allWorkProject = {
           "timeframe": "2024 年",
           "context": "Google UX Design Certificate capstone",
           "status": "响应式 UX 原型",
-          "description": "我为手机和桌面设计了餐厅预订流程，再观察参与者怎样使用。",
-          "evidence": "我根据找菜品、订位和查看订单时遇到的问题，调整了导航和确认界面。",
+          "description": "我在餐厅详情页留了改人数和时间的地方，又根据任务测试调整了订位进度提示。",
+          "evidence": "Google UX 设计证书结课原型 · Figma",
           "href": "/zh/projects/little-lemon"
         }
       ]

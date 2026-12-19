@@ -2,7 +2,7 @@ export const etongueProject = {
   slug: 'etongue-sensory-platform',
   title: 'E-Tongue Sensory Decision Support Platform',
   description:
-    '我在团队里参与用户研究和界面设计，把电子舌读数与人的品尝结果放在一起比较。3 位评审员试填问卷时，我们发现不同问题里的评分尺度不一致。',
+    '我参与设计了一份品尝问卷和一套研发看板，把人的品尝结果和电子舌的读数放在一起。3 位评审员试填问卷时，我们发现有些题的评分尺度前后不一致。',
   roles: [
     'UX Researcher + UI Designer',
     'Human Factor Product Design',
@@ -11,19 +11,22 @@ export const etongueProject = {
     '可用性测试',
   ],
   opening: {
-    focus: { x: 0.66, y: 0.38 },
+    focus: {
+      x: 0.66,
+      y: 0.38,
+    },
     context: '课程团队项目 · 研究原型',
     section: 9,
     slide: 1,
     jump: 12,
     action: '评审员实际测试了什么',
     caption:
-      '图里是食品研发人员的界面，分数、建议和节省金额都是示例。我们实际测试的是评审员问卷。',
+      '这是研发看板，60 分、配方建议和节省金额都是示例。我们请评审员测试的是另一端的品尝问卷。',
   },
   summary: {
     title: 'E-Tongue Sensory Platform',
     description:
-      '我参与设计了问卷和分析两套界面。3 位评审员试填问卷，帮我们发现了量表不一致的问题。',
+      '我参与设计了品尝问卷和研发看板。3 位评审员试填后，我们发现，换一道题，评分尺度也可能跟着变。',
     ctaLabel: '查看研究过程',
     modelType: 'laptop',
   },
@@ -31,9 +34,9 @@ export const etongueProject = {
     {
       anchor: 1,
       type: 'text',
-      heading: '同一份评分，两种任务',
+      heading: '一口尝下来，怎么记？',
       body: [
-        '评审员得用一致的尺度描述味道。研发人员想知道，人尝出来的结果和仪器测出来的结果哪里不同。我和团队把这两种任务拆成了两套界面。',
+        '觉得甜，和喜欢这个甜度，是两件事。评审员要分别记录味道有多强、自己有多喜欢。食品研发人员拿到这些回答，还要看同一样品的仪器读数。我和团队给这两种任务各做了一个界面。',
       ],
     },
     {
@@ -48,39 +51,47 @@ export const etongueProject = {
     {
       anchor: 12,
       type: 'metrics',
-      heading: '3 位评审员实际试了什么',
+      heading: '问卷里的尺度变了',
       body: [
-        '团队观察了评审员完成 3 项问卷任务的过程，请他们边填边说出想法。遇到陌生词时，题目里的解释能帮上忙。但有些题目的量表前后不一致，描述情绪的选项也容易混淆。',
-        '我们把统一量表、改清选项和显示填写进度列为接下来要改的地方。手头没有修改后的复测数据，也没有验证研发端的推荐结果。',
+        '团队请评审员边填边说出自己的想法。遇到陌生的感官术语，题目旁边的解释帮上了忙。麻烦出在换题的时候，前一题熟悉的打分方式，下一题不一定适用。',
       ],
       metrics: [
         {
           value: '3',
-          label: '参与测试的评审员',
+          label: '参与试填的评审员',
         },
         {
           value: '19–60',
-          label: '参与者年龄范围',
+          label: '参与者年龄',
         },
         {
           value: '3',
-          label: '观察的核心问卷任务',
+          label: '问卷任务',
         },
       ],
       evidence: [
         {
-          label: '术语支持',
-          value: '参与者认为流程内定义很有帮助，尤其是在感官术语陌生或技术性较强时。',
+          label: '量表',
+          value: '有些题目用了不同的评分尺度，评审员得重新判断怎么打分。',
         },
         {
-          label: '量表清晰度',
-          value: '不一致的评分格式和不清晰的情绪反应标签造成困惑，并成为迭代重点。',
+          label: '选项',
+          value: '描述品尝感受的几个情绪选项很难区分。',
         },
         {
-          label: '工作流预期',
-          value: '测试暴露出用户期待更清晰起始状态、更强进度提示和更一致交互模式的地方。',
+          label: '进度',
+          value: '评审员需要更清楚的起点，也想知道已经填到哪一步。',
         },
       ],
+    },
+    {
+      anchor: 8,
+      type: 'text',
+      heading: '一份评分里有什么',
+      body: [
+        '评审员要选择属性，评价味道的强弱、喜好程度和感受。研发人员可以把这些回答和同一样品的仪器读数对照起来。',
+      ],
+      detail: true,
     },
     {
       anchor: 2,
@@ -88,17 +99,6 @@ export const etongueProject = {
       heading: '课程任务',
       body: [
         '在人因产品设计课上，我们研究食品研发人员怎样结合仪器读数和经过部分训练的评审员反馈，比较不同样品。',
-      ],
-      detail: true,
-    },
-    {
-      anchor: 3,
-      type: 'image-text',
-      image: 'etongueDeviceContext',
-      heading: '仪器测量的是什么',
-      alt: '作为领域参考的商用 E-Tongue 味觉感测仪器',
-      body: [
-        '电子舌用探针测量处理过的样品。原型把测试条件和读数放在一起，方便读者判断两次测量能不能直接比较。',
       ],
       detail: true,
     },
@@ -129,32 +129,24 @@ export const etongueProject = {
     {
       anchor: 4,
       type: 'text',
-      heading: '人和仪器的结果不一致时',
+      heading: '一条配方建议，依据在哪里？',
       body: [
-        '在研发端，两种来源的结果并排显示。看到调整配方的建议，研发人员可以先查是哪几项指标促成了这条建议。',
+        '在研发看板里，我们把建议、样品信息和测量结果放在一起。看到一条调整配方的建议，研发人员还能往下看，判断哪些数据值得再查。',
       ],
     },
     {
       anchor: 9,
       type: 'gallery',
-      heading: '从味觉图谱到修改建议',
+      heading: '两列条形图，测的是两件事',
       images: ['etongueTasteProfile', 'etongueIssfScore'],
       body: [
-        '第一张图保留仪器输出的九个维度和测试条件。第二张给出修改建议，也可以对照仪器和评审员的结果。置信度、风险和节省金额都是示例。',
+        '第一张图保留了仪器的九个测量维度和测试条件。翻到第二张，紫色一列是电子舌测到的酸味、苦味等，蓝色一列是评审员给口感打的分，比如有多顺滑。两列不能逐行比高低。',
+        '60 分、调整建议、置信度、风险和节省金额都是演示用的。',
       ],
       imageAlts: [
         '九轴味觉图谱和仪器测量条件',
-        '“调整”建议示例，旁边可以比较仪器和评审员的感官数据',
+        '食品研发看板示例，紫色为电子舌味觉数据，蓝色为评审员的质地评分',
       ],
-    },
-    {
-      anchor: 8,
-      type: 'text',
-      heading: '一份评分里有什么',
-      body: [
-        '评审员要选择属性，评价味道的强弱、喜好程度和感受。研发人员可以把这些回答和同一样品的仪器读数对照起来。',
-      ],
-      detail: true,
     },
     {
       anchor: 5,
@@ -168,6 +160,28 @@ export const etongueProject = {
       detail: true,
     },
     {
+      anchor: 3,
+      type: 'image-text',
+      image: 'etongueDeviceContext',
+      heading: '仪器测量的是什么',
+      alt: '作为领域参考的商用 E-Tongue 味觉感测仪器',
+      body: [
+        '电子舌用探针测量处理过的样品。原型把测试条件和读数放在一起，方便读者判断两次测量能不能直接比较。',
+      ],
+      detail: true,
+    },
+    {
+      anchor: 11,
+      type: 'image-text',
+      image: 'etongueSensorCloseup',
+      heading: '为什么要保留测试条件',
+      alt: 'E-Tongue 传感器探针特写，用作感测工作流设计语境',
+      body: [
+        '样品制备、校准和重复测量都会影响读数的解释。图里的探针是做界面时参考的设备。',
+      ],
+      detail: true,
+    },
+    {
       anchor: 10,
       type: 'gallery',
       heading: '研究原型的四个界面',
@@ -177,7 +191,9 @@ export const etongueProject = {
         'etonguePrototypeFinalDecision',
         'etonguePrototypeConfigureProducts',
       ],
-      body: ['测量和分析页之后是建议页。样品和评审员名单可以单独配置。各页数字均为演示数据。'],
+      body: [
+        '测量和分析页之后是建议页。样品和评审员名单可以单独配置。各页数字均为演示数据。',
+      ],
       imageAlts: [
         '配置仪器测试',
         '对照仪器和评审员的结果',
@@ -186,21 +202,13 @@ export const etongueProject = {
       ],
     },
     {
-      anchor: 11,
-      type: 'image-text',
-      image: 'etongueSensorCloseup',
-      heading: '为什么要保留测试条件',
-      alt: 'E-Tongue 传感器探针特写，用作感测工作流设计语境',
-      body: ['样品制备、校准和重复测量都会影响读数的解释。图里的探针是做界面时参考的设备。'],
-      detail: true,
-    },
-    {
       anchor: 13,
       type: 'outcome',
       image: 'etongueSensorCloseup',
-      heading: '这次测试能回答什么',
+      heading: '问卷试过了，研发看板呢？',
       body: [
-        '问卷测试给了我们修改量表的理由。至于比较界面能不能帮助研发人员做决定，还需要请真正做这项工作的人来试。',
+        '3 位评审员试填后，我们把统一量表、改清选项和显示填写进度列为下一步。改完效果如何，还没有复测数据。',
+        '至于看完这张图要不要改配方，得请做食品研发的人拿着样品和数据来试。',
       ],
     },
   ],

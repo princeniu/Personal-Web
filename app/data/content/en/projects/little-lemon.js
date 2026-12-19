@@ -7,7 +7,7 @@ export const littleLemonProject = {
   summary: {
     title: 'Little Lemon',
     description:
-      'A restaurant booking prototype for my Google UX Design Certificate capstone. I tested how people found a dish, reserved a table and checked their order.',
+      'A restaurant looks good. Can it seat four tonight? My course prototype lets diners adjust the party size and time on the restaurant page.',
     modelType: 'phone',
     modelAlt: 'Little Lemon restaurant app screens shown on phones',
     quickFacts: [
@@ -34,27 +34,69 @@ export const littleLemonProject = {
       type: 'hero-image',
       image: 'littleLemonHero',
       alt: 'Little Lemon restaurant list with filters for party size, date, time and location',
+      anchor: 1,
+    },
+    {
+      type: 'gallery',
+      heading: 'Do I have a table yet?',
+      images: ['littleLemonHero', 'littleLemonDetails'],
+      imageAlts: [
+        'Restaurant list with date, time, location and party-size filters',
+        'Restaurant details with a party-size selector and an availability button',
+      ],
+      body: [
+        'On the first screen you can filter by party size, date, time and location. If a friend joins at the last minute, you can change the head count on the restaurant page in the second screen.',
+        'After choosing a party size and time, you can tap “View Full Availability” to check for openings. The restaurant hasn’t held a table for you yet.',
+      ],
+      anchor: 6,
     },
     {
       type: 'text',
-      heading: 'A neighborhood restaurant brief',
+      heading: 'What belongs above the photos?',
       body: [
-        'The course brief was for a neighborhood Mediterranean restaurant. I explored how diners might compare places, choose one and reserve a table. The two screens here are from the mobile prototype.',
+        'In interviews and a review of booking tools I looked at what diners needed to know before choosing a place. Could they scan the menu on a phone? Would the restaurant fit their party and plans? I put filters above the photos and kept size, date and time within reach on the detail page.',
       ],
+      anchor: 5,
     },
     {
       type: 'text',
-      heading: 'What needs to fit on a phone?',
+      heading: 'Watching for a pause or a step back',
       body: [
-        'I had to leave room for the food and the space itself while keeping the menu, reservations and ordering within reach. The smallest screen forced a choice about what should come before the photos.',
+        'I asked participants to find a dish, reserve a table and review an order. I watched for pauses and unexpected trips back to the previous screen. Afterwards I revised the progress cues during booking and made the menu categories easier to spot on a phone.',
       ],
+      anchor: 7,
+    },
+    {
+      type: 'text',
+      heading: 'Why the screen says American Prime',
+      body: [
+        'Little Lemon is the name of the course project. The brief called for a neighborhood Mediterranean restaurant. American Prime is the example listing in the mobile prototype.',
+      ],
+      anchor: 2,
+      detail: true,
+    },
+    {
+      type: 'text',
+      heading: 'Making room for the food',
+      body: [
+        'Food and interior photos still matter when choosing a place. I had to make room for both while keeping the menu, reservations and ordering within reach.',
+      ],
+      anchor: 3,
+      detail: true,
+    },
+    {
+      type: 'text',
+      heading: 'Moving to a larger screen',
+      body: [
+        'I used the extra desktop space for imagery and kept the main actions in the same order. I specified type sizes, contrast, keyboard focus and tap targets alongside the color palette.',
+      ],
+      anchor: 8,
+      detail: true,
     },
     {
       type: 'timeline',
-      heading: 'How I approached the brief',
-      body: [
-        'I moved from interviews to sketches and a Figma prototype. Tasks that caused hesitation went back into the next round of design.',
-      ],
+      heading: 'From interviews to a Figma prototype',
+      body: [],
       items: [
         {
           title: 'Interviews',
@@ -78,50 +120,18 @@ export const littleLemonProject = {
             'Revisited the menu and booking steps after watching people use them.',
         },
       ],
-    },
-    {
-      type: 'text',
-      heading: 'What diners needed first',
-      body: [
-        'In early interviews and a review of other booking experiences, I looked for the information people needed before committing. Could they scan the menu without scrolling sideways? Could they see whether a restaurant fit their party and plans?',
-        'I put the filters above the restaurant photos and kept party size, date and time on the detail screen.',
-      ],
-    },
-    {
-      type: 'gallery',
-      heading: 'From choosing a restaurant to checking for a table',
-      images: ['littleLemonHero', 'littleLemonDetails'],
-      imageAlts: [
-        'Restaurant list with date, time, location and party-size filters',
-        'Restaurant details with a party-size selector and an availability button',
-      ],
-      body: [
-        'On the first screen, diners can narrow the list by size, date, time or location. On the second, they can adjust their plans before checking availability. The pictures stop before confirmation.',
-      ],
-    },
-    {
-      type: 'text',
-      heading: 'When does the booking feel finished?',
-      body: [
-        'I asked participants to find a dish, make a reservation and review an order. I watched for pauses and unexpected trips back to the previous screen.',
-        'I revised the progress cues during booking and made the menu categories easier to spot on a phone. The confirmation also needed a clearer ending so diners could tell when they were done.',
-      ],
-    },
-    {
-      type: 'text',
-      heading: 'Designing for different screens',
-      body: [
-        'I specified type sizes, contrast, keyboard focus and tap targets alongside the color palette. I kept the main actions in the same order across layouts. The desktop version had more room for imagery.',
-      ],
+      anchor: 4,
+      detail: true,
     },
     {
       type: 'outcome',
       image: 'knowledgeosReflectionBg',
       backgroundOverlayOpacity: 0.72,
-      heading: 'What I’d check next',
+      heading: 'When would you tell a friend the table is booked?',
       body: [
-        '“View Full Availability” only promises to show times. I’d want to check whether diners can tell the difference between choosing a time and having a confirmed table. The screens here only show the first part of that journey.',
+        'I’d pause after someone chooses a time and ask what they’d tell a friend about the reservation. These two screens stop at checking availability. I still need to test when diners think the restaurant has confirmed a table.',
       ],
+      anchor: 9,
     },
   ],
 };

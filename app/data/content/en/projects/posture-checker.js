@@ -17,7 +17,7 @@ export const postureProject = {
   summary: {
     title: 'Posture Checker',
     description:
-      'I connected a Bluetooth posture sensor to a mobile app and separated the live reading from the decision to send a reminder.',
+      'My app reads a Bluetooth posture sensor once a second. I let people choose how long to wait before the phone interrupts.',
     modelType: 'phone',
     modelAlt: 'Posture Checker app screens shown on phones',
   },
@@ -26,26 +26,93 @@ export const postureProject = {
       type: 'hero-image',
       image: 'postureApp',
       alt: 'Posture Checker dashboard with Bluetooth status and a live posture indicator',
+      anchor: 1,
     },
     {
       type: 'text',
-      heading: 'Keeping the phone on the desk',
+      heading: 'I wanted to leave my phone on the desk',
       body: [
-        'I spend most of my day at a desk. A phone sensor only works for this task if the phone moves with my back. A camera would tie me to a particular seat. A small wearable could take the readings while my phone stayed on the desk.',
+        'I spend much of the day at a desk. To measure my posture with the phone’s own sensor, I’d have to make it move with my back. A camera would tie me to one spot. A small wearable lets me leave the phone where it is.',
       ],
+      anchor: 2,
     },
     {
       type: 'text',
-      heading: 'When would I want an interruption?',
+      heading: 'When is a lean worth an interruption?',
       body: [
-        'Leaning forward to pick something up and staying hunched over can look the same in a single reading. In the apps I reviewed, I found two extremes. Some sent a prompt for each change. Others waited until the end of the day. I wanted to see my current posture at a glance and get a prompt only if I stayed in that position.',
+        'Some apps I reviewed sent a prompt with every change. Others waited until the end of the day. I wanted a reading I could check anytime and a reminder only if I stayed hunched over.',
       ],
+      anchor: 3,
+    },
+    {
+      type: 'comparison-columns',
+      image: 'postureFinalApp',
+      light: true,
+      heading: 'The chart updates every second. The reminder can wait.',
+      alt: 'Six app screens showing pairing, a live reading, posture history and notification settings',
+      body: [
+        'If I lean forward to pick something up, the chart reflects it. If I sit back up before the delay runs out, I get no alert. I let people set that delay themselves.',
+        'Follow the top row from the unpaired phone to the device picker and the first live reading. Below, the middle screen shows the alert after the delay expires. Settings are on the right.',
+      ],
+      anchor: 10,
+    },
+    {
+      type: 'image-text',
+      image: 'postureArchitecture',
+      light: true,
+      heading: 'Three paths for each reading',
+      alt: 'Data Processing sends a Bluetooth reading to storage, visualization and notifications.',
+      body: [
+        'Follow the line from the Bluetooth module to Data Processing. From there the chart updates immediately, local storage keeps the history and the notification logic checks how long the posture has lasted.',
+      ],
+      anchor: 5,
+    },
+    {
+      type: 'image-text',
+      image: 'postureActivity',
+      heading: 'Getting a reading again',
+      alt: 'A failed Bluetooth search loops back to retry. A successful one starts monitoring.',
+      body: [
+        'At “Device Found?” the flow splits. If the phone can’t find the sensor, the app offers a retry or shows an error. I implemented pairing and reconnection so monitoring could resume after a dropped connection.',
+      ],
+      anchor: 6,
+    },
+    {
+      type: 'text',
+      heading: 'Why one sample a second?',
+      body: [
+        'I needed to know whether a posture lasted several seconds. Sampling faster would also pick up more of the small, brief movements. I chose one reading a second and used Bluetooth Low Energy to limit battery use.',
+        'The app stores readings on the phone so I can check history offline. The prototype uses Firebase for sign-in and sync.',
+      ],
+      anchor: 7,
+    },
+    {
+      type: 'image',
+      image: 'postureWireframe',
+      light: true,
+      heading: 'The live reading comes first',
+      alt: 'Wireframes for live posture, daily stats and settings',
+      body: [
+        'I gave the current reading the most space. Daily goals and trends have a separate screen. Device details and notifications live in settings.',
+      ],
+      anchor: 8,
+    },
+    {
+      type: 'image',
+      image: 'posturePrototype',
+      dark: true,
+      heading: 'Am I sitting still, or did the sensor disconnect?',
+      alt: 'A live connection and a posture figure on the home screen, beside stats and settings',
+      body: [
+        'I put connection status above the figure so I can check whether the phone is still connected before I interpret the posture reading.',
+      ],
+      anchor: 9,
     },
     {
       type: 'timeline',
-      heading: 'From the sensor to the screen',
+      heading: 'Connecting the sensor to the app',
       body: [
-        'The prototype paired a custom Arduino sensor with a React Native app. I had to account for a missing reading as well as a change in posture.',
+        'I connected a custom Arduino sensor to a React Native app. I had to handle a missing reading as well as a change in posture.',
       ],
       items: [
         {
@@ -75,69 +142,13 @@ export const postureProject = {
             'Added a delay people can adjust before the app sends a notification.',
         },
       ],
-    },
-    {
-      type: 'image-text',
-      image: 'postureArchitecture',
-      light: true,
-      heading: 'Three uses for one reading',
-      alt: 'Data Processing sends a Bluetooth reading to storage, visualization and notifications.',
-      body: [
-        'Follow the line from the Bluetooth module to Data Processing. I split the output three ways. The chart can update right away, local storage keeps a history and the notification logic decides whether enough time has passed to interrupt.',
-      ],
-    },
-    {
-      type: 'image-text',
-      image: 'postureActivity',
-      heading: 'What happens if the phone can’t find the sensor?',
-      alt: 'A failed Bluetooth search loops back to retry. A successful one starts monitoring.',
-      body: [
-        'At “Device Found?” the flow branches. If discovery fails, the app offers a retry or shows an error. I implemented pairing and reconnection so monitoring could resume after a dropped connection.',
-      ],
-    },
-    {
-      type: 'text',
-      heading: 'Why one reading a second?',
-      body: [
-        'I used Bluetooth Low Energy to keep the sensor untethered and limit battery use. I needed to know whether a posture lasted several seconds. Sampling faster would also capture small, brief movements.',
-        'The app stores readings on the phone so the history remains available offline. The prototype also used Firebase for sign-in and sync.',
-      ],
-    },
-    {
-      type: 'image',
-      image: 'postureWireframe',
-      light: true,
-      heading: 'What belongs on the first screen?',
-      alt: 'Wireframes for live posture, daily stats and settings',
-      body: [
-        'I gave the current reading the most space. Daily goals and trends live on a separate screen, and the settings view holds device information and notifications.',
-      ],
-    },
-    {
-      type: 'image',
-      image: 'posturePrototype',
-      dark: true,
-      heading: 'Reading the dashboard',
-      alt: 'A live connection and a posture figure on the home screen, beside stats and settings',
-      body: [
-        'I put connection status above the posture figure. The connection tells me whether to expect a live reading. The figure tells me what the sensor is reporting.',
-      ],
-    },
-    {
-      type: 'comparison-columns',
-      image: 'postureFinalApp',
-      light: true,
-      heading: 'A reading can change without a notification',
-      alt: 'Six app screens showing pairing, a live reading, posture history and notification settings',
-      body: [
-        'Across the top row you can see the app before pairing, the device picker and the first live reading. The screen updates every second.',
-        'I made the delay adjustable. If I lean forward and sit back up before that time runs out, the app stays quiet. If I hold that posture past the limit, it sends a reminder.',
-      ],
+      anchor: 4,
+      detail: true,
     },
     {
       type: 'metrics',
-      heading: 'What I built',
-      body: ['These figures describe the working prototype.'],
+      heading: 'What the prototype can demonstrate',
+      body: [],
       metrics: [
         {
           value: '2',
@@ -173,14 +184,16 @@ export const postureProject = {
             'The app charts time spent upright and slouching, alongside the daily goal.',
         },
       ],
+      anchor: 11,
     },
     {
       type: 'outcome',
       image: 'postureTeam',
-      heading: 'What I’d test over a full day',
+      heading: 'Would I leave the reminders on all day?',
       body: [
-        'The prototype shows that the app can wait before sending a reminder. I’d still want to find out when people find those reminders useful, when they turn them off and whether they keep using the app.',
+        'I can demonstrate why an alert fires or stays quiet. I haven’t tested which reminders people find useful over a full day, when they switch them off or whether they keep using the app.',
       ],
+      anchor: 12,
     },
   ],
 };

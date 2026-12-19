@@ -90,6 +90,11 @@ test('reordering preserves each numbered chapter and its translation', () => {
     );
     assert.deepEqual(measures(zh), measures(en), en.slug);
     for (const [i, section] of en.sections.entries()) {
+      assert.equal(
+        Boolean(zh.sections[i].detail),
+        Boolean(section.detail),
+        `${en.slug}: chapter ${ids[i]} should expand the same way in both languages`
+      );
       const sample = section.sample;
       const translation = zh.sections[i].sample;
       assert.equal(translation?.total, sample?.total, en.slug);

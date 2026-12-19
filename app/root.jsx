@@ -6,6 +6,7 @@ import {
   ScrollRestoration,
   useFetcher,
   useLoaderData,
+  useLocation,
   useNavigation,
   useRouteError,
 } from '@remix-run/react';
@@ -51,13 +52,6 @@ export const links = () => [
 ];
 
 export const loader = async ({ request, context }) => {
-  const { url } = request;
-  const { pathname } = new URL(url);
-  const locale = getLocaleFromPathname(pathname);
-  const pathnameSliced = getPathnameWithoutTrailingSlash(pathname);
-  const canonicalUrl = `${config.url}${pathnameSliced}`;
-  const alternateLinks = getAlternateLinks(pathnameSliced);
-
   const { getSession, commitSession } = createCookieSessionStorage({
     cookie: {
       name: '__session',
@@ -74,7 +68,7 @@ export const loader = async ({ request, context }) => {
   const theme = session.get('theme') || 'dark';
 
   return json(
-    { canonicalUrl, locale, alternateLinks, theme },
+    { theme },
     {
       headers: {
         'Set-Cookie': await commitSession(session),
@@ -90,7 +84,13 @@ function scrollKey({ key, pathname, hash }) {
 }
 
 export default function App() {
-  let { canonicalUrl, locale, alternateLinks, theme } = useLoaderData();
+  let { theme } = useLoaderData();
+  // Client-side navigation can reuse the root loader across languages and projects.
+  const { pathname } = useLocation();
+  const path = getPathnameWithoutTrailingSlash(pathname);
+  const locale = getLocaleFromPathname(path);
+  const canonicalUrl = `${config.url}${path}`;
+  const alternateLinks = getAlternateLinks(path);
   const fetcher = useFetcher();
   const { state } = useNavigation();
   const htmlLang = localeMeta[locale]?.htmlLang || localeMeta.en.htmlLang;

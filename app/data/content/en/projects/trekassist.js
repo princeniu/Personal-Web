@@ -2,7 +2,7 @@ export const trekassistProject = {
   slug: 'trekassist',
   title: 'TrekAssist',
   description:
-    'I helped design and test an e-ink guide for Yellowstone. Seven of nine participants made errors trying to turn on Low Power Mode. I worked with the team to connect the battery indicator more clearly to the setting.',
+    'I recorded task times and errors as nine people tried our team’s e-ink guide to Yellowstone. Checking a weather alert went smoothly for most. Seven of the nine made at least one mistake trying to turn on Low Power Mode.',
   roles: [
     'Human Factors',
     'Safety-Critical UX',
@@ -11,18 +11,21 @@ export const trekassistProject = {
     'Outdoor Navigation',
   ],
   opening: {
-    focus: { x: 0.76, y: 0.58 },
+    focus: {
+      x: 0.76,
+      y: 0.58,
+    },
     context: 'Team prototype · Human factors research, 2025',
     section: 11,
     jump: 9,
     action: 'What happened in the test',
     caption:
-      'The icon shows charge. The switch sits under Battery and Device Care. We have no retest data for this layout.',
+      'Revised prototype. “Low Power” on the left points to the setting. The switch at the bottom right shows its state. We haven’t retested this layout.',
   },
   summary: {
     title: 'TrekAssist',
     description:
-      'I tested our e-ink park guide with nine people. Seven made errors turning on Low Power Mode, so I helped redesign how hikers find that switch.',
+      'Seven of nine people made mistakes turning on Low Power Mode in our e-ink park guide. I helped test the prototype and redesign the path to the switch.',
     ctaLabel: 'See the test findings',
     modelType: 'laptop',
   },
@@ -30,9 +33,9 @@ export const trekassistProject = {
     {
       anchor: 9,
       type: 'metrics',
-      heading: 'Where would you look for Low Power Mode?',
+      heading: 'Where would you tap to save power?',
       body: [
-        'I tested the prototype with nine participants across six tasks. Checking a weather alert or finding a destination generally went well. The battery task was different. Seeing the charge level didn’t tell people where to change the power setting.',
+        'The battery icon at the top right shows how much charge is left. To save power, a hiker has to find a switch in Settings. Here’s how that task went on the original prototype.',
       ],
       sample: {
         count: 7,
@@ -51,14 +54,14 @@ export const trekassistProject = {
       ],
       evidence: [
         {
-          label: 'How to read 7/9',
+          label: 'Counting errors',
           value:
-            'Each person counts once, even if they made several errors. This figure doesn’t tell us how many eventually finished.',
+            'I counted each person once, even after several mistakes. These data don’t tell us how many eventually finished.',
         },
         {
-          label: 'What we measured',
+          label: 'My notes',
           value:
-            'I tracked completion, time, errors, attempts and ease ratings alongside participant comments. These numbers describe the tested prototype.',
+            'Across six tasks I recorded completion, attempts, time, errors and ease ratings, along with participants’ comments.',
         },
       ],
     },
@@ -73,15 +76,18 @@ export const trekassistProject = {
     },
     {
       anchor: 10,
-      focus: { x: 0.91, y: 0.12 },
+      focus: {
+        x: 0.91,
+        y: 0.12,
+      },
       type: 'image',
       image: 'trekassistPostTestConcept',
       light: true,
-      heading: 'Making the setting easier to spot',
+      heading: 'Naming the setting in the list',
       alt: 'Revised screens with the power setting at top right and red weather and emergency controls across the park guide',
       body: [
-        'I used those findings to revise battery access with the team. In the upper-right screen of this board, the settings list names Low Power under Battery and Device Care. The switch is visible alongside that list.',
-        'Participants also found some information hard to distinguish in grayscale. We used color sparingly on alerts, the active switch and the map marker. A prompt at low charge remained an idea to test. We have no second round of task times or error counts.',
+        'In the upper-right screen, we added “Low Power” under “Battery and Device Care.” A hiker scanning the list can see which group contains the switch.',
+        'Participants also had trouble distinguishing some items in grayscale. We reserved color for alerts, the active switch and the map marker. A low-battery prompt remained an idea to test.',
       ],
     },
     {
@@ -89,19 +95,19 @@ export const trekassistProject = {
       type: 'image',
       image: 'trekassistSettings',
       light: true,
-      heading: 'A closer look at the battery setting',
+      heading: 'The switch at the bottom right',
       alt: 'TrekAssist settings screen with battery and low power options',
       body: [
-        'The left column tells a hiker which group contains the setting. The switch at the bottom of the right column shows the state directly. A useful follow-up test would start outside Settings and record the first place a hiker taps.',
+        'The left column tells you where to look. The green switch on the right shows that Low Power Mode is on. This view only tells us what happens once you reach Settings.',
       ],
       detail: true,
     },
     {
       anchor: 2,
       type: 'text',
-      heading: 'An e-ink guide that refreshes once a second',
+      heading: 'Designing for one refresh per second',
       body: [
-        'We designed a Figma prototype for a solar-powered park guide. The target screen was 800 × 600 with limited color and a maximum refresh rate of 1 Hz. An animated transition could lose most of its frames, so the destination, warnings and available actions had to make sense in a still image.',
+        'We prototyped a solar-powered guide in Figma for an 800 × 600 display with limited color and a maximum refresh rate of 1 Hz. A transition could lose most of its frames. The destination, warnings and next action had to be clear in a still image.',
       ],
     },
     {
@@ -119,10 +125,14 @@ export const trekassistProject = {
     {
       anchor: 7,
       type: 'gallery',
-      heading: 'The difference between an alert and a call',
-      images: ['trekassistAlertModal', 'trekassistEmergencyConfirmation', 'trekassistMapMammoth'],
+      heading: 'Dismissing an alert and calling a ranger',
+      images: [
+        'trekassistAlertModal',
+        'trekassistEmergencyConfirmation',
+        'trekassistMapMammoth',
+      ],
       body: [
-        'I worked on the weather and emergency flows. A visitor can dismiss the warning and still read it on the map. Calling a ranger changes what happens outside the screen, so the prototype asks for confirmation before the call.',
+        'I worked on weather alerts and emergency calls. A visitor can close the pop-up and still read the warning on the map. A call would reach a ranger, so the prototype asks for confirmation first.',
       ],
       imageAlts: [
         'Thunderstorm warning with an Okay button',
@@ -146,7 +156,8 @@ export const trekassistProject = {
       items: [
         {
           title: 'Map two routes',
-          description: 'Compare starting from a destination with starting from a safety need.',
+          description:
+            'Compare starting from a destination with starting from a safety need.',
         },
         {
           title: 'Prototype',
@@ -158,7 +169,8 @@ export const trekassistProject = {
         },
         {
           title: 'Revise',
-          description: 'Revisit power controls, alerts, map markers and emergency access.',
+          description:
+            'Revisit power controls, alerts, map markers and emergency access.',
         },
       ],
       detail: true,
@@ -191,7 +203,11 @@ export const trekassistProject = {
       anchor: 12,
       type: 'gallery',
       heading: 'A guided tour and hiking advice',
-      images: ['trekassistGuidedTours', 'trekassistGuidedTourMammoth', 'trekassistSafetyScreen'],
+      images: [
+        'trekassistGuidedTours',
+        'trekassistGuidedTourMammoth',
+        'trekassistSafetyScreen',
+      ],
       body: [
         'The tour list leads to the Mammoth Hot Springs detail page. Safety tips are also available before a visitor picks a route.',
       ],
@@ -207,9 +223,10 @@ export const trekassistProject = {
       type: 'outcome',
       image: 'trekassistGrandPrismaticBg',
       backgroundOverlayOpacity: 0.68,
-      heading: 'What I’d measure next',
+      heading: 'Where did the first tap land?',
       body: [
-        'The average time tells me how long the task took. It doesn’t tell me whether someone tried the battery icon first. I’d compare the original and revised paths using first taps, errors and completion time.',
+        'The task took 22.8 seconds on average. That still leaves me wondering how many people tried the battery icon first.',
+        'I’d start people outside Settings, give one group the original layout and the other the revision, and record each first tap alongside task time and the number of people who made an error.',
       ],
     },
   ],

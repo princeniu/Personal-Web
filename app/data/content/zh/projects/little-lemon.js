@@ -7,7 +7,7 @@ export const littleLemonProject = {
   summary: {
     title: 'Little Lemon',
     description:
-      '这是 Google UX 设计证书课程的结课原型。我观察了参与者怎么找菜品、预订座位和查看订单。',
+      '一家餐厅看着不错，今天晚上还有四个人的位子吗？我把人数和时间留在详情页，方便随时改。',
     modelType: 'phone',
     modelAlt: '手机上展示的 Little Lemon 餐厅 App 页面',
     quickFacts: [
@@ -34,27 +34,69 @@ export const littleLemonProject = {
       type: 'hero-image',
       image: 'littleLemonHero',
       alt: 'Little Lemon 的餐厅列表，可以按人数、日期、时间和地点筛选',
+      anchor: 1,
+    },
+    {
+      type: 'gallery',
+      heading: '查得到空位，桌子就订好了吗？',
+      images: ['littleLemonHero', 'littleLemonDetails'],
+      imageAlts: [
+        '可以按人数、日期、时间和地点筛选的餐厅列表',
+        '餐厅详情页的人数选择、日期、时间和空位查询按钮',
+      ],
+      body: [
+        '第一张图里，人数、日期、时间和地点都可以筛选。选中餐厅以后，临时多来一个人，也可以留在第二张图的详情页里改。',
+        '在餐厅详情页改完人数和时间，点下方的“View Full Availability”，查的是还有哪些时段能订。到这一步，餐厅还没给你留桌。',
+      ],
+      anchor: 6,
     },
     {
       type: 'text',
-      heading: '从一家社区餐厅出发',
+      heading: '先放照片，还是先放筛选条件？',
       body: [
-        '课程给的题目是为一家社区里的地中海餐厅做设计。我从顾客怎样比较几家餐厅开始，一直做到选定餐厅、预订座位。这里展示的是手机原型。',
+        '做访谈、看其他订位产品时，我想弄清楚，大家选餐厅以前要先知道什么。手机上能不能看清菜单？这家店到了那个时间，坐不坐得下这么多人？我把筛选条件排在照片前面，点进详情页以后，也让人数、日期和时间留在手边。',
       ],
+      anchor: 5,
     },
     {
       type: 'text',
-      heading: '手机上要给什么留位置？',
+      heading: '我在测试里留意哪些停顿？',
       body: [
-        '顾客想看看菜品和用餐环境，也要找菜单、订座和下单。手机屏幕小，我得决定哪些操作值得排在照片前面。',
+        '我请参与者找一道菜、订一桌，再核对订单。我留意他们在哪一步停下来，又在哪一步退回上一页。之后我改了订位过程里的进度提示，也让手机上的菜单分类更显眼。',
       ],
+      anchor: 7,
+    },
+    {
+      type: 'text',
+      heading: '为什么图里的店叫 American Prime？',
+      body: [
+        'Little Lemon 是课程项目名，题目是为一家社区地中海餐厅设计体验。图里的 American Prime 是我在手机原型里用的示例餐厅。',
+      ],
+      anchor: 2,
+      detail: true,
+    },
+    {
+      type: 'text',
+      heading: '留点地方看看菜',
+      body: [
+        '选餐厅时，我也想看看菜和店里的样子。手机上要给照片留地方，找菜单、订位和点餐的入口也得够得着。',
+      ],
+      anchor: 3,
+      detail: true,
+    },
+    {
+      type: 'text',
+      heading: '换到电脑上',
+      body: [
+        '桌面上有更大的地方放图，主要操作的先后顺序没变。我也为字号、对比度、键盘焦点和点按区域写了规范。',
+      ],
+      anchor: 8,
+      detail: true,
     },
     {
       type: 'timeline',
-      heading: '从访谈到原型',
-      body: [
-        '我从访谈开始，画草图，再用 Figma 做成可以操作的原型。测试时遇到让人犹豫的地方，我就回去改设计。',
-      ],
+      heading: '从访谈到 Figma 原型',
+      body: [],
       items: [
         {
           title: '访谈',
@@ -77,50 +119,18 @@ export const littleLemonProject = {
           description: '观察参与者操作，再回头改菜单和预订步骤。',
         },
       ],
-    },
-    {
-      type: 'text',
-      heading: '订位前，人们想先知道什么？',
-      body: [
-        '做访谈、看其他订位应用时，我关心的是顾客下决定前需要的信息。看菜单要不要横着拖？能不能很快知道那天有没有适合这一桌人数的空位？',
-        '我把筛选条件放在餐厅照片上方。点进详情，人数、日期和时间仍然可以改。',
-      ],
-    },
-    {
-      type: 'gallery',
-      heading: '选好餐厅，查一查还有没有位子',
-      images: ['littleLemonHero', 'littleLemonDetails'],
-      imageAlts: [
-        '可以按人数、日期、时间和地点筛选的餐厅列表',
-        '餐厅详情页的人数选择、日期、时间和空位查询按钮',
-      ],
-      body: [
-        '第一张图里，顾客能按人数、日期、时间或地点筛选餐厅。第二张是餐厅详情，可以改人数和时间，再查有没有空位。图里还没到确认预订这一步。',
-      ],
-    },
-    {
-      type: 'text',
-      heading: '到底订好了没有？',
-      body: [
-        '我请参与者找一道菜、订桌，再看一遍订单，留意他们在哪里停下来，什么时候又退回上一页。',
-        '我改了订位过程中的进度提示，让手机上的菜单分类更容易辨认。确认页也得让人一眼看出已经订好了。',
-      ],
-    },
-    {
-      type: 'text',
-      heading: '在不同屏幕上找同一个入口',
-      body: [
-        '选颜色的同时，我也定了字号、对比度、键盘焦点样式和点击区域的大小。换到大屏幕，照片能放得更大，主要操作的顺序保持不变。',
-      ],
+      anchor: 4,
+      detail: true,
     },
     {
       type: 'outcome',
       image: 'knowledgeosReflectionBg',
       backgroundOverlayOpacity: 0.72,
-      heading: '下一步想验证什么？',
+      heading: '下一轮，我会在哪一步停下来问？',
       body: [
-        '图里的“View Full Availability”只负责查询时段。顾客能不能分清“我选了一个时间”和“餐厅确认留了位子”？这是我接下来想再测的地方。这里的截图只展示了前一段流程。',
+        '下次测试，等对方选完时间，我想问一句，能跟朋友说位子已经订好了吗？这两张图只到查询空位。要知道确认提示够不够清楚，还得接着往下测。',
       ],
+      anchor: 9,
     },
   ],
 };

@@ -10,18 +10,20 @@ export const helmlineProject = {
     'App Store Release',
   ],
   opening: {
-    focus: { x: 0.5, y: 0.35 },
+    focus: {
+      x: 0.5,
+      y: 0.35,
+    },
     shareSection: 6,
     context: 'Solo iOS app · App Store release, 2026',
     section: 5,
-    action: 'Why approval takes an extra step',
-    caption:
-      '“Deny” takes one tap. Both “Allow” options require Face ID or a passcode. This request uses demo data.',
+    action: 'Compare the two ways to approve',
+    caption: 'Demo request. The proposed action sits just above the three choices.',
   },
   summary: {
     title: 'Helmline',
     description:
-      'I built an iPhone app for managing AI agents. Denying a request takes one tap. Approving it requires Face ID or a passcode.',
+      'An AI agent is waiting for permission on my computer. From my iPhone I can say no, or say yes just this once.',
     ctaLabel: 'Read the Helmline case',
     modelType: 'phone',
   },
@@ -29,9 +31,9 @@ export const helmlineProject = {
     {
       anchor: 1,
       type: 'text',
-      heading: 'What I needed away from my desk',
+      heading: 'What I wanted to see on my phone',
       body: [
-        'This started with my own setup. If a task paused while I was out, I wanted to see what the agent had done and what it wanted to do next. I built the SwiftUI client, connected it to a self-hosted Hermes Gateway and tested it on an iPhone.',
+        'Away from my desk, I had two questions. What had the agent already done? What was it about to do? I built a SwiftUI client, connected it to my self-hosted Hermes Gateway and tested the flow on an iPhone.',
       ],
     },
     {
@@ -39,11 +41,11 @@ export const helmlineProject = {
       type: 'image-text',
       portrait: true,
       image: 'helmlineScreenEn03',
-      heading: 'What if I tap the wrong button?',
+      heading: 'Once, or for the whole session?',
       alt: 'Helmline approval request with allow-once, session-level permission, and deny choices',
       body: [
-        'If I tap “Deny” by mistake, the agent gets no permission. If I accidentally tap “Allow,” it could act on my computer. I put the proposed action right above the buttons so I can see what I’m authorizing and for how long.',
-        'In both chat and the approvals inbox, I require Face ID or a passcode for either “Allow” option. A dangerous action needs an extra confirmation if I approve it for the whole session. I can always decline with one tap.',
+        'I put the proposed action above the three buttons. Both approval options require Face ID or a passcode. Approving a risky action for the entire session takes one more confirmation. The request shown here uses demo data.',
+        'I used the same checks in the conversation and in the approvals inbox.',
       ],
     },
     {
@@ -51,21 +53,20 @@ export const helmlineProject = {
       type: 'image-text',
       portrait: true,
       image: 'helmlineScreenEn02',
-      heading: 'The extra tap I kept',
+      heading: 'I tucked the steps behind the answer',
       alt: 'Helmline execution summary above a completed response, using fictional demonstration content',
       body: [
-        'On a phone, a few tool calls can push the answer off screen. I put a short progress summary above the reply and moved the individual steps behind it.',
-        'That costs a tap when I want to inspect a result. I kept the same layout for past runs so I could still check how an answer was produced.',
+        'A few tool calls could push the answer off the screen. I left a short progress summary above the reply. Checking how the agent got there now costs a tap, even when I revisit an old run.',
       ],
     },
     {
       anchor: 6,
       type: 'image',
       image: 'helmlineArchitectureEn',
-      heading: 'Where the work runs',
+      heading: 'Did the task stop when my phone went offline?',
       alt: 'iPhone client connected to a user-controlled Hermes Gateway. Tasks, tools, files and models stay on the host',
       body: [
-        'I left files, tools and long-running tasks on the host. Losing the phone connection tells me nothing about whether a task finished. When the app reconnects it checks the Gateway. The cost of that choice is setup. Each user needs a compatible Gateway of their own.',
+        'The phone can’t tell. The files, tools and running task stay on the computer. When the app reconnects, it checks the Gateway for an update. That design comes with a setup cost. Everyone needs a compatible Gateway of their own.',
       ],
     },
     {
@@ -74,26 +75,25 @@ export const helmlineProject = {
       portrait: true,
       image: 'helmlineScreenEn01',
       alt: 'Released Helmline session list with host context and fictional demonstration sessions',
-      heading: 'What if I switch computers mid-task?',
+      heading: 'Switching computers clears the inbox',
       body: [
-        'I tied credentials, runs and pending shares to the Gateway they came from. Switching hosts clears the previous view. If a queued share has no unambiguous destination, the app will not replay it on a different machine.',
-        'This rules out a single combined inbox across computers. It also keeps the request I’m about to approve attached to the computer that issued it.',
+        'I gave up a combined inbox so I could tell which computer was asking for permission. Switching hosts clears the previous view. Credentials, runs and pending shares stay with their original Gateway. If a queued item has no clear destination, it waits.',
       ],
       detail: true,
     },
     {
       anchor: 8,
       type: 'text',
-      heading: 'From the iOS share sheet to the right host',
+      heading: 'What happens to a shared link',
       body: [
-        'I saved links, text and images in an outbox before sending them. Audio has a separate inbox so a recording can finish saving while transcription is still pending. A widget or Live Activity can take me back to the right run. I still have to open the app to grant access.',
+        'I put links, text and images in an outbox before sending them. Audio has its own inbox so a recording can finish saving while transcription is still pending. A widget or Live Activity takes me back to the run. Granting access still requires opening the app.',
       ],
       detail: true,
     },
     {
       anchor: 3,
       type: 'timeline',
-      heading: 'How much can a glance tell you?',
+      heading: 'What I can do at a glance',
       items: [
         {
           title: 'Check status',
@@ -109,20 +109,20 @@ export const helmlineProject = {
         },
       ],
       detail: true,
+      body: [],
     },
     {
       anchor: 10,
       type: 'text',
-      heading: 'What shipped on September 10, 2026',
+      heading: 'The first App Store release',
       body: [
-        'I tested Helmline on an iPhone and released version 1.0 (build 5) on the App Store after review. The release included the SwiftUI app, Share Extension, widget and Live Activity in English and Simplified Chinese.',
-        'I don’t have adoption figures or usability results for this version.',
+        'I tested the app on an iPhone and released Helmline 1.0 (build 5) on the App Store on September 10, 2026, after review. The app, Share Extension, widget and Live Activity shipped in English and Simplified Chinese.',
       ],
     },
     {
       anchor: 2,
       type: 'gallery',
-      heading: 'Six views from the 1.0 release',
+      heading: 'Six screens from version 1.0',
       images: [
         'helmlineStoreEn01',
         'helmlineStoreEn02',
@@ -133,7 +133,7 @@ export const helmlineProject = {
       ],
       alt: 'Six Helmline App Store images: sessions, execution, approvals, capture, multiple Gateways, and native status',
       body: [
-        'The third image shows the approval inbox. The fifth shows why the current host matters. All six use fictional sessions and notes.',
+        'The third image shows the approvals inbox. In the fifth, look for the active host. I used fictional conversations and notes throughout.',
       ],
       imageAlts: [
         'Session list on the connected host',
@@ -147,7 +147,7 @@ export const helmlineProject = {
     {
       anchor: 9,
       type: 'timeline',
-      heading: 'From my first workflow to submission',
+      heading: 'From a personal workflow to App Store review',
       items: [
         {
           title: 'Connect',
@@ -164,6 +164,7 @@ export const helmlineProject = {
         },
       ],
       detail: true,
+      body: [],
     },
     {
       anchor: 11,
@@ -232,9 +233,9 @@ export const helmlineProject = {
       type: 'outcome',
       image: 'knowledgeosReflectionBg',
       backgroundOverlayOpacity: 0.72,
-      heading: 'The question I would test next',
+      heading: 'Could I remove a step?',
       body: [
-        'Can someone looking at a pending request tell which computer will act and how long the permission lasts? That’s the test I would run before making approvals any quicker.',
+        'I don’t have usage data or usability results for 1.0. Before making approval quicker, I’d show someone a request and ask which computer could act, what it could do and when that permission would expire.',
       ],
     },
   ],

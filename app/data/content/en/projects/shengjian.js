@@ -7,15 +7,28 @@ export const shengjianProject = {
   url: 'https://shengjian.princeniu.com',
   linkLabel: 'Open invite-only app',
   opening: {
-    focus: { x: 0.20, y: 0.24 },
+    focus: {
+      x: 0.2,
+      y: 0.24,
+    },
     context: 'Independent web app · Invite only',
     section: 9,
     action: 'Watch the 28-second demo',
-    caption: 'Sample lesson',
+    caption: 'Fifteen seconds of a sample lesson',
     moments: [
-      { time: '00:20', label: 'Slide captured' },
-      { time: '00:25', label: 'Replay starts', highlight: true },
-      { time: '00:35', label: 'Question marked' },
+      {
+        time: '00:20',
+        label: 'Slide captured',
+      },
+      {
+        time: '00:25',
+        label: 'Replay starts',
+        highlight: true,
+      },
+      {
+        time: '00:35',
+        label: 'Question marked',
+      },
     ],
     shareSection: 1,
     jump: 4,
@@ -23,7 +36,7 @@ export const shengjianProject = {
   summary: {
     title: 'Shengjian',
     description:
-      'I built a bilingual classroom tool. A question marked at 00:35 replays from 00:25, with the slide and both languages in view.',
+      'I built Shengjian to replay the ten seconds before a question, alongside the slide and bilingual transcript.',
     ctaLabel: 'See how replay works',
     modelType: 'laptop',
     modelAlt: 'Shengjian classroom replay on a laptop with a sample question and slide',
@@ -32,28 +45,29 @@ export const shengjianProject = {
     {
       anchor: 4,
       type: 'video',
-      heading: 'A 28-second product demo',
+      heading: 'From marking a question to hearing it again',
       body: [],
       src: '/projects/shengjian/promo-v2-en.mp4',
       poster: '/projects/shengjian/poster-v2-en.webp',
       caption:
-        'An edited demo of bilingual reading, question markers, classroom photos, replay, and review, with English titles over the original interface. Fictional lesson content and synthetic input; not a test of recognition accuracy or live latency. Music and sound effects, without narration.',
+        'A 28-second edit of a fictional lesson with synthetic input. English titles, music and sound effects accompany the original interface, with no narration. Recognition accuracy and latency need separate tests.',
     },
     {
       anchor: 2,
       type: 'text',
-      heading: 'Why I kept the timestamp with the audio',
+      heading: 'A translation can move',
       body: [
-        'I wanted to mark a question without stopping to type it. A translated paragraph may break in a different place once the transcript settles, so I stored the position in the audio. The marker still points to the same moment when the text changes.',
-        'I designed and built the web app, from browser recording and transcription to storage and recovery. It started with my own study routine and a second invited account.',
+        'In class I have time to tap a button, but rarely enough to type out a question. By the time the transcript settles, the translation may have split into different paragraphs. I attached the marker to a position in the audio so I can still find the passage.',
+        'I designed and built the web app for my own studies and a second invited account, from browser recording and transcription through storage and recovery.',
       ],
     },
     {
       anchor: 9,
       type: 'image',
-      heading: 'A mark takes one tap. Review is a separate choice.',
+      heading: 'Did I understand it, or just play it again?',
       body: [
-        'The live screen offers “question” and “important.” After class I can open either marker, listen to the lead-in and check the nearest earlier slide. Playing the clip does not clear the item. I mark it reviewed myself and can undo that choice.',
+        'I can replay a sentence and still be stuck. I gave “Mark as reviewed” its own button in the upper right. The question stays on my list until I decide to check it off.',
+        'In the sample lesson I marked the question at 00:35. Replay starts at 00:25 beside the slide I captured at 00:20. If I check the question off too soon, I can undo it.',
       ],
       image: {
         src: '/projects/shengjian/markers-v2.webp',
@@ -65,9 +79,9 @@ export const shengjianProject = {
     {
       anchor: 8,
       type: 'image',
-      heading: 'When the text should stop following playback',
+      heading: 'I’m still reading the previous line',
       body: [
-        'During replay the current paragraph follows the audio. As soon as keyboard focus moves into the text, I pause the automatic scrolling. That way a person checking an earlier line can finish reading it.',
+        'Normally the transcript follows the audio. When I use the keyboard to check an earlier line, I need that line to stay still. I pause automatic scrolling as soon as focus enters the transcript.',
       ],
       image: {
         src: '/projects/shengjian/playback-v2.webp',
@@ -79,10 +93,10 @@ export const shengjianProject = {
     {
       anchor: 7,
       type: 'image',
-      heading: 'How I matched a photo to a passage',
+      heading: 'A slow photo upload shouldn’t interrupt the microphone',
       body: [
-        'A classroom photo keeps its position in the recorded audio. It appears alongside the relevant bilingual passage, or as a separate image card when there is no matching text. The learner can enlarge it, replay that moment, or adjust its placement.',
-        'I gave photos a separate queue on the device. If an upload fails, the microphone keeps recording. I show which photos still need to upload and wait for all accepted photos before marking the cloud archive complete.',
+        'I put photos in a separate queue on the device. Recording can continue if an upload fails. I show which photos are pending and wait for all accepted photos before marking the cloud archive complete.',
+        'Each photo has a place in the audio. I show it beside the relevant passage or on its own if there’s no matching text. I can enlarge the photo, replay that moment or adjust where the image appears.',
       ],
       image: {
         src: '/projects/shengjian/photos-v2.webp',
@@ -95,10 +109,10 @@ export const shengjianProject = {
     {
       anchor: 6,
       type: 'image',
-      heading: 'What stays on screen while recording',
+      heading: 'What stays within reach during class',
       body: [
-        'Once recording begins, inactive language and mode settings collapse while pause, finish, learning markers, and the camera remain reachable. This reserves more of the screen for the material being heard.',
-        'Original and translated text are paired in the same passage. Focus mode and font controls adjust reading without changing the recording state. Elapsed session time remains separate from saved audio duration, because a pause contributes to the former.',
+        'Once recording starts, I tuck away language and mode settings. Pause, finish, the camera and markers stay within reach. That leaves room to read the original and translation together. I can change the font size or enter focus mode without interrupting the recording.',
+        'I kept two clocks. A pause counts toward elapsed class time but adds nothing to the saved audio.',
       ],
       image: {
         src: '/projects/shengjian/live-v2.webp',
@@ -111,10 +125,10 @@ export const shengjianProject = {
     {
       anchor: 12,
       type: 'image-text',
-      heading: 'Reading on a narrow screen',
+      heading: 'At 390 pixels wide',
       body: [
-        'Narrow layouts keep the reading area and playback controls reachable. Learning markers scroll within their own list, while the player stays available; photos can be enlarged without accidentally starting playback.',
-        'I captured the working interface in a browser at 390 pixels wide. I checked short screens, large text, keyboard access and reading position. I still need to test photos and markers together during a long class on a physical device.',
+        'I let the list of markers scroll on its own so the player stays within reach. Tapping a photo enlarges it without starting playback.',
+        'I captured this in a browser and checked short screens, large text, keyboard access and reading position. I still need to try photos and markers together through a long class on a physical device.',
       ],
       image: {
         src: '/projects/shengjian/phone-v2.webp',
@@ -128,40 +142,40 @@ export const shengjianProject = {
     {
       anchor: 13,
       type: 'timeline',
-      heading: 'What changed after I checked the reading view',
+      heading: 'Four things that got in the way of reading',
       body: [
-        'On September 29 I checked how the reading view behaved in a browser. These are changes I could verify on screen. I haven’t measured how they affect reading performance.',
+        'On September 29 I checked these changes in a browser. I could measure how much text fit and whether the page moved. I haven’t measured how easily someone could follow a lesson.',
       ],
       items: [
         {
-          title: 'A crowded live workspace',
+          title: 'Making space for the transcript',
           description:
-            'I hid inactive settings during recording. On a simulated landscape iPad, that left about 476 px for live text.',
+            'Hiding idle settings left about 476 pixels of height for live text on a simulated landscape iPad.',
         },
         {
-          title: 'Secondary controls displaced the text',
+          title: 'Opening export details',
           description:
-            'Export details moved into a popover. The browser check confirmed that opening export information did not change reading-area height.',
+            'I moved export details into a popover. Opening it left the reading area at the same height.',
         },
         {
-          title: 'Reading context was lost',
+          title: 'Coming back to the same line',
           description:
-            'I kept the notes view mounted after the first visit. With text set to 32 px, I switched to the transcript and back. The scroll position held at 374.5 px.',
+            'I kept the notes view mounted after the first visit. At a 32-pixel font size I switched to the transcript and back. The scroll position held at 374.5 pixels.',
         },
         {
-          title: 'Search depended on the current title',
+          title: 'Finding a renamed recording',
           description:
-            'I added language aliases and direction codes to search. After renaming a test recording, I could still find it by its original language, English.',
+            'I added language aliases and translation direction codes to search. After renaming a test recording I could still find it by searching for English.',
         },
       ],
     },
     {
       anchor: 14,
       type: 'image',
-      heading: '“Saved” can mean three different things',
+      heading: 'The microphone has stopped. What’s still pending?',
       body: [
-        'Stopping the microphone, finishing the transcript and verifying the cloud archive happen at different times. I showed separate states because an audio file can be safe on the device while a slide is still waiting to upload.',
-        'If a connection drops briefly, the device can queue pending uploads while storage allows. A gap in live recognition is shown separately. The missing interval is not automatically translated.',
+        'The audio can already be on the device while the transcript is unfinished and a slide is waiting to upload. I show separate states for stopping the microphone, completing transcription and verifying the cloud archive.',
+        'During a short outage, uploads can wait while local storage allows. I flag any gap in live recognition because reconnecting won’t automatically translate the missing interval.',
       ],
       image: {
         src: '/projects/shengjian/states-v2-en.svg',
@@ -173,9 +187,9 @@ export const shengjianProject = {
     {
       anchor: 18,
       type: 'metrics',
-      heading: 'One real recording and separate recovery tests',
+      heading: 'A real recording and a separate recovery test',
       body: [
-        'A real session ran for 51 minutes and 56 seconds and its cloud archive completed. I checked recovery separately with controlled test recordings. Neither check measures how accurately someone followed a class.',
+        'I recorded a real session lasting 51 minutes and 56 seconds and verified that the cloud archive completed. I used separate test recordings to check what would happen with a damaged file or the wrong account.',
       ],
       metrics: [
         {
@@ -255,7 +269,7 @@ export const shengjianProject = {
       type: 'timeline',
       heading: 'Before, during and after class',
       body: [
-        'The workflow now spans preparation, live listening, and later review. These tasks describe the implemented product, not findings from a formal task study.',
+        'I implemented this sequence in the app. I haven’t run a formal task study.',
       ],
       items: [
         {
@@ -300,10 +314,9 @@ export const shengjianProject = {
     {
       anchor: 11,
       type: 'image',
-      heading: 'Finding the next lesson to review',
+      heading: 'Finding the lesson with an open question',
       body: [
-        'Course labels and filters make the recording library useful across multiple lessons. Course filtering combines with name, date, and language search, while a pending-review filter helps a learner find recordings with questions still to revisit.',
-        'Course and review status travel with the archive. Marking a question as reviewed has no effect on whether the audio has been saved or backed up.',
+        'I can filter for recordings with open questions, then narrow the list by course, name, date or language. The archive preserves the course and review status. Checking off a question leaves the recording and its backup untouched.',
       ],
       image: {
         src: '/projects/shengjian/library-v2.webp',
@@ -316,11 +329,10 @@ export const shengjianProject = {
     {
       anchor: 10,
       type: 'image',
-      heading: 'Checking generated notes against the audio',
+      heading: 'Did the instructor actually say that?',
       body: [
-        'Study notes group an overview, topic explanations, details, source examples, explicit tasks, and points needing confirmation. Empty tasks or uncertainties are omitted, and the prompt asks the service to stay within the transcript.',
-        'I only request notes when someone asks for them. The previous version stays in place if a new request fails or comes back incomplete. Changing the course or review status never triggers a request, and the notes service never receives classroom photos.',
-        'The screenshot shows manually prepared notes for the same fictional lesson. Model output still requires checking against the bilingual transcript and original audio.',
+        'I keep the audio and bilingual transcript available so I can check a generated note against what was said. The notes service gets the transcript only on request and never receives classroom photos. If a new version is incomplete, I keep the previous one.',
+        'I wrote the example notes in this screenshot for the fictional lesson. The format allows topics, details, examples from the transcript, tasks and uncertainties. Empty task and uncertainty sections disappear.',
       ],
       image: {
         src: '/projects/shengjian/notes-v2.webp',
@@ -345,9 +357,9 @@ export const shengjianProject = {
     {
       anchor: 19,
       type: 'outcome',
-      heading: 'What I still want to find out',
+      heading: 'Which questions do people come back to?',
       body: [
-        'I can check that a marker brings back the right audio. To find out whether it helps someone learn, I’d need to watch invited learners return after class and see which questions they actually revisit.',
+        'I can verify which sentence plays when I tap a marker. To learn whether it helps, I’d watch which questions invited learners return to after class and ask what still feels unclear.',
       ],
     },
   ],
