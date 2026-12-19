@@ -209,6 +209,45 @@
   line-height: 1.5;
 }
 
+.metricsGrid[data-sample='true'] {
+  grid-template-columns: minmax(0, 1.6fr) repeat(var(--cols-desktop), minmax(0, 1fr));
+  align-items: start;
+  gap: var(--spaceXL);
+  padding-top: var(--spaceL);
+  border-top: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+
+  & .metricCard {
+    border: 0;
+    padding: 0;
+    background: none;
+  }
+
+  @media (--mediaTablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spaceL);
+
+    & .sampleResult { grid-column: 1 / -1; }
+  }
+}
+
+.sampleMarks {
+  display: flex;
+  gap: var(--spaceXS);
+  margin-top: var(--spaceM);
+  max-width: 24rem;
+
+  & span {
+    flex: 1;
+    height: 12px;
+    border: 1px solid var(--textLight);
+  }
+
+  & [data-counted='true'] {
+    background: var(--primaryText);
+    border-color: var(--primaryText);
+  }
+}
+
 .evidenceList {
   margin: 0;
   border-top: 1px solid color-mix(in lab, var(--text) 16%, transparent);
@@ -328,10 +367,6 @@
   }
 }
 
-.storeHeader a[href^="https://apps.apple.com/"] {
-  min-height: 44px;
-}
-
 .projectGridCta {
   margin-top: auto;
   padding-top: var(--spaceS);
@@ -365,13 +400,14 @@
 }
 
 .caseContainer {
-  --caseSectionSpace: var(--space3XL);
-  @media (--mediaMobile) { --caseSectionSpace: var(--space2XL); }
+  --caseSectionSpace: var(--space2XL);
+  @media (--mediaMobile) { --caseSectionSpace: var(--spaceXL); }
 }
 .sectionAnchor {
   width: 100%;
   scroll-margin-top: var(--spaceXL);
   &:focus { outline-offset: -4px; }
+  @media (--mediaMobile), (--mediaMobileLS) { scroll-margin-top: 80px; }
 }
 .overview,
 .contentsSection,
@@ -457,3 +493,39 @@
 .projectIndexSection { --caseSectionSpace: var(--spaceXL); }
 .projectGridContent { gap: var(--spaceXL); }
 .projectGridHeading { margin: 0; }
+
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spaceXL);
+
+  & figure { margin: 0; }
+
+  & figcaption {
+    padding-top: var(--spaceM);
+    color: var(--textBody);
+    font-size: var(--fontSizeBodyM);
+    line-height: var(--lineHeightBody);
+  }
+
+  @media (--mediaMobile) {
+    grid-template-columns: 1fr;
+    gap: var(--spaceL);
+  }
+}
+
+.galleryAction {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--fontSizeBodyS);
+
+  & a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+}

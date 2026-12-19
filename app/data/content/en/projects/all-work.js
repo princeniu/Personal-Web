@@ -2,7 +2,7 @@ export const allWorkProject = {
   "slug": "all-work",
   "title": "All Work",
   "indexLayout": true,
-  "description": "Browse products, industry work, and research prototypes by project type, with design focus and evidence for each.",
+  "description": "Products I built, work I did with engineers, and prototypes I tested with people.",
   "roles": [],
   "summary": {
     "title": "All Work",
@@ -21,13 +21,9 @@ export const allWorkProject = {
           "category": "products",
           "timeframe": "Sep 2026",
           "context": "Personal product",
-          "status": "Deployed Web product · Invite-only",
-          "description": "Connect bilingual classroom captions, questions, and slide photos to the original audio and later review.",
-          "evidence": "Documents 51:56 of real audio, with isolated interface checks and archive-recovery records.",
-          "tags": [
-            "Task Flows",
-            "State & Recovery"
-          ],
+          "status": "Web app · Invite only",
+          "description": "I built a bilingual classroom tool that starts replay ten seconds before a question marker.",
+          "evidence": "A 51-minute, 56-second recording completed cloud archiving.",
           "href": "/projects/shengjian"
         },
         {
@@ -37,12 +33,8 @@ export const allWorkProject = {
           "timeframe": "Sep 2026",
           "context": "Personal product",
           "status": "Early macOS release",
-          "description": "Find previously copied content, search and preview it in full, then choose a format to paste back into an app.",
-          "evidence": "A signed, notarized macOS installer with isolated regression tests and device-validation records.",
-          "tags": [
-            "Content Retrieval",
-            "Interaction Design"
-          ],
+          "description": "I built a Mac clipboard history with a full preview so I could check a clip before choosing how to paste it.",
+          "evidence": "The early build had a signed, notarized installer and on-device checks.",
           "href": "/projects/clipmori"
         },
         {
@@ -51,13 +43,9 @@ export const allWorkProject = {
           "category": "products",
           "timeframe": "2026",
           "context": "Personal product",
-          "status": "Public App Store release · 1.0",
-          "description": "Follow self-hosted agent tasks and review sensitive actions from iPhone, using your own compatible Gateway.",
-          "evidence": "Released as App Store 1.0 with a native app, Share Extension, Widget, and Live Activity.",
-          "tags": [
-            "AI Interaction",
-            "Authorization Design"
-          ],
+          "status": "iOS · App Store 1.0",
+          "description": "I put a Face ID or passcode check on both ways to approve an AI action. Denying it takes one tap.",
+          "evidence": "I tested it on an iPhone and released version 1.0.",
           "href": "/projects/helmline"
         },
         {
@@ -67,12 +55,8 @@ export const allWorkProject = {
           "timeframe": "Mar–Apr 2026",
           "context": "Personal product",
           "status": "Public macOS release · v1.0.5",
-          "description": "Bring dictation into the current writing window with hotkey recording, lightweight status feedback, and an optional local transcription engine.",
-          "evidence": "Signed, notarized, and publicly released as v1.0.5, with on-device audio processing in Whisper mode.",
-          "tags": [
-            "Lightweight Interaction",
-            "Permission Onboarding"
-          ],
+          "description": "I designed a dictation shortcut that keeps the writing window in place while the microphone is active.",
+          "evidence": "The signed macOS release supported local transcription in Whisper mode.",
           "href": "/projects/sayit"
         },
         {
@@ -82,12 +66,8 @@ export const allWorkProject = {
           "timeframe": "May 2026–present",
           "context": "Personal system",
           "status": "Running system · Public Starter Vault",
-          "description": "Maintain long-term project context from scattered conversations through capture rules, review loops, and source-linked knowledge pages.",
-          "evidence": "A public Starter Vault with capture protocols, review templates, and knowledge-link checks.",
-          "tags": [
-            "Information Architecture",
-            "AI Workflows"
-          ],
+          "description": "I built a way to trace a project decision back to its source and review it when the facts change.",
+          "evidence": "The public Starter Vault includes review templates and link checks.",
           "href": "/projects/knowledgeos"
         },
         {
@@ -96,13 +76,9 @@ export const allWorkProject = {
           "category": "research",
           "timeframe": "Sep–Dec 2025",
           "context": "Tufts",
-          "status": "Outdoor-guide research prototype",
-          "description": "Design outdoor navigation, safety alerts, and power controls for a low-refresh-rate e-ink device.",
-          "evidence": "Prototype testing with 9 participants across 6 tasks identified Low Power Mode discoverability issues.",
-          "tags": [
-            "Human Factors Research",
-            "Usability Testing"
-          ],
+          "status": "Team research prototype",
+          "description": "I helped test a Yellowstone e-ink guide and revise how hikers find the power settings.",
+          "evidence": "Seven of nine participants made errors on the power task. The revised layout has no retest results.",
           "href": "/projects/trekassist"
         },
         {
@@ -111,13 +87,9 @@ export const allWorkProject = {
           "category": "industry",
           "timeframe": "Jun–Sep 2024",
           "context": "Porsche Asia Pacific internship",
-          "status": "Interface prototypes & engineering specifications",
-          "description": "Design interaction flows connecting touch, voice, and AI assistance around in-car navigation and voice tasks.",
-          "evidence": "Iterative UI tuning contributed to a 30% reduction in interface load time.",
-          "tags": [
-            "Multimodal Interaction",
-            "Engineering Collaboration"
-          ],
+          "status": "In-car navigation prototype",
+          "description": "I mapped what the car should show after a voice command, including confirmation and recovery.",
+          "evidence": "I handed off four interaction flows and at least 12 component specifications.",
           "href": "/projects/porsche-digital-interface"
         },
         {
@@ -126,13 +98,9 @@ export const allWorkProject = {
           "category": "research",
           "timeframe": "Sep–Dec 2024",
           "context": "Hardware–software project",
-          "status": "Implemented hardware–software prototype",
-          "description": "Connect a posture sensor to a phone for live status, historical trends, and corrective reminders based on sustained posture.",
-          "evidence": "Integrated iOS and Android clients with a BLE sensor, including pairing and reconnection handling.",
-          "tags": [
-            "Feedback Strategy",
-            "Hardware–Software Interaction"
-          ],
+          "status": "Working iOS and Android prototype",
+          "description": "I separated the live reading from the reminder. A brief lean changes the reading without triggering an alert.",
+          "evidence": "The iOS and Android clients pair and reconnect to a Bluetooth sensor.",
           "href": "/projects/posture-checker"
         },
         {
@@ -142,12 +110,8 @@ export const allWorkProject = {
           "timeframe": "2025",
           "context": "Human Factor Product Design",
           "status": "Early decision-support prototype",
-          "description": "Organize machine taste readings and sensory feedback for panelists and food developers to compare samples and consider next steps.",
-          "evidence": "Questionnaire task testing with 3 panelists identified scale and workflow-cue issues.",
-          "tags": [
-            "Role-Based Workflows",
-            "Evidence Interpretation"
-          ],
+          "description": "I helped separate the tasting form from the dashboard where food developers compare results.",
+          "evidence": "Three panelists tried the questionnaire and exposed inconsistent rating scales.",
           "href": "/projects/etongue-sensory-platform"
         },
         {
@@ -157,12 +121,8 @@ export const allWorkProject = {
           "timeframe": "2024",
           "context": "Google UX Design Certificate capstone",
           "status": "Responsive UX prototype",
-          "description": "Design menu browsing, restaurant booking, and ordering flows for mobile and desktop dining contexts.",
-          "evidence": "Usability testing across menu, booking, and order tasks informed revisions to navigation and confirmation states.",
-          "tags": [
-            "Usability Testing",
-            "Responsive Design"
-          ],
+          "description": "I designed a restaurant booking flow for phones and desktops, then watched people try it.",
+          "evidence": "I revised navigation and confirmation after menu, booking and order tasks.",
           "href": "/projects/little-lemon"
         }
       ]
@@ -172,13 +132,12 @@ export const allWorkProject = {
     "filtersLabel": "Browse by project type",
     "allLabel": "All",
     "countTemplate": "{count} projects",
-    "featuredLabel": "Featured on the homepage",
-    "tagsLabel": "Design focus",
-    "evidenceLabel": "Evidence",
+    "featuredLabel": "Selected",
     "ctaLabel": "View case study",
-    "contactHeading": "Want to dig deeper?",
-    "contactBody": "If a project is relevant to a role you are hiring for, get in touch to discuss the design process, key decisions, and tradeoffs.",
-    "contactLabel": "Get in touch"
+    "contactHeading": "Talk through a project",
+    "contactBody": "I’m happy to walk through a prototype or explain a decision in more detail.",
+    "contactLabel": "Get in touch",
+    "countOne": "1 project"
   },
   "categories": [
     {

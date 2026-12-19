@@ -1,8 +1,7 @@
 export const profileContent = {
-  eyebrow: 'About me',
-  heading: 'Designing the seam between people and complex systems.',
+  heading: 'Hi, I’m Prince.',
   description:
-    "I’m Zhuo (Prince) Niu, a designer-builder focused on product design, human–AI interaction, and human factors. I’m studying Human Factors Engineering at Tufts, after finishing my Computer Engineering degree at Purdue.\n\nI work on the details that make complex products understandable: clear prompts, timely feedback, deliberate permissions, and recoverable failures. I take an idea from its first usable flow through prototypes, testing, and enough implementation for someone to use it.\n\nI independently designed, built, and released Helmline, an iPhone client for self-hosted AI agents, and SayIt, a macOS voice-to-text utility. I shipped UI work for Porsche Communication Management at Porsche Asia Pacific, built a BLE-paired posture-tracking app, designed and usability-tested TrekAssist, and built KnowledgeOS for durable project context.\n\nI’m looking for product design, UX, and human factors roles, especially around AI products, refined UI/UX, and complex multimodal experiences.",
+    "I studied computer engineering at Purdue and now study human factors engineering at Tufts. I’m looking for product design, UX and human factors roles, especially on teams building AI products.\n\nI like working on the moments when software needs a decision from someone. At Porsche Asia Pacific, I mapped how a car should respond to a voice command. In Helmline, I designed the approval flow and wrote the SwiftUI code that enforces it.\n\nI’m happy to walk through the prototypes, the test findings or the implementation.",
   ctaLabel: 'Send me a message',
   resumeLabel: 'Download resume (PDF)',
 };

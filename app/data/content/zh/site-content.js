@@ -1,8 +1,7 @@
 export const profileContent = {
-  eyebrow: '关于我',
-  heading: '设计，在人与系统相遇的地方',
+  heading: '你好，我是牛拙。',
   description:
-    "我是牛拙Prince，做产品设计、人与 AI 交互和人因工程交叉方向的 designer-builder。目前在 Tufts 读 Human Factors Engineering 硕士，本科是 Purdue 计算机工程。\n\n我关注让复杂产品更容易理解的细节：提示是否清楚、反馈是否及时、权限是否明确，以及出错后能否恢复。我把想法从第一个能走通的流程，推进到原型、测试和别人能够使用的实现。\n\n我独立设计、开发并发布了 Helmline，一款连接自托管 AI 智能体的 iPhone 客户端，以及 macOS 语音转文字工具 SayIt。我交付过 Porsche Asia Pacific 的 PCM 车载界面工作，做过一个 BLE 姿势追踪 App，也设计并可用性测试了 TrekAssist，构建了用于持久项目上下文的 KnowledgeOS。\n\n我正在寻找产品设计、UX 和人因方向的机会，尤其关注 AI 产品、细致的 UI/UX 和复杂的多模态体验。",
+    "我本科在普渡大学学计算机工程，现在在塔夫茨大学读人因工程硕士。我在找产品设计、用户体验和人因方向的工作，尤其想参与 AI 产品的设计和开发。\n\n我常琢磨一个问题，软件在什么时候应该停下来，等人做决定？在保时捷亚太实习时，我梳理了车机收到语音指令后该怎么回应。做 Helmline 时，我设计了审批流程，也用 SwiftUI 把授权规则写进了应用。\n\n如果你想看原型，或聊聊测试和实现细节，欢迎联系我。",
   ctaLabel: '联系我',
   resumeLabel: '下载简历（PDF）',
 };

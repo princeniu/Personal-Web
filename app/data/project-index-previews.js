@@ -26,7 +26,7 @@ const focus = (src, width, height, alt, crop, note) => ({
 });
 
 const helmlineSessionCrop = { x: 48, y: 350, width: 1224, height: 970 };
-const helmlineApprovalCrop = { x: 48, y: 350, width: 1224, height: 1060 };
+export const helmlineApprovalCrop = { x: 48, y: 350, width: 1224, height: 1060 };
 const trekCrop = { x: 0, y: 68, width: 800, height: 532 };
 const porscheNavigationCrop = { x: 125, y: 60, width: 875, height: 640 };
 const porscheHomeCrop = { x: 0, y: 60, width: 1000, height: 640 };

@@ -46,6 +46,7 @@ test('server-rendered category URLs show the requested projects in both language
       assert.equal((html.match(/aria-pressed="true"/g) ?? []).length, 1);
       if (query.includes('industry')) {
         assert.match(html, /Porsche Digital Interface/);
+        assert.match(html, locale === 'en' ? />1 project</ : />1 个项目</);
         assert.doesNotMatch(html, /index-title-helmline/);
       }
       if (query.includes('unknown')) assert.match(html, /value="all" aria-pressed="true"/);

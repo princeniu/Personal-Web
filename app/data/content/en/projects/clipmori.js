@@ -18,7 +18,7 @@ export const clipmoriProject = {
     items: [
       { label: 'Problem', value: 'Find something copied earlier, inspect it, and paste it again.' },
       { label: 'Design decision', value: 'Combine horizontal history cards with search, full-content preview, and a choice of paste formatting.' },
-      { label: 'Result and scope', value: 'An early native macOS release. History stays local but is not encrypted; automatic updates are not available.' },
+      { label: 'Result and scope', value: 'The September release kept history locally without encryption and required manual updates.' },
     ],
   },
   "summary": {
@@ -51,7 +51,7 @@ export const clipmoriProject = {
       "body": [],
       "src": "/projects/clipmori/demo-en.mp4",
       "poster": "/projects/clipmori/cover-en.webp",
-      "caption": "A 20-second silent walkthrough assembled from actual interface states with sample data: browsing, search, preview, and favorites. The app interface is currently primarily in Simplified Chinese."
+      "caption": "A 20-second silent walkthrough assembled from actual interface states with sample data: browsing, search, preview, and favorites. This version used Simplified Chinese for most of its interface."
     },
     {
       "type": "timeline",
@@ -77,7 +77,7 @@ export const clipmoriProject = {
       "heading": "From implementation to delivery",
       "body": [
         "Built with SwiftUI, AppKit, and SwiftData, with isolated regression tests, documented on-device checks, and a signed, notarized installer.",
-        "This is an early release without automatic updates. History and backup files are not encrypted; file entries retain references rather than the files themselves.",
+        "This case covers the September build. It required manual updates, kept history and backups unencrypted, and stored file references. The download link leads to the latest release.",
         "View source: https://github.com/princeniu/LocalPaste"
       ]
     }

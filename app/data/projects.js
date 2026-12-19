@@ -27,13 +27,11 @@ import porscheWireframeNavigationLarge from '~/assets/porsche-wireframe-nav-larg
 import porscheWireframeNavigationPlaceholder from '~/assets/porsche-wireframe-nav-placeholder.jpg';
 import porscheWireframeNavigation from '~/assets/porsche-wireframe-nav.jpg';
 
-import postureActivityLarge from '~/assets/posture-activity-large.jpg';
 import postureActivityPlaceholder from '~/assets/posture-activity-placeholder.jpg';
 import postureActivity from '~/assets/posture-activity.jpg';
 import postureAppLarge from '~/assets/posture-checker-app-large.webp';
 import postureAppPlaceholder from '~/assets/posture-checker-app-placeholder.png';
 import postureApp from '~/assets/posture-checker-app.webp';
-import postureArchitectureLarge from '~/assets/posture-architecture-large.jpg';
 import postureArchitecturePlaceholder from '~/assets/posture-architecture-placeholder.jpg';
 import postureArchitecture from '~/assets/posture-architecture.jpg';
 import postureBackgroundLarge from '~/assets/posture-background-tile-large.jpg';
@@ -42,15 +40,6 @@ import postureBackground from '~/assets/posture-background-tile.webp';
 import postureFinalAppLarge from '~/assets/posture-final-app-large.webp';
 import postureFinalAppPlaceholder from '~/assets/posture-final-app-placeholder.png';
 import postureFinalApp from '~/assets/posture-final-app.webp';
-import postureListLarge from '~/assets/posture-tracker-large.jpg';
-import postureListPlaceholder from '~/assets/posture-tracker-placeholder.jpg';
-import postureList from '~/assets/posture-tracker.jpg';
-import postureLoginLarge from '~/assets/posture-login-large.jpg';
-import postureLoginPlaceholder from '~/assets/posture-login-placeholder.jpg';
-import postureLogin from '~/assets/posture-login.jpg';
-import postureProgressLarge from '~/assets/posture-progress-large.jpg';
-import postureProgressPlaceholder from '~/assets/posture-progress-placeholder.jpg';
-import postureProgress from '~/assets/posture-progress.jpg';
 import posturePrototypeLarge from '~/assets/posture-prototype-large.jpg';
 import posturePrototypePlaceholder from '~/assets/posture-prototype-placeholder.jpg';
 import posturePrototype from '~/assets/posture-prototype.jpg';
@@ -63,9 +52,9 @@ import postureWireframe from '~/assets/posture-wireframe.jpg';
 import littleLemonHeroLarge from '~/assets/little-lemon-1-large.jpg';
 import littleLemonHeroPlaceholder from '~/assets/little-lemon-1-placeholder.jpg';
 import littleLemonHero from '~/assets/little-lemon-1.jpg';
-import littleLemonMenuLarge from '~/assets/little-lemon-2-large.jpg';
-import littleLemonMenuPlaceholder from '~/assets/little-lemon-2-placeholder.jpg';
-import littleLemonMenu from '~/assets/little-lemon-2.jpg';
+import littleLemonDetailsLarge from '~/assets/little-lemon-2-large.jpg';
+import littleLemonDetailsPlaceholder from '~/assets/little-lemon-2-placeholder.jpg';
+import littleLemonDetails from '~/assets/little-lemon-2.jpg';
 
 import sayitBrand from '~/assets/sayit-brand.webp';
 import sayitPopoverIdle from '~/assets/sayit-popover-idle.png';
@@ -138,25 +127,19 @@ import etonguePrototypeAnalyzeResults from '~/assets/etongue-prototype-analyze-r
 import etonguePrototypeFinalDecision from '~/assets/etongue-prototype-final-decision.webp';
 import etonguePrototypeConfigureProducts from '~/assets/etongue-prototype-configure-products.webp';
 
-import trekassistAlertModalLarge from '~/assets/trekassist-alert-modal-large.jpg';
 import trekassistAlertModalPlaceholder from '~/assets/trekassist-alert-modal-placeholder.jpg';
 import trekassistAlertModal from '~/assets/trekassist-alert-modal.jpg';
 import trekassistDiscoveryFlowLarge from '~/assets/trekassist-discovery-flow-large.jpg';
 import trekassistDiscoveryFlowPlaceholder from '~/assets/trekassist-discovery-flow-placeholder.jpg';
 import trekassistDiscoveryFlow from '~/assets/trekassist-discovery-flow.jpg';
-import trekassistEmergencyConfirmationLarge from '~/assets/trekassist-emergency-confirmation-large.jpg';
 import trekassistEmergencyConfirmationPlaceholder from '~/assets/trekassist-emergency-confirmation-placeholder.jpg';
 import trekassistEmergencyConfirmation from '~/assets/trekassist-emergency-confirmation.jpg';
-import trekassistGuidedTourMammothLarge from '~/assets/trekassist-guided-tour-mammoth-large.jpg';
 import trekassistGuidedTourMammothPlaceholder from '~/assets/trekassist-guided-tour-mammoth-placeholder.jpg';
 import trekassistGuidedTourMammoth from '~/assets/trekassist-guided-tour-mammoth.jpg';
-import trekassistGuidedToursLarge from '~/assets/trekassist-guided-tours-large.jpg';
 import trekassistGuidedToursPlaceholder from '~/assets/trekassist-guided-tours-placeholder.jpg';
 import trekassistGuidedTours from '~/assets/trekassist-guided-tours.jpg';
-import trekassistHomeAlertLarge from '~/assets/trekassist-home-alert-large.jpg';
 import trekassistHomeAlertPlaceholder from '~/assets/trekassist-home-alert-placeholder.jpg';
 import trekassistHomeAlert from '~/assets/trekassist-home-alert.jpg';
-import trekassistMapMammothLarge from '~/assets/trekassist-map-mammoth-large.jpg';
 import trekassistMapMammothPlaceholder from '~/assets/trekassist-map-mammoth-placeholder.jpg';
 import trekassistMapMammoth from '~/assets/trekassist-map-mammoth.jpg';
 import trekassistPostTestConceptLarge from '~/assets/trekassist-post-test-concept-large.jpg';
@@ -165,10 +148,8 @@ import trekassistPostTestConcept from '~/assets/trekassist-post-test-concept.jpg
 import trekassistSafetyFlowLarge from '~/assets/trekassist-safety-flow-large.jpg';
 import trekassistSafetyFlowPlaceholder from '~/assets/trekassist-safety-flow-placeholder.jpg';
 import trekassistSafetyFlow from '~/assets/trekassist-safety-flow.jpg';
-import trekassistSafetyScreenLarge from '~/assets/trekassist-safety-screen-large.jpg';
 import trekassistSafetyScreenPlaceholder from '~/assets/trekassist-safety-screen-placeholder.jpg';
 import trekassistSafetyScreen from '~/assets/trekassist-safety-screen.jpg';
-import trekassistSettingsLarge from '~/assets/trekassist-settings-large.jpg';
 import trekassistSettingsPlaceholder from '~/assets/trekassist-settings-placeholder.jpg';
 import trekassistSettings from '~/assets/trekassist-settings.jpg';
 import trekassistGrandPrismaticBgLarge from '~/assets/trekassist-grand-prismatic-bg-large.webp';
@@ -398,8 +379,8 @@ const imageAssets = {
     src: etongueEarlyPrototype,
     placeholder: etongueEarlyPrototypePlaceholder,
     poster: etongueEarlyPrototypePoster,
-    width: 1626,
-    height: 1080,
+    width: 1280,
+    height: 850,
   },
   etongueEarlyPrototypePoster: {
     src: etongueEarlyPrototypePoster,
@@ -465,133 +446,126 @@ const imageAssets = {
     width: 428,
     height: 1000,
   },
-  littleLemonMenu: {
-    src: littleLemonMenu,
-    srcSet: `${littleLemonMenu} 428w, ${littleLemonMenuLarge} 856w`,
-    placeholder: littleLemonMenuPlaceholder,
-    width: 428,
-    height: 1000,
-  },
-  littleLemonReservation: {
-    src: littleLemonHero,
-    srcSet: `${littleLemonHero} 428w, ${littleLemonHeroLarge} 856w`,
-    placeholder: littleLemonHeroPlaceholder,
+  littleLemonDetails: {
+    src: littleLemonDetails,
+    srcSet: `${littleLemonDetails} 428w, ${littleLemonDetailsLarge} 856w`,
+    placeholder: littleLemonDetailsPlaceholder,
     width: 428,
     height: 1000,
   },
   porscheFlowchart: {
     src: porscheFlowchart,
-    srcSet: `${porscheFlowchart} 1024w, ${porscheFlowchartLarge} 2048w`,
+    srcSet: `${porscheFlowchartLarge} 1920w, ${porscheFlowchart} 2048w`,
     placeholder: porscheFlowchartPlaceholder,
-    width: 1024,
-    height: 800,
+    width: 2048,
+    height: 1286,
   },
   porscheHome: {
     src: porscheHome,
-    srcSet: `${porscheHome} 1280w, ${porscheHomeLarge} 2560w`,
+    srcSet: `${porscheHome} 1000w, ${porscheHomeLarge} 1920w`,
     placeholder: porscheHomePlaceholder,
-    width: 1280,
-    height: 800,
+    width: 1000,
+    height: 700,
   },
   porscheOutcome: {
     src: porscheOutcome,
-    srcSet: `${porscheOutcome} 1280w, ${porscheOutcomeLarge} 2560w`,
+    srcSet: `${porscheOutcomeLarge} 1920w, ${porscheOutcome} 3840w`,
     placeholder: porscheOutcomePlaceholder,
-    width: 1280,
-    height: 900,
+    width: 3840,
+    height: 1476,
   },
   porschePrototype: {
     src: porschePrototype,
-    srcSet: `${porschePrototype} 1280w, ${porschePrototypeLarge} 2560w`,
+    srcSet: `${porschePrototype} 1000w, ${porschePrototypeLarge} 1920w`,
     placeholder: porschePrototypePlaceholder,
-    width: 1280,
-    height: 800,
+    width: 1000,
+    height: 700,
   },
   porscheWireframeMain: {
     src: porscheWireframeMain,
-    srcSet: `${porscheWireframeMain} 1280w, ${porscheWireframeMainLarge} 2560w`,
+    srcSet: `${porscheWireframeMain} 1410w, ${porscheWireframeMainLarge} 1920w`,
     placeholder: porscheWireframeMainPlaceholder,
-    width: 1280,
-    height: 800,
+    width: 1410,
+    height: 823,
   },
   porscheWireframeNavigation: {
     src: porscheWireframeNavigation,
-    srcSet: `${porscheWireframeNavigation} 1280w, ${porscheWireframeNavigationLarge} 2560w`,
+    srcSet: `${porscheWireframeNavigation} 1410w, ${porscheWireframeNavigationLarge} 1920w`,
     placeholder: porscheWireframeNavigationPlaceholder,
-    width: 1280,
-    height: 800,
+    width: 1410,
+    height: 823,
   },
   postureActivity: {
     src: postureActivity,
-    srcSet: `${postureActivity} 440w, ${postureActivityLarge} 880w`,
+    srcSet: `${postureActivity} 1920w`,
     placeholder: postureActivityPlaceholder,
-    width: 440,
-    height: 790,
+    width: 1920,
+    height: 1080,
   },
   postureApp: {
     src: postureApp,
-    srcSet: `${postureApp} 800w, ${postureAppLarge} 1920w`,
+    srcSet: `${postureApp} 1500w, ${postureAppLarge} 1920w`,
     placeholder: postureAppPlaceholder,
-    width: 800,
-    height: 500,
+    width: 1500,
+    height: 1125,
   },
   postureArchitecture: {
     src: postureArchitecture,
-    srcSet: `${postureArchitecture} 440w, ${postureArchitectureLarge} 880w`,
+    srcSet: `${postureArchitecture} 1920w`,
     placeholder: postureArchitecturePlaceholder,
-    width: 440,
-    height: 790,
+    width: 1920,
+    height: 1080,
   },
   postureFinalApp: {
     src: postureFinalApp,
-    srcSet: `${postureFinalApp} 350w, ${postureFinalAppLarge} 700w`,
+    srcSet: `${postureFinalApp} 1349w, ${postureFinalAppLarge} 1920w`,
     placeholder: postureFinalAppPlaceholder,
-    width: 350,
-    height: 750,
+    width: 1349,
+    height: 1748,
   },
   posturePrototype: {
     src: posturePrototype,
-    srcSet: `${posturePrototype} 800w, ${posturePrototypeLarge} 1920w`,
+    srcSet: `${posturePrototype} 1874w, ${posturePrototypeLarge} 1920w`,
     placeholder: posturePrototypePlaceholder,
-    width: 800,
-    height: 500,
+    width: 1874,
+    height: 873,
   },
   postureTeam: {
     src: postureTeam,
     placeholder: postureTeamPlaceholder,
-    width: 940,
-    height: 500,
+    width: 1600,
+    height: 1200,
   },
   postureWireframe: {
     src: postureWireframe,
-    srcSet: `${postureWireframe} 800w, ${postureWireframeLarge} 1920w`,
+    srcSet: `${postureWireframe} 1874w, ${postureWireframeLarge} 1920w`,
     placeholder: postureWireframePlaceholder,
-    width: 800,
-    height: 500,
+    width: 1874,
+    height: 902,
   },
   sayitBrand: {
     src: sayitBrand,
-    width: 1600,
-    height: 900,
+    width: 847,
+    height: 830,
   },
   sayitPopoverIdle: {
     src: sayitPopoverIdle,
-    width: 1124,
-    height: 916,
+    width: 630,
+    height: 708,
   },
   sayitPopoverRecording: {
     src: sayitPopoverRecording,
-    width: 1128,
-    height: 914,
+    width: 626,
+    height: 878,
   },
   sayitIphoneMic: {
     src: sayitIphoneMic,
-    width: 1179,
-    height: 2556,
+    width: 1206,
+    height: 2454,
   },
   trekassistAlertModal: {
     src: trekassistAlertModal,
-    srcSet: `${trekassistAlertModal} 800w, ${trekassistAlertModalLarge} 1600w`,
+    srcSet: `${trekassistAlertModal} 800w`,
     placeholder: trekassistAlertModalPlaceholder,
     width: 800,
     height: 600,
@@ -605,35 +579,35 @@ const imageAssets = {
   },
   trekassistEmergencyConfirmation: {
     src: trekassistEmergencyConfirmation,
-    srcSet: `${trekassistEmergencyConfirmation} 800w, ${trekassistEmergencyConfirmationLarge} 1600w`,
+    srcSet: `${trekassistEmergencyConfirmation} 800w`,
     placeholder: trekassistEmergencyConfirmationPlaceholder,
     width: 800,
     height: 600,
   },
   trekassistGuidedTourMammoth: {
     src: trekassistGuidedTourMammoth,
-    srcSet: `${trekassistGuidedTourMammoth} 800w, ${trekassistGuidedTourMammothLarge} 1600w`,
+    srcSet: `${trekassistGuidedTourMammoth} 800w`,
     placeholder: trekassistGuidedTourMammothPlaceholder,
     width: 800,
     height: 600,
   },
   trekassistGuidedTours: {
     src: trekassistGuidedTours,
-    srcSet: `${trekassistGuidedTours} 800w, ${trekassistGuidedToursLarge} 1600w`,
+    srcSet: `${trekassistGuidedTours} 800w`,
     placeholder: trekassistGuidedToursPlaceholder,
     width: 800,
     height: 600,
   },
   trekassistHomeAlert: {
     src: trekassistHomeAlert,
-    srcSet: `${trekassistHomeAlert} 800w, ${trekassistHomeAlertLarge} 1600w`,
+    srcSet: `${trekassistHomeAlert} 800w`,
     placeholder: trekassistHomeAlertPlaceholder,
     width: 800,
     height: 600,
   },
   trekassistMapMammoth: {
     src: trekassistMapMammoth,
-    srcSet: `${trekassistMapMammoth} 800w, ${trekassistMapMammothLarge} 1600w`,
+    srcSet: `${trekassistMapMammoth} 800w`,
     placeholder: trekassistMapMammothPlaceholder,
     width: 800,
     height: 600,
@@ -654,14 +628,14 @@ const imageAssets = {
   },
   trekassistSafetyScreen: {
     src: trekassistSafetyScreen,
-    srcSet: `${trekassistSafetyScreen} 800w, ${trekassistSafetyScreenLarge} 1600w`,
+    srcSet: `${trekassistSafetyScreen} 800w`,
     placeholder: trekassistSafetyScreenPlaceholder,
     width: 800,
     height: 600,
   },
   trekassistSettings: {
     src: trekassistSettings,
-    srcSet: `${trekassistSettings} 800w, ${trekassistSettingsLarge} 1600w`,
+    srcSet: `${trekassistSettings} 800w`,
     placeholder: trekassistSettingsPlaceholder,
     width: 800,
     height: 600,
@@ -728,120 +702,28 @@ const backgrounds = {
   },
   'porsche-digital-interface': {
     src: porscheBackground,
-    srcSet: `${porscheBackground} 1080w, ${porscheBackgroundLarge} 2160w`,
+    srcSet: `${porscheBackgroundLarge} 1920w, ${porscheBackground} 1935w`,
     placeholder: porscheBackgroundPlaceholder,
     opacity: 0.5,
   },
   'posture-checker': {
     src: postureBackground,
-    srcSet: `${postureBackground} 1280w, ${postureBackgroundLarge} 2560w`,
+    srcSet: `${postureBackground} 1792w, ${postureBackgroundLarge} 1920w`,
     placeholder: postureBackgroundPlaceholder,
-    width: 1280,
-    height: 800,
+    width: 1792,
+    height: 1024,
     opacity: 0.8,
   },
-};
-
-const summaryTextures = {
-  shengjian: {
-    en: [
-      {
-        src: '/projects/shengjian/cover-v2-en.webp',
-        srcSet: '/projects/shengjian/cover-v2-en.webp 1600w',
-        placeholder: '/projects/shengjian/cover-v2-en.webp',
-      },
-    ],
-    zh: [
-      {
-        src: '/projects/shengjian/cover-v2-zh.webp',
-        srcSet: '/projects/shengjian/cover-v2-zh.webp 1600w',
-        placeholder: '/projects/shengjian/cover-v2-zh.webp',
-      },
-    ],
-  },
-  helmline: {
-    en: [
-      { src: helmlineScreenEn01, srcSet: `${helmlineScreenEn01} 1320w`, placeholder: helmlineScreenEn01 },
-      { src: helmlineScreenEn03, srcSet: `${helmlineScreenEn03} 1320w`, placeholder: helmlineScreenEn03 },
-    ],
-    zh: [
-      { src: helmlineScreenZh01, srcSet: `${helmlineScreenZh01} 1320w`, placeholder: helmlineScreenZh01 },
-      { src: helmlineScreenZh03, srcSet: `${helmlineScreenZh03} 1320w`, placeholder: helmlineScreenZh03 },
-    ],
-  },
-  'etongue-sensory-platform': [
-    {
-      src: etongueEarlyPrototypePoster,
-      srcSet: `${etongueEarlyPrototypePoster} 1200w`,
-      placeholder: etongueEarlyPrototypePlaceholder,
-    },
-  ],
-  'little-lemon': [
-    {
-      srcSet: `${littleLemonMenu} 375w, ${littleLemonMenuLarge} 750w`,
-      placeholder: littleLemonMenuPlaceholder,
-    },
-    {
-      srcSet: `${littleLemonHero} 375w, ${littleLemonHeroLarge} 750w`,
-      placeholder: littleLemonHeroPlaceholder,
-    },
-  ],
-  'porsche-digital-interface': [
-    {
-      srcSet: `${porscheHome} 1280w, ${porscheHomeLarge} 2560w`,
-      placeholder: porscheHomePlaceholder,
-    },
-  ],
-  'posture-checker': [
-    {
-      srcSet: `${postureLogin} 375w, ${postureLoginLarge} 750w`,
-      placeholder: postureLoginPlaceholder,
-    },
-    {
-      srcSet: `${postureList} 375w, ${postureListLarge} 750w`,
-      placeholder: postureListPlaceholder,
-    },
-    {
-      srcSet: `${postureProgress} 375w, ${postureProgressLarge} 750w`,
-      placeholder: postureProgressPlaceholder,
-    },
-  ],
-  sayit: [
-    {
-      src: sayitPopoverIdle,
-      srcSet: `${sayitPopoverIdle} 1124w`,
-      placeholder: sayitPopoverIdle,
-    },
-    {
-      src: sayitPopoverRecording,
-      srcSet: `${sayitPopoverRecording} 1128w`,
-      placeholder: sayitPopoverRecording,
-    },
-  ],
-  trekassist: [
-    {
-      srcSet: `${trekassistHomeAlert} 375w, ${trekassistHomeAlert} 800w`,
-      placeholder: trekassistHomeAlertPlaceholder,
-    },
-    {
-      srcSet: `${trekassistMapMammoth} 375w, ${trekassistMapMammoth} 800w`,
-      placeholder: trekassistMapMammothPlaceholder,
-    },
-  ],
 };
 
 const withAssets = (project, locale = 'en') => ({
   ...project,
   background: backgrounds[project.slug]?.[locale] || backgrounds[project.slug],
   path: getProjectPath(project.slug),
-  summary: {
-    ...project.summary,
-    textures: Array.isArray(summaryTextures[project.slug])
-      ? summaryTextures[project.slug]
-      : summaryTextures[project.slug]?.[locale] || [],
-  },
-  sections: project.sections.map(section => ({
+  sections: project.sections.map((section, index) => ({
     ...section,
+    // Reordered chapters keep their original public hash.
+    anchor: section.anchor ?? index + 1,
     image: typeof section.image === 'string' ? imageAssets[section.image] : section.image,
     images: section.images?.map((image, index) => (
       section.imageAlts?.[index]

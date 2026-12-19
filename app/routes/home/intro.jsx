@@ -1,169 +1,58 @@
-import { DecoderText } from '~/components/decoder-text';
-import { Button } from '~/components/button';
-import { Heading } from '~/components/heading';
-import { Section } from '~/components/section';
-import { useTheme } from '~/components/theme-provider';
-import { tokens } from '~/components/theme-provider/theme';
-import { Transition } from '~/components/transition';
-import { VisuallyHidden } from '~/components/visually-hidden';
-import { useInterval, usePrevious, useScrollToHash } from '~/hooks';
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { lazy, Suspense } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { cssProps } from '~/utils/style';
-import config from '~/config.json';
+import { Button } from '~/components/button';
+import { Section } from '~/components/section';
 import { useHydrated } from '~/hooks/useHydrated';
+import { localizePath } from '~/i18n/route';
+import config from '~/config.json';
+import { shouldSkipForDevice } from './graphics';
 import styles from './intro.module.css';
 
 const DisplacementSphere = lazy(() =>
-  import('./displacement-sphere').then(module => ({ default: module.DisplacementSphere }))
+  import('./displacement-sphere')
+    .then(module => ({ default: module.DisplacementSphere }))
+    .catch(() => ({ default: () => null }))
 );
 
-export function Intro({
-  id,
-  sectionRef,
-  name = config.name,
-  role = config.role,
-  disciplines = config.disciplines,
-  scrollTo = '/#projects',
-  listSeparator = ', ',
-  finalJoin = ', and ',
-  pauseLabel = 'Pause rotating disciplines',
-  resumeLabel = 'Resume rotating disciplines',
-  pauseTitle = 'Pause',
-  resumeTitle = 'Resume',
-  positioning,
-  projectsLabel = 'Explore selected work',
-  resumeLinkLabel = 'Download resume',
-  ...rest
-}) {
-  const { theme } = useTheme();
-  const [disciplineIndex, setDisciplineIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const prevTheme = usePrevious(theme);
-  const introLabel =
-    disciplines.length > 1
-      ? [disciplines.slice(0, -1).join(listSeparator), disciplines.slice(-1)[0]].join(
-          finalJoin
-        )
-      : disciplines[0];
-  const currentDiscipline = disciplines.find((item, index) => index === disciplineIndex);
-  const titleId = `${id}-title`;
-  const scrollToHash = useScrollToHash();
+export function Intro({ locale }) {
+  const zh = locale === 'zh';
   const isHydrated = useHydrated();
   const reduceMotion = useReducedMotion();
-
-  useInterval(
-    () => {
-      const index = (disciplineIndex + 1) % disciplines.length;
-      setDisciplineIndex(index);
-    },
-    paused || reduceMotion ? null : 5000,
-    theme
-  );
-
-  useEffect(() => {
-    if (prevTheme && prevTheme !== theme) {
-      setDisciplineIndex(0);
-    }
-  }, [theme, prevTheme]);
-
-  const handleScrollClick = event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    scrollToHash(event.currentTarget.href);
-  };
-
   return (
-    <Section
-      className={styles.intro}
-      as="section"
-      ref={sectionRef}
-      id={id}
-      aria-labelledby={titleId}
-      tabIndex={-1}
-      {...rest}
-    >
-      <Transition in key={theme} timeout={3000}>
-        {({ visible, status }) => (
-          <>
-            {isHydrated && (
-              <Suspense>
-                <DisplacementSphere />
-              </Suspense>
-            )}
-            <header className={styles.text}>
-              <h1 className={styles.name} data-visible={visible} id={titleId}>
-                <DecoderText text={name} delay={500} />
-              </h1>
-              <Heading level={0} as="h2" className={styles.title}>
-                <VisuallyHidden className={styles.label}>
-                  {`${role} + ${introLabel}`}
-                </VisuallyHidden>
-                <span aria-hidden className={styles.row}>
-                  <span
-                    className={styles.word}
-                    data-status={status}
-                    style={cssProps({ delay: tokens.base.durationXS })}
-                  >
-                    {role}
-                  </span>
-                  <span className={styles.line} data-status={status} />
-                </span>
-                <span className={styles.row}>
-                  {disciplines.map(item => (
-                    <Transition
-                      unmount
-                      in={item === currentDiscipline}
-                      timeout={{ enter: 3000, exit: 2000 }}
-                      key={item}
-                    >
-                      {({ status, nodeRef }) => (
-                        <span
-                          aria-hidden
-                          ref={nodeRef}
-                          className={styles.word}
-                          data-plus={true}
-                          data-status={status}
-                          style={cssProps({ delay: tokens.base.durationL })}
-                        >
-                          {item}
-                        </span>
-                      )}
-                    </Transition>
-                  ))}
-                  <button
-                    type="button"
-                    className={styles.disciplineToggle}
-                    onClick={() => setPaused(p => !p)}
-                    aria-pressed={paused}
-                    aria-label={paused ? resumeLabel : pauseLabel}
-                    title={paused ? resumeTitle : pauseTitle}
-                  >
-                    {paused ? (
-                      <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    ) : (
-                      <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
-                      </svg>
-                    )}
-                  </button>
-                </span>
-              </Heading>
-              <p className={styles.positioning}>{positioning}</p>
-              <div className={styles.actions}>
-                <Button href={scrollTo} onClick={handleScrollClick} iconEnd="arrow-right">
-                  {projectsLabel}
-                </Button>
-                <Button secondary href="/resume.pdf" download icon="resume">
-                  {resumeLinkLabel}
-                </Button>
-              </div>
-            </header>
-          </>
-        )}
-      </Transition>
+    <Section as="header" id="intro" tabIndex={-1} className={styles.intro}>
+      {isHydrated && !reduceMotion && !shouldSkipForDevice() && (
+        <Suspense fallback={null}>
+          <DisplacementSphere />
+        </Suspense>
+      )}
+      <div className={styles.text}>
+        <h1 id="intro-title" className={styles.name}>
+          {zh ? '牛拙 Prince' : config.name}
+        </h1>
+        <p className={styles.title}>{config.role}</p>
+        <div className={styles.about}>
+          <p className={styles.positioning}>
+            {zh
+              ? '我做产品设计，也写代码。我在塔夫茨大学读人因工程，关注人怎样使用和控制 AI。'
+              : 'I’m a product designer studying human factors at Tufts. I build tools that let people check and control what AI does.'}
+          </p>
+          <nav
+            className={styles.actions}
+            aria-label={zh ? '简历与联系' : 'Resume and contact'}
+          >
+            <Button secondary href="/resume.pdf" download icon="resume">
+              {zh ? '下载简历' : 'Download resume'}
+            </Button>
+            <Button
+              secondary
+              href={localizePath('/contact', locale)}
+              iconEnd="arrow-right"
+            >
+              {zh ? '联系我' : 'Contact'}
+            </Button>
+          </nav>
+        </div>
+      </div>
     </Section>
   );
 }

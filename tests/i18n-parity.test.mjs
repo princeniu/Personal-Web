@@ -70,3 +70,66 @@ test('every referenced image key resolves in imageAssets', () => {
     `content references image keys missing from imageAssets: ${missing.join(', ')}`
   );
 });
+
+const anchors = project =>
+  project.sections.map((section, index) => section.anchor ?? index + 1);
+
+test('reordering preserves each numbered chapter and its translation', () => {
+  for (const [index, en] of enProjects.entries()) {
+    const zh = zhProjects[index];
+    const ids = anchors(en);
+    assert.deepEqual(anchors(zh), ids, en.slug);
+    assert.deepEqual(
+      [...ids].sort((a, b) => a - b),
+      ids.map((_, i) => i + 1),
+      en.slug
+    );
+    assert.equal(zh.url, en.url, en.slug);
+    const measures = project => project.sections.flatMap(section =>
+      (section.metrics ?? []).map(metric => metric.value.match(/[\d.%:/+–]+/g))
+    );
+    assert.deepEqual(measures(zh), measures(en), en.slug);
+    for (const [i, section] of en.sections.entries()) {
+      const sample = section.sample;
+      const translation = zh.sections[i].sample;
+      assert.equal(translation?.total, sample?.total, en.slug);
+      assert.equal(translation?.count, sample?.count, en.slug);
+      if (sample) {
+        assert.ok(sample.label && translation.label, en.slug);
+        assert.ok(Number.isInteger(sample.total) && sample.total > 0);
+        assert.ok(Number.isInteger(sample.count) && sample.count >= 0);
+        assert.ok(sample.count <= sample.total);
+      }
+    }
+    const moments = project =>
+      project.opening?.moments?.map(({ time, highlight }) => [time, highlight]);
+    assert.deepEqual(moments(zh), moments(en), en.slug);
+    for (const key of ['section', 'slide', 'shareSection', 'jump', 'focus']) {
+      assert.deepEqual(zh.opening?.[key], en.opening?.[key], en.slug + ' ' + key);
+    }
+  }
+});
+
+test('both languages have usable opening images, captions and chapter links', () => {
+  for (const project of [...enProjects, ...zhProjects]) {
+    const { slug, sections, opening } = project;
+    for (const section of sections.filter(section => section.images)) {
+      assert.equal(section.imageAlts?.length, section.images.length, slug);
+      assert.ok(section.imageAlts.every(alt => alt.trim()), slug);
+    }
+    if (!opening) continue;
+    const find = n => sections[anchors(project).indexOf(n)];
+    assert.ok(opening.context && opening.caption && opening.action, slug);
+    const visual = find(opening.section);
+    if (opening.slide != null) {
+      assert.ok(visual.images[opening.slide] && visual.imageAlts[opening.slide], slug);
+    } else {
+      assert.ok(visual.image && visual.alt, slug);
+    }
+    assert.ok(find(opening.jump ?? opening.section).heading, slug);
+    if (opening.shareSection) {
+      const share = find(opening.shareSection);
+      assert.ok(share.image && share.alt, slug);
+    }
+  }
+});

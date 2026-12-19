@@ -1,0 +1,40 @@
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--spaceS);
+  background: var(--backgroundLight);
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid color-mix(in srgb, var(--text) 17%, transparent);
+    pointer-events: none;
+  }
+
+  & img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    color: var(--textBody);
+    font-size: var(--fontSizeBodyS);
+    line-height: var(--lineHeightBody);
+  }
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  padding: var(--spaceM);
+  overflow: auto;
+  color: var(--textBody);
+  font-size: var(--fontSizeBodyS);
+  line-height: var(--lineHeightBody);
+}

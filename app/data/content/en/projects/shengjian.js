@@ -1,328 +1,354 @@
 export const shengjianProject = {
-  "slug": "shengjian",
-  "title": "Shengjian",
-  "description": "A private classroom companion that connects bilingual captions, learning markers, and timestamped photos with replay, course organization, and study notes.",
-  "roles": [
-    "Product & Interaction Design",
-    "Full-stack Development",
-    "AI Integration"
-  ],
-  "url": "https://shengjian.princeniu.com",
-  "linkLabel": "Invite-only app",
-  caseFacts: [
-    { label: 'Period', value: 'September 2026' },
-    { label: 'Status', value: 'Deployed Web product · Invite-only' },
-  ],
-  caseBrief: {
-    label: 'Case study at a glance',
-    items: [
-      { label: 'Problem', value: 'Bilingual learners need to follow a lesson and find the original passage during later review.' },
-      { label: 'Design decision', value: 'Pair source and translation, connect paragraph timestamps to replay, and separate saving, transcript completion, and archiving.' },
-      { label: 'Result and scope', value: 'An invite-only Web product with documented real use and isolated checks. A broader learner study remains proposed.' },
+  slug: 'shengjian',
+  title: 'Shengjian',
+  description:
+    'I built Shengjian for bilingual classes. By the time you mark a question, the sentence may be over. I set replay to start ten seconds earlier, with the slide and both languages in view.',
+  roles: ['Product & Interaction Design', 'Full-stack Development', 'AI Integration'],
+  url: 'https://shengjian.princeniu.com',
+  linkLabel: 'Open invite-only app',
+  opening: {
+    focus: { x: 0.20, y: 0.24 },
+    context: 'Independent web app · Invite only',
+    section: 9,
+    action: 'Watch the 28-second demo',
+    caption: 'Sample lesson',
+    moments: [
+      { time: '00:20', label: 'Slide captured' },
+      { time: '00:25', label: 'Replay starts', highlight: true },
+      { time: '00:35', label: 'Question marked' },
     ],
+    shareSection: 1,
+    jump: 4,
   },
-  "summary": {
-    "title": "Shengjian",
-    "description": "Connect bilingual captions, question markers, and classroom photos to original audio and later review. Show saving, transcription, and archiving as distinct stages.",
-    "modelType": "laptop",
-    "modelAlt": "Shengjian",
-    "quickFacts": [
-      {
-        "label": "Focus",
-        "value": "Learning workflows · State and recovery design"
-      },
-      {
-        "label": "Build",
-        "value": "Independent design and full-stack Web development"
-      },
-      {
-        "label": "Scope",
-        "value": "Personal bilingual learning · Deployed, invite-only"
-      }
-    ]
+  summary: {
+    title: 'Shengjian',
+    description:
+      'I built a bilingual classroom tool. A question marked at 00:35 replays from 00:25, with the slide and both languages in view.',
+    ctaLabel: 'See how replay works',
+    modelType: 'laptop',
+    modelAlt: 'Shengjian classroom replay on a laptop with a sample question and slide',
   },
-  "sections": [
+  sections: [
     {
-      "type": "hero-image",
-      "image": {
-        "src": "/projects/shengjian/cover-v2-en.webp",
-        "width": 1600,
-        "height": 1000
+      anchor: 4,
+      type: 'video',
+      heading: 'A 28-second product demo',
+      body: [],
+      src: '/projects/shengjian/promo-v2-en.mp4',
+      poster: '/projects/shengjian/poster-v2-en.webp',
+      caption:
+        'An edited demo of bilingual reading, question markers, classroom photos, replay, and review, with English titles over the original interface. Fictional lesson content and synthetic input; not a test of recognition accuracy or live latency. Music and sound effects, without narration.',
+    },
+    {
+      anchor: 2,
+      type: 'text',
+      heading: 'Why I kept the timestamp with the audio',
+      body: [
+        'I wanted to mark a question without stopping to type it. A translated paragraph may break in a different place once the transcript settles, so I stored the position in the audio. The marker still points to the same moment when the text changes.',
+        'I designed and built the web app, from browser recording and transcription to storage and recovery. It started with my own study routine and a second invited account.',
+      ],
+    },
+    {
+      anchor: 9,
+      type: 'image',
+      heading: 'A mark takes one tap. Review is a separate choice.',
+      body: [
+        'The live screen offers “question” and “important.” After class I can open either marker, listen to the lead-in and check the nearest earlier slide. Playing the clip does not clear the item. I mark it reviewed myself and can undo that choice.',
+      ],
+      image: {
+        src: '/projects/shengjian/markers-v2.webp',
+        width: 2546,
+        height: 1776,
       },
-      "alt": "Shengjian cover with the current icon and an actual question-marker card over fictional lesson content"
+      alt: 'Actual question marker with ten-second rewind, nearby bilingual text, preceding classroom photo, and manual review control',
     },
     {
-      "type": "text",
-      "heading": "The problem: understanding now, finding it later",
-      "body": [
-        "In a bilingual lesson, listening, comparing languages, and deciding what to write compete for attention. Captions help with immediate understanding, but reviewing a difficult idea later also means finding the question, the original audio, and the slide being discussed. I treated that transition from following a lesson to revisiting it as the core product problem.",
-        "The starting point was my own learning workflow and a second pre-created account, rather than interviews with a wider learner population. I owned product scoping, interaction design, browser audio capture, AI-service integration, storage and recovery, and deployment."
-      ]
-    },
-    {
-      "type": "timeline",
-      "heading": "Design around the learning task",
-      "body": [
-        "The workflow now spans preparation, live listening, and later review. These tasks describe the implemented product, not findings from a formal task study."
+      anchor: 8,
+      type: 'image',
+      heading: 'When the text should stop following playback',
+      body: [
+        'During replay the current paragraph follows the audio. As soon as keyboard focus moves into the text, I pause the automatic scrolling. That way a person checking an earlier line can finish reading it.',
       ],
-      "items": [
-        {
-          "title": "Prepare",
-          "description": "Choose a course and language direction. Add recognition terms or explicitly reuse the course’s previous terms when useful."
-        },
-        {
-          "title": "Follow",
-          "description": "Start recording and read paired original and translated text while keeping the lesson in view."
-        },
-        {
-          "title": "Keep",
-          "description": "Mark a question or important point and save a classroom photo at its audio position."
-        },
-        {
-          "title": "Return",
-          "description": "Replay a paragraph or start ten seconds before a marker, with nearby bilingual text and the preceding photo."
-        },
-        {
-          "title": "Review",
-          "description": "Mark items as reviewed, revisit lessons by course, and check structured notes against the original material."
-        }
-      ]
-    },
-    {
-      "type": "video",
-      "heading": "A 28-second product demo",
-      "body": [],
-      "src": "/projects/shengjian/promo-v2-en.mp4",
-      "poster": "/projects/shengjian/poster-v2-en.webp",
-      "caption": "An edited demo of bilingual reading, question markers, classroom photos, replay, and review, with English titles over the original interface. Fictional lesson content and synthetic input; not a test of recognition accuracy or live latency. Music and sound effects, without narration."
-    },
-    {
-      "type": "text",
-      "heading": "Scope: a working Web product for a small, known audience",
-      "body": [
-        "I chose a browser-based product for personal Mac and iPad use. Recording-only and live bilingual modes share a recording library. The current workflow adds optional course selection, recognition-term reuse, classroom photos, question and important-point markers, and manual review status alongside paragraph replay and study notes.",
-        "Course names organize a person’s recordings. Term reuse is explicit and uses the most recent completed live recording for that course; it is not a shared glossary or a guarantee that specialist words will be recognized correctly.",
-        "Capture still needs a foreground page and an awake screen. The product warns about that condition and responds to an interrupted microphone. Public signup, payment, and native-app distribution remain deferred."
-      ]
-    },
-    {
-      "type": "image",
-      "heading": "Live: keep attention on the conversation",
-      "body": [
-        "Once recording begins, inactive language and mode settings collapse while pause, finish, learning markers, and the camera remain reachable. This reserves more of the screen for the material being heard.",
-        "Original and translated text are paired in the same passage. Focus mode and font controls adjust reading without changing the recording state. Elapsed session time remains separate from saved audio duration, because a pause contributes to the former."
-      ],
-      "image": {
-        "src": "/projects/shengjian/live-v2.webp",
-        "width": 2880,
-        "height": 2000
+      image: {
+        src: '/projects/shengjian/playback-v2.webp',
+        width: 2880,
+        height: 2240,
       },
-      "alt": "Current live bilingual workspace with real question, important-point, and classroom-photo controls over scripted captions"
+      alt: 'Current bilingual replay interface with a timestamped fictional classroom photo',
     },
     {
-      "type": "image",
-      "heading": "Keep the slide with the moment",
-      "body": [
-        "A classroom photo keeps its position in the recorded audio. It appears alongside the relevant bilingual passage, or as a separate image card when there is no matching text. The learner can enlarge it, replay that moment, or adjust its placement.",
-        "Photos save through their own device queue, so an image-upload failure does not stop microphone capture. Audio can be saved while a photo is still pending; the interface keeps that distinction visible and waits for accepted photos before completing the cloud archive."
+      anchor: 7,
+      type: 'image',
+      heading: 'How I matched a photo to a passage',
+      body: [
+        'A classroom photo keeps its position in the recorded audio. It appears alongside the relevant bilingual passage, or as a separate image card when there is no matching text. The learner can enlarge it, replay that moment, or adjust its placement.',
+        'I gave photos a separate queue on the device. If an upload fails, the microphone keeps recording. I show which photos still need to upload and wait for all accepted photos before marking the cloud archive complete.',
       ],
-      "image": {
-        "src": "/projects/shengjian/photos-v2.webp",
-        "width": 2532,
-        "height": 1200
+      image: {
+        src: '/projects/shengjian/photos-v2.webp',
+        width: 2532,
+        height: 1200,
       },
-      "alt": "Actual bilingual passage with a timestamped fictional signal-detection slide"
-    },
-    {
-      "type": "image",
-      "heading": "Replay: return to the difficult passage",
-      "body": [
-        "Paragraph timestamps remain a direct route back to the original audio. A learner can replay the sentence they want to check, change speed, and use short skips without searching through an entire lesson.",
-        "Following the current paragraph helps during playback, while keyboard focus entering the text pauses following for deliberate reading. Photos also have their own replay action, and enlarging an image does not trigger paragraph playback."
-      ],
-      "image": {
-        "src": "/projects/shengjian/playback-v2.webp",
-        "width": 2880,
-        "height": 2240
-      },
-      "alt": "Current bilingual replay interface with a timestamped fictional classroom photo"
-    },
-    {
-      "type": "image",
-      "heading": "Mark now, return after class",
-      "body": [
-        "The live workspace offers two quick marks: a question and an important point. Each stores an audio position rather than a paragraph ID, so later transcript layout changes do not move the original moment.",
-        "After class, a marker can replay from ten seconds earlier and show nearby bilingual text plus the nearest preceding classroom photo. The learner explicitly marks it as reviewed, can filter pending or reviewed items, and can change it back. Reviewed records an action; it does not certify understanding or transcript accuracy."
-      ],
-      "image": {
-        "src": "/projects/shengjian/markers-v2.webp",
-        "width": 2546,
-        "height": 1776
-      },
-      "alt": "Actual question marker with ten-second rewind, nearby bilingual text, preceding classroom photo, and manual review control"
-    },
-    {
-      "type": "image",
-      "heading": "Review: check notes against the source",
-      "body": [
-        "Study notes group an overview, topic explanations, details, source examples, explicit tasks, and points needing confirmation. Empty tasks or uncertainties are omitted, and the prompt asks the service to stay within the transcript.",
-        "Generation is a deliberate request. Results are cached and replacement requires explicit regeneration; a failed or incomplete request preserves the previous notes. Changing a course or review status does not trigger an AI request. Photos are not sent to the notes service.",
-        "The screenshot shows manually prepared notes for the same fictional lesson. Model output still requires checking against the bilingual transcript and original audio."
-      ],
-      "image": {
-        "src": "/projects/shengjian/notes-v2.webp",
-        "width": 2880,
-        "height": 2400
-      },
-      "alt": "Current study-notes interface with manually prepared fictional lesson notes"
-    },
-    {
-      "type": "image",
-      "heading": "Organize lessons for the next review",
-      "body": [
-        "Course labels and filters make the recording library useful across multiple lessons. Course filtering combines with name, date, and language search, while a pending-review filter helps a learner find recordings with questions still to revisit.",
-        "Course assignments and manual review status persist with the recording and its archive. The saved-audio state remains separate from review progress and cloud-backup status; completing one does not silently complete the others."
-      ],
-      "image": {
-        "src": "/projects/shengjian/library-v2.webp",
-        "width": 2880,
-        "height": 2000
-      },
-      "alt": "Actual recording library with fictional course labels and pending-review counts"
-    },
-    {
-      "type": "image-text",
-      "heading": "Reading across screen sizes",
-      "body": [
-        "Narrow layouts keep the reading area and playback controls reachable. Learning markers scroll within their own list, while the player stays available; photos can be enlarged without accidentally starting playback.",
-        "The image is a fresh capture of actual components at a simulated 390-pixel viewport. Earlier interface checks covered short screens, large text, keyboard access, and reading-position retention. Physical-device acceptance of the combined photo, marker, and long-lesson workflow remains a separate check."
-      ],
-      "image": {
-        "src": "/projects/shengjian/phone-v2.webp",
-        "width": 780,
-        "height": 1688
-      },
-      "portrait": true,
-      "alt": "Current bilingual replay interface at a simulated 390-pixel viewport"
-    },
-    {
-      "type": "timeline",
-      "heading": "Documented iteration: issue, change, check",
-      "body": [
-        "These examples come from the September 29 interface review and isolated browser checks. They are concrete implementation revisions, not before-and-after participant performance measures."
-      ],
-      "items": [
-        {
-          "title": "A crowded live workspace",
-          "description": "Inactive settings consumed reading space. They now collapse during capture; the simulated landscape iPad layout retained about 476 px for live text."
-        },
-        {
-          "title": "Secondary controls displaced the text",
-          "description": "Export details moved into a popover. The browser check confirmed that opening export information did not change reading-area height."
-        },
-        {
-          "title": "Reading context was lost",
-          "description": "The notes instance is retained after first visit. A 32 px-font check preserved a 374.5 px scroll position after switching away and back."
-        },
-        {
-          "title": "Search depended on the current title",
-          "description": "Language aliases and direction codes now participate in search. Renaming a synthetic recording did not remove it from an English-language query."
-        }
-      ]
-    },
-    {
-      "type": "image",
-      "heading": "A completion message must say what actually completed",
-      "body": [
-        "Ending microphone capture, finishing the transcript, and verifying the cloud archive remain independent events. Photos introduce another pending-save condition, so saved audio can coexist with an image still waiting to upload.",
-        "With durable device storage available, short upload failures can retry without immediately ending capture. The app stops when the pending queue approaches its capacity or saving can no longer continue safely, and keeps a recovery path. A recognition disconnect is reported separately; the missing interval is not automatically translated."
-      ],
-      "image": {
-        "src": "/projects/shengjian/states-v2-en.svg",
-        "width": 1600,
-        "height": 1000
-      },
-      "alt": "Schematic of independent audio saving, transcript completion, and cloud archive states with failure boundaries"
-    },
-    {
-      "type": "image",
-      "heading": "Architecture: separate the live path from the durable path",
+      alt: 'Actual bilingual passage with a timestamped fictional signal-detection slide',
       detail: true,
-      "body": [
-        "The browser streams PCM to the transcription provider while packaging WAV segments for the server. Sequence numbers, sample offsets, and hashes validate saving. Classroom photos and learning markers use audio sample positions; photos have a separate persistent device queue.",
-        "Course settings, recognition terms, review state, photos, transcript, audio, and notes travel with the recording archive. Cloud transfer remains a separate job with read-back verification. Notes receive transcript text, while classroom photos stay out of both the transcription stream and notes request."
+    },
+    {
+      anchor: 6,
+      type: 'image',
+      heading: 'What stays on screen while recording',
+      body: [
+        'Once recording begins, inactive language and mode settings collapse while pause, finish, learning markers, and the camera remain reachable. This reserves more of the screen for the material being heard.',
+        'Original and translated text are paired in the same passage. Focus mode and font controls adjust reading without changing the recording state. Elapsed session time remains separate from saved audio duration, because a pause contributes to the former.',
       ],
-      "image": {
-        "src": "/projects/shengjian/architecture-v2-en.svg",
-        "width": 1600,
-        "height": 1000
+      image: {
+        src: '/projects/shengjian/live-v2.webp',
+        width: 2880,
+        height: 2000,
       },
-      "alt": "Implementation map showing browser audio, Soniox captions, Node persistence, OpenAI notes, and private Supabase archives"
-    },
-    {
-      "type": "text",
-      "heading": "Recovery: check the recording, not just the download",
+      alt: 'Current live bilingual workspace with real question, important-point, and classroom-photo controls over scripted captions',
       detail: true,
-      "body": [
-        "Recovery must restore a usable recording with the correct ownership and supporting material. Earlier isolated drills checked audio hashes, transcript, notes, title, and owner, and rejected corrupt objects, wrong accounts, and attempts to overwrite an existing recording.",
-        "An October 9 synthetic drill against real private cloud storage also restored photos, course and term settings, manual review state, and merged recordings in independent empty directories. This is documented storage evidence, not a test of real classroom recognition, long iPad sessions, or full host and DNS failover."
-      ]
     },
     {
-      "type": "text",
-      "heading": "Private access and deliberate resource use",
+      anchor: 12,
+      type: 'image-text',
+      heading: 'Reading on a narrow screen',
+      body: [
+        'Narrow layouts keep the reading area and playback controls reachable. Learning markers scroll within their own list, while the player stays available; photos can be enlarged without accidentally starting playback.',
+        'I captured the working interface in a browser at 390 pixels wide. I checked short screens, large text, keyboard access and reading position. I still need to test photos and markers together during a long class on a physical device.',
+      ],
+      image: {
+        src: '/projects/shengjian/phone-v2.webp',
+        width: 780,
+        height: 1688,
+      },
+      portrait: true,
+      alt: 'Current bilingual replay interface at a simulated 390-pixel viewport',
       detail: true,
-      "body": [
-        "Pre-created accounts and server-side recording ownership define the access boundary. A recording URL is not sufficient permission to read another account’s material. Audio reaches the transcription provider; audio, text, photos, and study metadata are saved on the server and in private cloud storage. This is not end-to-end encryption or local-only processing.",
-        "Notes have per-account and service-wide concurrency limits, cached results, and explicit regeneration. The app distinguishes estimated AI use from a supplier bill. Private-beta quotas reject new requests at the limit while preserving access to existing recordings."
-      ]
     },
     {
-      "type": "metrics",
-      "heading": "Evidence: what was checked, and how",
-      "body": [
-        "Real use, user-reported acceptance, and isolated failure drills answer different questions. I keep those evidence types separate rather than combining them into a single reliability or learning-effectiveness claim."
+      anchor: 13,
+      type: 'timeline',
+      heading: 'What changed after I checked the reading view',
+      body: [
+        'On September 29 I checked how the reading view behaved in a browser. These are changes I could verify on screen. I haven’t measured how they affect reading performance.',
       ],
-      "metrics": [
+      items: [
         {
-          "value": "51:56",
-          "label": "Recorded real-session duration"
+          title: 'A crowded live workspace',
+          description:
+            'I hid inactive settings during recording. On a simulated landscape iPad, that left about 476 px for live text.',
         },
         {
-          "value": "2",
-          "label": "Accounts in the isolation check"
+          title: 'Secondary controls displaced the text',
+          description:
+            'Export details moved into a popover. The browser check confirmed that opening export information did not change reading-area height.',
         },
         {
-          "value": "16",
-          "label": "Items in the September 29 interface review"
-        }
+          title: 'Reading context was lost',
+          description:
+            'I kept the notes view mounted after the first visit. With text set to 32 px, I switched to the transcript and back. The scroll position held at 374.5 px.',
+        },
+        {
+          title: 'Search depended on the current title',
+          description:
+            'I added language aliases and direction codes to search. After renaming a test recording, I could still find it by its original language, English.',
+        },
       ],
-      "evidence": [
-        {
-          "label": "Real recording",
-          "value": "A 3,116.456-second recording and completed cloud archive are documented; the user accepted the roughly one-hour run. A two-hour test was explicitly cancelled."
-        },
-        {
-          "label": "Account and accessibility checks",
-          "value": "The user confirmed that two accounts could not see each other’s recordings and completed iPad VoiceOver acceptance. This is not a full WCAG audit."
-        },
-        {
-          "label": "Isolated UI checks",
-          "value": "September 29 checks covered focus, text size, search, scroll retention, and layout. October 9 synthetic component checks covered photos, marker replay, course filtering, and manual review persistence. Those checks do not establish real-device or learning-effectiveness results."
-        },
-        {
-          "label": "Failure and recovery checks",
-          "value": "Independent-process drills check integrity and rejection paths. Documented real-cloud checks include an earlier single-recording recovery and an October 9 synthetic recording/photo/study-state drill. Full host and DNS failover remain untested."
-        }
-      ]
     },
     {
-      "type": "outcome",
-      "heading": "What I learned: make each promise explicit",
-      "body": [
-        "The difficult design work was deciding what each state promises. A visible translation, saved audio, an uploaded photo, a reviewed question, and a verified cloud copy are different outcomes. Keeping those distinctions visible makes the classroom-to-review workflow easier to reason about.",
-        "The next evaluation should ask new invited learners to prepare a lesson, mark a difficult moment, capture a slide, replay it, and return to their pending questions. Task completion, errors, and whether questions are actually revisited would test the workflow. This is proposed work, not a completed participant study."
-      ]
-    }
-  ]
+      anchor: 14,
+      type: 'image',
+      heading: '“Saved” can mean three different things',
+      body: [
+        'Stopping the microphone, finishing the transcript and verifying the cloud archive happen at different times. I showed separate states because an audio file can be safe on the device while a slide is still waiting to upload.',
+        'If a connection drops briefly, the device can queue pending uploads while storage allows. A gap in live recognition is shown separately. The missing interval is not automatically translated.',
+      ],
+      image: {
+        src: '/projects/shengjian/states-v2-en.svg',
+        width: 1600,
+        height: 1000,
+      },
+      alt: 'Schematic of independent audio saving, transcript completion, and cloud archive states with failure boundaries',
+    },
+    {
+      anchor: 18,
+      type: 'metrics',
+      heading: 'One real recording and separate recovery tests',
+      body: [
+        'A real session ran for 51 minutes and 56 seconds and its cloud archive completed. I checked recovery separately with controlled test recordings. Neither check measures how accurately someone followed a class.',
+      ],
+      metrics: [
+        {
+          value: '51:56',
+          label: 'Recorded real-session duration',
+        },
+        {
+          value: '2',
+          label: 'Accounts in the isolation check',
+        },
+        {
+          value: '16',
+          label: 'Items in the September 29 interface review',
+        },
+      ],
+      evidence: [
+        {
+          label: 'Real recording',
+          value:
+            'This run lasted 3,116.456 seconds, just under an hour. The planned two-hour test was cancelled.',
+        },
+        {
+          label: 'Account and accessibility checks',
+          value:
+            'The person testing the app confirmed that the two accounts could not see each other’s recordings and tried VoiceOver on iPad. A full WCAG audit is still outstanding.',
+        },
+        {
+          label: 'Isolated UI checks',
+          value:
+            'September 29 checks covered focus, text size, search, scroll retention, and layout. October 9 synthetic component checks covered photos, marker replay, course filtering, and manual review persistence. Those checks do not establish real-device or learning-effectiveness results.',
+        },
+        {
+          label: 'Failure and recovery checks',
+          value:
+            'I used a separate process to check file integrity and failed recovery attempts. I restored one recording from cloud storage, then ran an October 9 drill with sample audio, photos and study progress. Full host and DNS failover remain untested.',
+        },
+      ],
+    },
+    {
+      anchor: 15,
+      type: 'image',
+      heading: 'How live captions and saved audio travel',
+      detail: true,
+      body: [
+        'The browser streams PCM to the transcription provider while packaging WAV segments for the server. Sequence numbers, sample offsets, and hashes validate saving. Classroom photos and learning markers use audio sample positions; photos have a separate persistent device queue.',
+        'Course settings, recognition terms, review state, photos, transcript, audio, and notes travel with the recording archive. Cloud transfer remains a separate job with read-back verification. Notes receive transcript text, while classroom photos stay out of both the transcription stream and notes request.',
+      ],
+      image: {
+        src: '/projects/shengjian/architecture-v2-en.svg',
+        width: 1600,
+        height: 1000,
+      },
+      alt: 'Implementation map showing browser audio, Soniox captions, Node persistence, OpenAI notes, and private Supabase archives',
+    },
+    {
+      anchor: 16,
+      type: 'text',
+      heading: 'How I checked a restored recording',
+      detail: true,
+      body: [
+        'Could I open the right recording in the right account and find the original notes? I checked the audio hash, transcript, notes, title and owner. The restore process rejected corrupt files, account mismatches and requests that would overwrite a recording.',
+        'On October 9 I restored test material from the actual private cloud store into empty directories. I checked the photos, courses, terminology settings, manual review status and merged recordings alongside the audio. This drill tested storage recovery only.',
+      ],
+    },
+    {
+      anchor: 17,
+      type: 'text',
+      heading: 'Account access and service limits',
+      detail: true,
+      body: [
+        'I set up accounts by invitation. The server checks recording ownership, so a link alone doesn’t grant access. Audio goes to the transcription provider. The server and private cloud store audio, text, photos and study progress. Data leaves the device and is not end-to-end encrypted.',
+        'I limit simultaneous requests per account and across the service. Saved notes stay available until someone asks for a new version. The usage estimate is separate from the provider’s bill. A beta user who reaches the request limit can still open existing recordings.',
+      ],
+    },
+    {
+      anchor: 3,
+      type: 'timeline',
+      heading: 'Before, during and after class',
+      body: [
+        'The workflow now spans preparation, live listening, and later review. These tasks describe the implemented product, not findings from a formal task study.',
+      ],
+      items: [
+        {
+          title: 'Prepare',
+          description:
+            'Choose a course and language direction. Add recognition terms or explicitly reuse the course’s previous terms when useful.',
+        },
+        {
+          title: 'Follow',
+          description:
+            'Start recording and read paired original and translated text while keeping the lesson in view.',
+        },
+        {
+          title: 'Keep',
+          description:
+            'Mark a question or important point and save a classroom photo at its audio position.',
+        },
+        {
+          title: 'Return',
+          description:
+            'Replay a paragraph or start ten seconds before a marker, with nearby bilingual text and the preceding photo.',
+        },
+        {
+          title: 'Review',
+          description:
+            'Mark items as reviewed, revisit lessons by course, and check structured notes against the original material.',
+        },
+      ],
+      detail: true,
+    },
+    {
+      anchor: 5,
+      type: 'text',
+      heading: 'What an invited account can do',
+      body: [
+        'I built the web app for my own Mac and iPad. Recording with or without live bilingual captions uses the same library. During class I can take photos and mark a question or a key point. Later I can replay a paragraph, check notes and mark an item as reviewed.',
+        'I can bring in terms from the last completed live recording for that course. This vocabulary stays private. Adding a term doesn’t guarantee it will be transcribed correctly.',
+        'Capture still needs a foreground page and an awake screen. The product warns about that condition and responds to an interrupted microphone. Public signup, payment, and native-app distribution remain deferred.',
+      ],
+      detail: true,
+    },
+    {
+      anchor: 11,
+      type: 'image',
+      heading: 'Finding the next lesson to review',
+      body: [
+        'Course labels and filters make the recording library useful across multiple lessons. Course filtering combines with name, date, and language search, while a pending-review filter helps a learner find recordings with questions still to revisit.',
+        'Course and review status travel with the archive. Marking a question as reviewed has no effect on whether the audio has been saved or backed up.',
+      ],
+      image: {
+        src: '/projects/shengjian/library-v2.webp',
+        width: 2880,
+        height: 2000,
+      },
+      alt: 'Actual recording library with fictional course labels and pending-review counts',
+      detail: true,
+    },
+    {
+      anchor: 10,
+      type: 'image',
+      heading: 'Checking generated notes against the audio',
+      body: [
+        'Study notes group an overview, topic explanations, details, source examples, explicit tasks, and points needing confirmation. Empty tasks or uncertainties are omitted, and the prompt asks the service to stay within the transcript.',
+        'I only request notes when someone asks for them. The previous version stays in place if a new request fails or comes back incomplete. Changing the course or review status never triggers a request, and the notes service never receives classroom photos.',
+        'The screenshot shows manually prepared notes for the same fictional lesson. Model output still requires checking against the bilingual transcript and original audio.',
+      ],
+      image: {
+        src: '/projects/shengjian/notes-v2.webp',
+        width: 2880,
+        height: 2400,
+      },
+      alt: 'Current study-notes interface with manually prepared fictional lesson notes',
+      detail: true,
+    },
+    {
+      anchor: 1,
+      type: 'hero-image',
+      image: {
+        src: '/projects/shengjian/cover-v2-en.webp',
+        width: 1600,
+        height: 1000,
+      },
+      alt: 'Shengjian cover with the current icon and an actual question-marker card over fictional lesson content',
+      detail: true,
+      heading: 'The classroom view at a glance',
+    },
+    {
+      anchor: 19,
+      type: 'outcome',
+      heading: 'What I still want to find out',
+      body: [
+        'I can check that a marker brings back the right audio. To find out whether it helps someone learn, I’d need to watch invited learners return after class and see which questions they actually revisit.',
+      ],
+    },
+  ],
 };

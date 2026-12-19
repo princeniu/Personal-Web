@@ -2,7 +2,7 @@ export const allWorkProject = {
   "slug": "all-work",
   "title": "全部项目",
   "indexLayout": true,
-  "description": "按项目类型浏览产品、行业实践与研究原型，查看设计重点与证据。",
+  "description": "我独立开发的产品、与工程团队合作的项目，以及做过可用性测试的原型。",
   "roles": [],
   "summary": {
     "title": "全部项目",
@@ -21,13 +21,9 @@ export const allWorkProject = {
           "category": "products",
           "timeframe": "2026 年 9 月",
           "context": "个人产品",
-          "status": "已部署 Web 产品 · 邀请制",
-          "description": "将双语课堂字幕、疑点和课件照片连接到原音回听与课后复习。",
-          "evidence": "记录了 51:56 真实音频，并保留隔离界面与归档恢复检查记录。",
-          "tags": [
-            "任务流程",
-            "状态与恢复"
-          ],
+          "status": "Web 应用 · 仅限受邀用户",
+          "description": "我把声间的回听起点放在疑问标记前 10 秒，方便对照双语原文和课件。",
+          "evidence": "一段 51 分 56 秒的真实录音完成了云端归档。",
           "href": "/zh/projects/shengjian"
         },
         {
@@ -37,12 +33,8 @@ export const allWorkProject = {
           "timeframe": "2026 年 9 月",
           "context": "个人产品",
           "status": "macOS 早期版本",
-          "description": "找回之前复制的内容，经过搜索与完整预览，再选择需要的格式贴回应用。",
-          "evidence": "已交付签名、公证的 macOS 安装包，配有隔离回归测试与实机验证记录。",
-          "tags": [
-            "信息查找",
-            "交互设计"
-          ],
+          "description": "我做了一个 Mac 剪贴板工具。粘贴之前可以先查找、看全文，再选格式。",
+          "evidence": "早期版本有真机检查记录，安装包已签名并通过公证。",
           "href": "/zh/projects/clipmori"
         },
         {
@@ -51,13 +43,9 @@ export const allWorkProject = {
           "category": "products",
           "timeframe": "2026 年",
           "context": "个人产品",
-          "status": "App Store 公开版本 · 1.0",
-          "description": "在 iPhone 上跟进自托管智能体任务并审批敏感操作，使用时需自备兼容 Gateway。",
-          "evidence": "已发布 App Store 1.0，交付原生 App、分享扩展、Widget 与 Live Activity。",
-          "tags": [
-            "AI 交互",
-            "授权设计"
-          ],
+          "status": "iOS · App Store 1.0 版",
+          "description": "我把拒绝请求做成了一步。允许 AI 智能体执行操作前，无论授权一次还是整个会话，都要先验证身份。",
+          "evidence": "我在 iPhone 真机上测试，随后发布了 1.0 版。",
           "href": "/zh/projects/helmline"
         },
         {
@@ -67,12 +55,8 @@ export const allWorkProject = {
           "timeframe": "2026 年 3–4 月",
           "context": "个人产品",
           "status": "macOS 公开版本 · v1.0.5",
-          "description": "让语音输入融入当前写作窗口，用快捷键录音、轻量状态反馈和可选本地转录完成听写。",
-          "evidence": "已签名、公证并公开发布 v1.0.5，Whisper 模式在本机处理音频。",
-          "tags": [
-            "轻量交互",
-            "权限引导"
-          ],
+          "description": "我设计了快捷键听写，录音时不用离开正在写作的窗口。",
+          "evidence": "签名发布的 macOS 版本支持用 Whisper 在本机转写。",
           "href": "/zh/projects/sayit"
         },
         {
@@ -82,12 +66,8 @@ export const allWorkProject = {
           "timeframe": "2026 年 5 月至今",
           "context": "个人系统",
           "status": "运行中 · 公开 Starter Vault",
-          "description": "用采集规则、定期审查与可追溯知识页，维护散落在对话中的长期项目上下文。",
-          "evidence": "已公开 Starter Vault，包含采集协议、审查模板与知识链接检查。",
-          "tags": [
-            "信息架构",
-            "AI 工作流"
-          ],
+          "description": "我把项目决定和来源连起来，情况变化时能回到原文复核。",
+          "evidence": "公开的 Starter Vault 包含复核模板和链接检查。",
           "href": "/zh/projects/knowledgeos"
         },
         {
@@ -96,13 +76,9 @@ export const allWorkProject = {
           "category": "research",
           "timeframe": "2025 年 9–12 月",
           "context": "Tufts",
-          "status": "户外导览研究原型",
-          "description": "为低刷新率电子墨水屏设备设计户外导航、安全提醒和省电操作。",
-          "evidence": "以 9 位参与者、6 个任务测试原型，识别低电量模式可发现性问题。",
-          "tags": [
-            "人因研究",
-            "可用性测试"
-          ],
+          "status": "团队研究原型",
+          "description": "我和团队一起测试黄石公园的电子墨水屏导览器，改了省电设置的入口。",
+          "evidence": "9 人里有 7 人在开启省电模式时出过错。修改后的布局暂无复测结果。",
           "href": "/zh/projects/trekassist"
         },
         {
@@ -111,13 +87,9 @@ export const allWorkProject = {
           "category": "industry",
           "timeframe": "2024 年 6–9 月",
           "context": "Porsche Asia Pacific 实习",
-          "status": "界面原型与工程规范",
-          "description": "围绕车载导航和语音任务，设计触控、语音与 AI 辅助之间的交互流程。",
-          "evidence": "通过迭代式 UI 调整，帮助界面加载时间降低约 30%。",
-          "tags": [
-            "多模态交互",
-            "工程协作"
-          ],
+          "status": "车载导航原型",
+          "description": "我梳理了司机发出语音指令后，车机从确认到出错重试的反馈。",
+          "evidence": "我向工程团队交付了 4 套交互流程和至少 12 份组件规范。",
           "href": "/zh/projects/porsche-digital-interface"
         },
         {
@@ -126,13 +98,9 @@ export const allWorkProject = {
           "category": "research",
           "timeframe": "2024 年 9–12 月",
           "context": "软硬件项目",
-          "status": "已实现软硬件原型",
-          "description": "连接坐姿传感器与手机，提供实时状态、历史趋势和基于持续时长的纠正提醒。",
-          "evidence": "实现 iOS、Android 客户端与 BLE 传感器集成，包含配对和重连处理。",
-          "tags": [
-            "反馈策略",
-            "软硬件交互"
-          ],
+          "status": "iOS 和 Android 可运行原型",
+          "description": "我把读数和提醒分开处理。短暂前倾会改变读数，但不会触发提醒。",
+          "evidence": "iOS 和 Android 客户端都实现了蓝牙传感器配对和重连。",
           "href": "/zh/projects/posture-checker"
         },
         {
@@ -142,12 +110,8 @@ export const allWorkProject = {
           "timeframe": "2025 年",
           "context": "Human Factor Product Design",
           "status": "早期决策支持原型",
-          "description": "为评审员与食品开发者组织机器味觉数据和感官反馈，支持样本比较与下一步判断。",
-          "evidence": "3 位评审员参与问卷任务测试，发现量表与流程提示问题。",
-          "tags": [
-            "多角色流程",
-            "证据解释"
-          ],
+          "description": "我参与设计了两套界面，评审员填写问卷，食品研发人员对照仪器读数和品尝结果。",
+          "evidence": "3 位评审员试填问卷，帮我们发现了评分尺度不一致的问题。",
           "href": "/zh/projects/etongue-sensory-platform"
         },
         {
@@ -157,12 +121,8 @@ export const allWorkProject = {
           "timeframe": "2024 年",
           "context": "Google UX Design Certificate capstone",
           "status": "响应式 UX 原型",
-          "description": "为移动与桌面用餐场景设计菜单浏览、餐厅预约和点餐流程。",
-          "evidence": "围绕菜单、预约和订单任务开展可用性测试，并修订导航与确认状态。",
-          "tags": [
-            "可用性测试",
-            "响应式设计"
-          ],
+          "description": "我为手机和桌面设计了餐厅预订流程，再观察参与者怎样使用。",
+          "evidence": "我根据找菜品、订位和查看订单时遇到的问题，调整了导航和确认界面。",
           "href": "/zh/projects/little-lemon"
         }
       ]
@@ -172,13 +132,12 @@ export const allWorkProject = {
     "filtersLabel": "按项目类型浏览",
     "allLabel": "全部",
     "countTemplate": "{count} 个项目",
-    "featuredLabel": "首页精选",
-    "tagsLabel": "设计重点",
-    "evidenceLabel": "证据",
+    "featuredLabel": "精选",
     "ctaLabel": "查看案例",
-    "contactHeading": "想进一步了解？",
-    "contactBody": "如果某个项目与你正在招聘的角色相关，欢迎联系我，进一步了解设计过程、关键决策和权衡。",
-    "contactLabel": "联系我"
+    "contactHeading": "聊聊你感兴趣的作品",
+    "contactBody": "我可以演示原型，也可以详细讲讲某个决定是怎么做的。",
+    "contactLabel": "联系我",
+    "countOne": "1 个项目"
   },
   "categories": [
     {

@@ -17,7 +17,6 @@ export const featuredProjectSlugs = [
   'trekassist',
   'porsche-digital-interface',
   'shengjian',
-  'etongue-sensory-platform',
 ];
 
 export const legacyProjectSlugRedirects = {

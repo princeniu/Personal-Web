@@ -2,185 +2,185 @@ export const postureProject = {
   slug: 'posture-checker',
   title: 'Posture Checker',
   description:
-    'A React Native posture-monitoring app paired with a BLE sensor, with pairing, live feedback, progress views, and corrective reminders.',
-  roles: [
-      'User Research',
-      'UX Design',
-      'UI Design',
-      'React Native',
-      'Mobile Development',
-      'Product Design',
-    ],
-    summary: {
-      title: 'Posture Checker',
-      description:
-        'A React Native app paired with a BLE posture sensor. I worked on pairing, live posture feedback, progress views, and reminders that had to be useful without becoming annoying.',
-      modelType: 'phone',
-      modelAlt: 'Posture Checker app screens shown on phones',
-      quickFacts: [
-        { label: 'Role', value: 'Product Designer + Mobile Developer (solo)' },
-        { label: 'Methods', value: 'User research, BLE prototyping, system architecture, notification design' },
-        { label: 'Tools', value: 'React Native, Expo, BLE, Arduino, Firebase, Figma' },
-        { label: 'Outcome', value: 'Cross-platform iOS + Android app paired with a custom BLE posture sensor' },
+    'I designed and built the mobile app for a Bluetooth posture sensor. It samples once a second. A brief lean doesn’t trigger a reminder, even if it shows up on screen.',
+  roles: ['Product design', 'Mobile development'],
+  caseFacts: [
+    {
+      label: 'Prototype',
+      value: 'iOS and Android · React Native',
+    },
+    {
+      label: 'My work',
+      value: 'Bluetooth pairing, live feedback and reminders',
+    },
+  ],
+  summary: {
+    title: 'Posture Checker',
+    description:
+      'I connected a Bluetooth posture sensor to a mobile app and separated the live reading from the decision to send a reminder.',
+    modelType: 'phone',
+    modelAlt: 'Posture Checker app screens shown on phones',
+  },
+  sections: [
+    {
+      type: 'hero-image',
+      image: 'postureApp',
+      alt: 'Posture Checker dashboard with Bluetooth status and a live posture indicator',
+    },
+    {
+      type: 'text',
+      heading: 'Keeping the phone on the desk',
+      body: [
+        'I spend most of my day at a desk. A phone sensor only works for this task if the phone moves with my back. A camera would tie me to a particular seat. A small wearable could take the readings while my phone stayed on the desk.',
       ],
     },
-    sections: [
-      {
-        type: 'hero-image',
-        image: 'postureApp',
-        alt: 'Posture Checker app interface',
-      },
-      {
-        type: 'text',
-        heading: 'Why Posture, Why Build the Hardware Too',
-        body: [
-          'I spend most of my day at a desk, and most existing posture apps either rely on the phone\'s gyroscope (which only works when the phone is strapped to your back) or on camera-based detection (which forces a specific seating position and feels invasive). Neither survives a normal workday.',
-          'I wanted to test whether a small dedicated sensor, paired over Bluetooth Low Energy with a phone the user already carries, could close that gap: continuous, low-friction feedback that still lives in a familiar mobile interface.',
-        ],
-      },
-      {
-        type: 'text',
-        heading: 'Problem Discovery',
-        body: [
-          'A scan of existing posture apps showed a recurring pattern: live feedback was either intrusive (frequent buzzes for momentary slouches) or absent (only end-of-day summaries). Behavior change needs the middle ground: feedback that fires when posture stays poor long enough to matter, paired with trends the user can check without effort.',
-          'That framing gave the project two non-negotiables: a sensor that captures posture continuously without depending on phone placement, and a reminder model that respects the user\'s attention while still being useful day to day.',
-        ],
-      },
-      {
-        type: 'timeline',
-        heading: 'Process Timeline',
-        body: [
-          'As a solo designer-builder, I treated the project as one continuous loop: design constraints fed hardware decisions, hardware behavior reshaped the UI, and the UI exposed new questions for the data layer.',
-        ],
-        items: [
-          {
-            title: 'Research',
-            description:
-              'Audited posture apps and wearables; defined target users (knowledge workers and students with sedentary days) and the core feedback gap.',
-          },
-          {
-            title: 'Hardware Prototyping',
-            description:
-              'Built an Arduino-based posture sensor with BLE broadcast to validate that a small, battery-friendly device could stream posture data continuously.',
-          },
-          {
-            title: 'System Architecture',
-            description:
-              'Defined the data flow from sensor to React Native app to local storage and Firebase, including reconnection and offline behavior.',
-          },
-          {
-            title: 'UX Design',
-            description:
-              'Wireframed a single-dashboard mobile experience around live status, daily goals, trends, and quick settings.',
-          },
-          {
-            title: 'BLE Integration',
-            description:
-              'Implemented the pairing flow, live data stream, and reconnection handling, the part of the system most likely to fail silently in the real world.',
-          },
-          {
-            title: 'Feedback Loop Tuning',
-            description:
-              'Added thresholded push notifications so the app reacts to sustained poor posture instead of every momentary slouch, then refined trends and history around what users would actually want to review.',
-          },
-        ],
-      },
-      {
-        type: 'image-text',
-        image: 'postureArchitecture',
-        light: true,
-        heading: 'System Architecture',
-        alt: 'Posture Checker app system architecture diagram',
-        body: [
-          'The architecture spans a BLE posture sensor, a React Native client (iOS + Android), local storage for offline resilience, Firebase for sync and auth, charting for trends, and push notifications for correction. Because I was designing and building the system solo, every layer had to stay deliberately simple.',
-        ],
-      },
-      {
-        type: 'image-text',
-        image: 'postureActivity',
-        heading: 'User Activity Flow',
-        alt: 'Posture Checker app user activity flow',
-        body: [
-          'The user flow covers app launch, Bluetooth pairing, device detection, live posture analysis, corrective notifications, and progress visualization. Pairing was treated as a first-class moment, not a hidden settings step, because the value of the product depends on it working the first time.',
-        ],
-      },
-      {
-        type: 'text',
-        heading: 'Hardware & Connectivity Decisions',
-        body: [
-          'BLE was chosen over USB or Wi-Fi for three reasons: it preserves all-day battery life on a small wearable, it pairs cleanly with a phone the user already carries, and its connection model (advertise → connect → stream) maps onto a mobile UX that can recover gracefully from disconnects.',
-          'Sampling was set to 1 Hz. Higher rates added battery cost and noise without changing the behavioral signal. Sustained posture over several seconds matters more than millisecond-level movement. Local storage keeps the raw stream so trends and history still work without a network connection.',
-        ],
-      },
-      {
-        type: 'image',
-        image: 'postureWireframe',
-        light: true,
-        heading: 'Wireframes',
-        alt: 'Posture Checker app wireframes',
-        body: [
-          'Wireframes organized posture status, daily goals, settings, stats, and core navigation into a single-dashboard structure. The bet was that a quick check-in (a few seconds, a few times a day) is more useful than a deep app the user has to "open and explore."',
-        ],
-      },
-      {
-        type: 'image',
-        image: 'posturePrototype',
-        dark: true,
-        heading: 'High-Fidelity Prototype',
-        alt: 'Posture Checker high-fidelity prototype screens',
-        body: [
-          'The high-fidelity prototype tightens tracking, goal progress, analytics, and settings into an approachable surface for repeated daily use. Information density was intentionally low: the home view answers "how am I sitting right now?" before anything else.',
-        ],
-      },
-      {
-        type: 'comparison-columns',
-        image: 'postureFinalApp',
-        light: true,
-        heading: 'Designing the Feedback Loop',
-        alt: 'Posture Checker final app screen',
-        body: [
-          'The riskiest UX decision in the product was when to interrupt the user. Notifying on every slouch trains the user to ignore the app; only summarizing at end-of-day misses the moment when correction matters.',
-          'I settled on a sustained-threshold model: feedback fires when poor posture persists past a configurable duration. Combined with trend visualizations, it turns the app from a nag into a habit-building surface. The user sees "today vs. yesterday" instead of only "you are slouching again."',
-        ],
-      },
-      {
-        type: 'metrics',
-        heading: 'Build Snapshot',
-        body: [
-          'The build covered the full product surface: a hardware-paired mobile app, the interaction model around pairing and reminders, and trend views that make posture habits visible.',
-        ],
-        metrics: [
-          { value: '2', label: 'Platforms shipped (iOS + Android via React Native)' },
-          { value: '1', label: 'Custom BLE-enabled posture sensor integrated' },
-          { value: '5+', label: 'Core screens (status, goals, trends, history, settings)' },
-          { value: '1 Hz', label: 'Live posture sampling cadence' },
-        ],
-        evidence: [
-          {
-            label: 'Hardware-software integration',
-            value:
-              'Designed and implemented the BLE pairing flow connecting the React Native app to a custom posture sensor, including reconnection handling and live data streaming.',
-          },
-          {
-            label: 'Feedback loop',
-            value:
-              'Push notifications fire when poor posture persists past a threshold, supporting behavior change without nagging users for momentary slouches.',
-          },
-          {
-            label: 'Information surfaces',
-            value:
-              'Live status, daily goals, historical trends, and good-vs-slouch visualizations were unified into a single mobile dashboard for quick daily check-ins.',
-          },
-        ],
-      },
-      {
-        type: 'outcome',
-        image: 'postureTeam',
-        heading: 'Reflection',
-        body: [
-          'Posture Checker was the project where I stopped treating "design" and "engineering" as separate phases. The hardware constraints (battery, sampling rate, BLE reconnection) reshaped the UI; the UI revealed which data the system actually needed to keep; and the feedback loop only worked once design intent and the data pipeline were tuned together.',
-          'The shipped build proved that a single designer-builder can take a hardware-integrated mobile product from concept to a working multi-screen experience. The next iteration I would prioritize is on-device trend modeling, so more of the system can adapt without relying on a cloud round trip.',
-        ],
-      },
-    ],
+    {
+      type: 'text',
+      heading: 'When would I want an interruption?',
+      body: [
+        'Leaning forward to pick something up and staying hunched over can look the same in a single reading. In the apps I reviewed, I found two extremes. Some sent a prompt for each change. Others waited until the end of the day. I wanted to see my current posture at a glance and get a prompt only if I stayed in that position.',
+      ],
+    },
+    {
+      type: 'timeline',
+      heading: 'From the sensor to the screen',
+      body: [
+        'The prototype paired a custom Arduino sensor with a React Native app. I had to account for a missing reading as well as a change in posture.',
+      ],
+      items: [
+        {
+          title: 'App review',
+          description: 'Compared how other apps handled a brief change in posture.',
+        },
+        {
+          title: 'Sensor',
+          description: 'A wearable broadcasts readings over Bluetooth Low Energy.',
+        },
+        {
+          title: 'Data flow',
+          description: 'Mapped what to show immediately and what to save locally.',
+        },
+        {
+          title: 'Interface',
+          description:
+            'Designed separate views for the live reading, trends and settings.',
+        },
+        {
+          title: 'Connection',
+          description: 'Implemented device selection, pairing and reconnection.',
+        },
+        {
+          title: 'Reminder',
+          description:
+            'Added a delay people can adjust before the app sends a notification.',
+        },
+      ],
+    },
+    {
+      type: 'image-text',
+      image: 'postureArchitecture',
+      light: true,
+      heading: 'Three uses for one reading',
+      alt: 'Data Processing sends a Bluetooth reading to storage, visualization and notifications.',
+      body: [
+        'Follow the line from the Bluetooth module to Data Processing. I split the output three ways. The chart can update right away, local storage keeps a history and the notification logic decides whether enough time has passed to interrupt.',
+      ],
+    },
+    {
+      type: 'image-text',
+      image: 'postureActivity',
+      heading: 'What happens if the phone can’t find the sensor?',
+      alt: 'A failed Bluetooth search loops back to retry. A successful one starts monitoring.',
+      body: [
+        'At “Device Found?” the flow branches. If discovery fails, the app offers a retry or shows an error. I implemented pairing and reconnection so monitoring could resume after a dropped connection.',
+      ],
+    },
+    {
+      type: 'text',
+      heading: 'Why one reading a second?',
+      body: [
+        'I used Bluetooth Low Energy to keep the sensor untethered and limit battery use. I needed to know whether a posture lasted several seconds. Sampling faster would also capture small, brief movements.',
+        'The app stores readings on the phone so the history remains available offline. The prototype also used Firebase for sign-in and sync.',
+      ],
+    },
+    {
+      type: 'image',
+      image: 'postureWireframe',
+      light: true,
+      heading: 'What belongs on the first screen?',
+      alt: 'Wireframes for live posture, daily stats and settings',
+      body: [
+        'I gave the current reading the most space. Daily goals and trends live on a separate screen, and the settings view holds device information and notifications.',
+      ],
+    },
+    {
+      type: 'image',
+      image: 'posturePrototype',
+      dark: true,
+      heading: 'Reading the dashboard',
+      alt: 'A live connection and a posture figure on the home screen, beside stats and settings',
+      body: [
+        'I put connection status above the posture figure. The connection tells me whether to expect a live reading. The figure tells me what the sensor is reporting.',
+      ],
+    },
+    {
+      type: 'comparison-columns',
+      image: 'postureFinalApp',
+      light: true,
+      heading: 'A reading can change without a notification',
+      alt: 'Six app screens showing pairing, a live reading, posture history and notification settings',
+      body: [
+        'Across the top row you can see the app before pairing, the device picker and the first live reading. The screen updates every second.',
+        'I made the delay adjustable. If I lean forward and sit back up before that time runs out, the app stays quiet. If I hold that posture past the limit, it sends a reminder.',
+      ],
+    },
+    {
+      type: 'metrics',
+      heading: 'What I built',
+      body: ['These figures describe the working prototype.'],
+      metrics: [
+        {
+          value: '2',
+          label: 'Prototype platforms (iOS and Android)',
+        },
+        {
+          value: '1',
+          label: 'Custom BLE-enabled posture sensor integrated',
+        },
+        {
+          value: '5+',
+          label: 'Core screens (status, goals, trends, history, settings)',
+        },
+        {
+          value: '1 Hz',
+          label: 'Live posture sampling cadence',
+        },
+      ],
+      evidence: [
+        {
+          label: 'Bluetooth connection',
+          value:
+            'I built the pairing flow and handled interruptions to the live data stream.',
+        },
+        {
+          label: 'Reminder timing',
+          value:
+            'The user sets how long a posture has to persist before the phone sends a reminder.',
+        },
+        {
+          label: 'History',
+          value:
+            'The app charts time spent upright and slouching, alongside the daily goal.',
+        },
+      ],
+    },
+    {
+      type: 'outcome',
+      image: 'postureTeam',
+      heading: 'What I’d test over a full day',
+      body: [
+        'The prototype shows that the app can wait before sending a reminder. I’d still want to find out when people find those reminders useful, when they turn them off and whether they keep using the app.',
+      ],
+    },
+  ],
 };

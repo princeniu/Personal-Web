@@ -47,11 +47,12 @@ test('featured project slugs point at real projects in display order', () => {
     'trekassist',
     'porsche-digital-interface',
     'shengjian',
-    'etongue-sensory-platform',
   ]);
 
   for (const slug of featuredProjectSlugs) {
     assert.ok(availableSlugs.has(slug), `missing featured project: ${slug}`);
+    const project = portfolioProjects.find(item => item.slug === slug);
+    assert.ok(project.opening && project.summary.ctaLabel, slug);
   }
 });
 

@@ -2,117 +2,125 @@ export const littleLemonProject = {
   slug: 'little-lemon',
   title: 'Little Lemon Restaurant',
   description:
-    'A restaurant booking and ordering experience for clearer navigation, accessible mobile use, and a reservation flow that gets out of the diner’s way.',
+    'For my Google UX Design Certificate capstone, I prototyped a restaurant booking flow. I put party size and date on the restaurant page so diners could check availability there.',
   roles: ['User Research', 'UX Design', 'Interface Design', 'Responsive Design'],
   summary: {
     title: 'Little Lemon',
     description:
-      'A Google UX Design Certificate capstone on restaurant browsing, reservations, and ordering, refined through user research and usability testing.',
+      'A restaurant booking prototype for my Google UX Design Certificate capstone. I tested how people found a dish, reserved a table and checked their order.',
     modelType: 'phone',
     modelAlt: 'Little Lemon restaurant app screens shown on phones',
     quickFacts: [
-      { label: 'Role', value: 'UX Designer' },
-      { label: 'Methods', value: 'User research, usability testing, responsive design' },
-      { label: 'Tools', value: 'Figma' },
-      { label: 'Outcome', value: 'Google UX Design Certificate capstone case study' },
+      {
+        label: 'Role',
+        value: 'UX Designer',
+      },
+      {
+        label: 'Methods',
+        value: 'User research, usability testing, responsive design',
+      },
+      {
+        label: 'Tools',
+        value: 'Figma',
+      },
+      {
+        label: 'Outcome',
+        value: 'Google UX Design Certificate capstone case study',
+      },
     ],
   },
   sections: [
     {
       type: 'hero-image',
       image: 'littleLemonHero',
-      alt: 'Little Lemon restaurant mobile interface',
+      alt: 'Little Lemon restaurant list with filters for party size, date, time and location',
     },
     {
       type: 'text',
-      heading: 'Capstone Context',
+      heading: 'A neighborhood restaurant brief',
       body: [
-        'Little Lemon was my capstone project for the Google UX Design Certificate, built around a Mediterranean neighborhood restaurant brief. The assignment covered the full UX process: research, problem definition, early wireframes, polished prototypes, usability testing, and iteration.',
-        'I treated it as a small product exercise rather than a checkbox course project. A restaurant site has the same basic pressure as many digital products: people arrive with a task, need confidence quickly, and leave if the path feels harder than it should.',
+        'The course brief was for a neighborhood Mediterranean restaurant. I explored how diners might compare places, choose one and reserve a table. The two screens here are from the mobile prototype.',
       ],
     },
     {
       type: 'text',
-      heading: 'The Challenge',
+      heading: 'What needs to fit on a phone?',
       body: [
-        'Diners usually arrive with one of three intents: browse the menu, make a reservation, or place an order. Each path needs to be reachable within seconds on a phone, without forcing users through the rest of the site.',
-        'The design also needed to work across responsive breakpoints and stay accessible through readable type, sufficient contrast, clear focus states, and tap targets large enough for real use. The harder part was keeping that clarity without making the restaurant feel generic.',
+        'I had to leave room for the food and the space itself while keeping the menu, reservations and ordering within reach. The smallest screen forced a choice about what should come before the photos.',
       ],
     },
     {
       type: 'timeline',
-      heading: 'UX Process',
+      heading: 'How I approached the brief',
       body: [
-        'The work followed the certificate’s five-phase UX process: empathize, define, ideate, prototype, and test. Testing then pulled earlier decisions back into revision.',
+        'I moved from interviews to sketches and a Figma prototype. Tasks that caused hesitation went back into the next round of design.',
       ],
       items: [
         {
-          title: 'Empathize',
-          description:
-            'Used interviews and competitive scans of restaurant booking experiences to understand what diners need before, during, and after a reservation.',
+          title: 'Interviews',
+          description: 'Asked what diners needed before, during and after a reservation.',
         },
         {
-          title: 'Define',
-          description:
-            'Synthesized findings into personas, user journeys, and a problem statement for first-time visitors and return diners.',
+          title: 'Journeys',
+          description: 'Mapped the steps for a first visit and a return visit.',
         },
         {
-          title: 'Ideate',
-          description:
-            'Mapped the information architecture, sketched menu, reservation, and ordering layouts, and selected directions worth prototyping.',
+          title: 'Sketches',
+          description: 'Compared ways to reach the menu, reservations and ordering.',
         },
         {
           title: 'Prototype',
-          description:
-            'Built low-fidelity wireframes and polished Figma mockups covering menu browsing, reservation, ordering, and confirmation flows.',
+          description: 'Built the booking and confirmation flows in Figma.',
         },
         {
-          title: 'Test & Iterate',
+          title: 'Testing',
           description:
-            'Ran usability tests on key tasks, found friction in menu navigation and reservation steps, and revised the final flow.',
+            'Revisited the menu and booking steps after watching people use them.',
         },
       ],
     },
     {
       type: 'text',
-      heading: 'Research & User Needs',
+      heading: 'What diners needed first',
       body: [
-        'Across early interviews and competitive analysis, three needs kept coming up: users needed to understand the restaurant within a few seconds, scan the menu on a phone without horizontal scrolling, and reserve a table without date, time, and party size being buried behind extra screens.',
-        'Those needs became the guardrails for the rest of the design. Promotional banners, oversized hero images, and secondary calls to action all had to earn their space or be removed.',
+        'In early interviews and a review of other booking experiences, I looked for the information people needed before committing. Could they scan the menu without scrolling sideways? Could they see whether a restaurant fit their party and plans?',
+        'I put the filters above the restaurant photos and kept party size, date and time on the detail screen.',
       ],
     },
     {
       type: 'gallery',
-      heading: 'Interface Exploration',
-      images: ['littleLemonMenu', 'littleLemonReservation'],
+      heading: 'From choosing a restaurant to checking for a table',
+      images: ['littleLemonHero', 'littleLemonDetails'],
+      imageAlts: [
+        'Restaurant list with date, time, location and party-size filters',
+        'Restaurant details with a party-size selector and an availability button',
+      ],
       body: [
-        'The final screens center on the two flows diners came for most often: scanning the menu and booking a table. Both are reachable from the home view in one tap, both stay readable on mobile without zoom, and the visual system uses warm neutrals and clear type hierarchy instead of decorative noise.',
+        'On the first screen, diners can narrow the list by size, date, time or location. On the second, they can adjust their plans before checking availability. The pictures stop before confirmation.',
       ],
     },
     {
       type: 'text',
-      heading: 'Usability Testing',
+      heading: 'When does the booking feel finished?',
       body: [
-        'Usability testing centered on finding a menu item, completing a reservation, and reviewing an order. I watched for hesitation, unexpected back-button presses, and any moment where participants paused because they could not tell where to go next.',
-        'The issues were small but useful: reservation steps needed clearer progress indication, menu categories needed stronger affordances on mobile, and confirmation states needed to feel like the end of a flow rather than a waiting room. Those findings fed directly into the next iteration.',
+        'I asked participants to find a dish, make a reservation and review an order. I watched for pauses and unexpected trips back to the previous screen.',
+        'I revised the progress cues during booking and made the menu categories easier to spot on a phone. The confirmation also needed a clearer ending so diners could tell when they were done.',
       ],
     },
     {
       type: 'text',
-      heading: 'Accessibility & Responsive Design',
+      heading: 'Designing for different screens',
       body: [
-        'Accessibility was treated as part of the visual system, not a checklist at the end. Type scales, color contrast, focus states, and tap-target sizes were defined alongside the brand palette so every screen inherited them by default.',
-        'The responsive behavior keeps the same primary actions reachable at every breakpoint. On mobile, the menu and reservation entry points stay near the top; on larger screens, the layout gains space without changing the underlying hierarchy.',
+        'I specified type sizes, contrast, keyboard focus and tap targets alongside the color palette. I kept the main actions in the same order across layouts. The desktop version had more room for imagery.',
       ],
     },
     {
       type: 'outcome',
       image: 'knowledgeosReflectionBg',
       backgroundOverlayOpacity: 0.72,
-      heading: 'Reflection',
+      heading: 'What I’d check next',
       body: [
-        'Little Lemon taught me that the UX process is not a sequence to perform for a case study. It is a way to keep compressing the problem until the interface only contains what has earned its place.',
-        'It also changed how I think about visual identity in product work. The warmth of a neighborhood restaurant did not come from decoration. It came from clear hierarchy, restrained imagery, and letting the content carry the brand. That restraint has stayed with me in later product work.',
+        '“View Full Availability” only promises to show times. I’d want to check whether diners can tell the difference between choosing a time and having a confirmed table. The screens here only show the first part of that journey.',
       ],
     },
   ],

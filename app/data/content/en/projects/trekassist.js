@@ -2,7 +2,7 @@ export const trekassistProject = {
   slug: 'trekassist',
   title: 'TrekAssist',
   description:
-    'A solar-powered e-ink guide concept for Yellowstone visitors, shaped through UX/HFE research to support outdoor navigation, emergency response, safety alerts, and low-power interaction.',
+    'I helped design and test an e-ink guide for Yellowstone. Seven of nine participants made errors trying to turn on Low Power Mode. I worked with the team to connect the battery indicator more clearly to the setting.',
   roles: [
     'Human Factors',
     'Safety-Critical UX',
@@ -10,192 +10,205 @@ export const trekassistProject = {
     'E-Ink Interface',
     'Outdoor Navigation',
   ],
+  opening: {
+    focus: { x: 0.76, y: 0.58 },
+    context: 'Team prototype · Human factors research, 2025',
+    section: 11,
+    jump: 9,
+    action: 'What happened in the test',
+    caption:
+      'The icon shows charge. The switch sits under Battery and Device Care. We have no retest data for this layout.',
+  },
   summary: {
     title: 'TrekAssist',
     description:
-      'Organize navigation and safety information for an outdoor guide with limited power and a low refresh rate. Team task testing exposed a hard-to-find Low Power Mode.',
+      'I tested our e-ink park guide with nine people. Seven made errors turning on Low Power Mode, so I helped redesign how hikers find that switch.',
+    ctaLabel: 'See the test findings',
     modelType: 'laptop',
-    modelAlt: 'TrekAssist e-ink national park guide interface shown on a laptop',
-    quickFacts: [
-      { label: 'Focus', value: 'Human factors research · Device constraints' },
-      { label: 'Limits', value: '800×600 e-ink display · Maximum 1 Hz refresh' },
-      { label: 'Evidence', value: '9 participants · 6 prototype tasks' },
-    ],
   },
   sections: [
     {
-      type: 'hero-image',
-      image: 'trekassistHomeAlert',
-      alt: 'TrekAssist home screen with weather alert and navigation options',
-    },
-    {
-      type: 'text',
-      heading: 'Overview',
-      body: [
-        'TrekAssist is a solar-powered e-ink guide concept for visitors exploring Yellowstone National Park. As a team UX/HFE project, it asked how a dedicated outdoor device could help people navigate unfamiliar terrain, notice weather and safety alerts, reach emergency support, and protect battery life during long trips.',
-        'This was not a standard mobile travel app. The device had an 800×600 landscape e-ink display, limited color, and a maximum refresh rate of 1Hz. Those constraints pushed the interface toward static layouts, larger controls, persistent safety information, and color reserved for moments that needed attention.',
-      ],
-    },
-    {
-      type: 'text',
-      heading: 'Problem Context',
-      body: [
-        'National park visitors often make decisions with incomplete information. Weather shifts, trail signs can be confusing, wildlife encounters introduce risk, and phone signal or battery may not be reliable.',
-        'The interface needed to help visitors understand where they are, catch important alerts, contact help quickly, browse guided tours and destinations, prepare for hikes, and conserve power without digging through settings.',
-      ],
-    },
-    {
-      type: 'timeline',
-      heading: 'Process Timeline',
-      body: [
-        'The process treated TrekAssist as a constrained UX/HFE problem rather than a static screen concept.',
-      ],
-      items: [
-        {
-          title: 'Concept Exploration',
-          description: 'Defined the park-visitor problem space and outdoor device constraints.',
-        },
-        {
-          title: 'Flow Mapping',
-          description: 'Mapped discovery, safety, emergency, and low-power user flows.',
-        },
-        {
-          title: 'Prototype Design',
-          description: 'Designed e-ink-friendly screens with static layouts and large controls.',
-        },
-        {
-          title: 'Usability Testing',
-          description: 'Tested 9 participants across 6 task scenarios.',
-        },
-        {
-          title: 'Findings Synthesis',
-          description: 'Found strong emergency/navigation performance and a Low Power discoverability problem.',
-        },
-        {
-          title: 'Iteration',
-          description: 'Refined alert visibility, battery access, map readability, and safety affordances.',
-        },
-        {
-          title: 'Final Prototype',
-          description: 'Balanced exploration, safety, and low-power outdoor interaction.',
-        },
-      ],
-    },
-    {
-      type: 'image',
-      image: 'trekassistDiscoveryFlow',
-      light: true,
-      heading: 'Early Exploration and Information Architecture',
-      alt: 'TrekAssist discovery user interface flow diagram',
-      body: [
-        'Our team explored safety-first and discovery-led directions before combining them into a park guide centered on safety, navigation clarity, and power-aware interaction. Flow mapping helped decide what belonged at the top level and what needed to stay visible across screens.',
-      ],
-    },
-    {
-      type: 'image',
-      image: 'trekassistSafetyFlow',
-      light: true,
-      heading: 'Safety-Critical Flow Planning',
-      alt: 'TrekAssist safety user interface flow diagram',
-      body: [
-        'Safety functions were not buried inside separate sections. The interface kept three things globally available: a top alert ribbon for active warnings, an Emergency button, and accessible settings and battery indicators. That structure supported ordinary exploration as well as urgent safety moments.',
-      ],
-    },
-    {
-      type: 'gallery',
-      heading: 'Key Interface Decisions',
-      images: [
-        'trekassistAlertModal',
-        'trekassistEmergencyConfirmation',
-        'trekassistMapMammoth',
-      ],
-      body: [
-        'Weather alerts stayed visible in a persistent top ribbon and could expand into a focused modal when the warning required attention. Emergency contact stayed globally available, with a confirmation step to reduce accidental activation without slowing down real requests for help.',
-        'The map placed wayfinding, active warnings, destination context, battery access, and emergency support in one static layout that could work on a low-refresh e-ink display.',
-      ],
-    },
-    {
-      type: 'text',
-      heading: 'Usability Testing',
-      body: [
-        'To evaluate the prototype, our team tested 9 participants on six tasks: checking weather warnings, contacting a ranger through Emergency, starting a guided tour to Mammoth Hot Springs, finding Yellowstone Lake information, locating long-hike safety tips, and activating Low Power Mode.',
-        'We recorded task completion, time on task, errors, attempts, ease ratings, and qualitative feedback. Completion alone was not enough. We wanted to see where the interface created hesitation, confusion, or extra effort.',
-      ],
-    },
-    {
+      anchor: 9,
       type: 'metrics',
-      heading: 'Testing Snapshot',
+      heading: 'Where would you look for Low Power Mode?',
       body: [
-        'The test combined performance metrics with participant comments, making it clear where the interface supported safety behavior and where it asked users to work too hard.',
+        'I tested the prototype with nine participants across six tasks. Checking a weather alert or finding a destination generally went well. The battery task was different. Seeing the charge level didn’t tell people where to change the power setting.',
       ],
+      sample: {
+        count: 7,
+        total: 9,
+        label: 'Participants who made at least one error',
+      },
       metrics: [
-        { value: '9', label: 'Participants' },
-        { value: '6', label: 'Task Scenarios' },
-        { value: '7/9', label: 'Errors on Low Power Mode' },
-        { value: '22.8s', label: 'Avg. Low Power Task Time' },
-        { value: '5.3/7', label: 'Low Power Ease Rating' },
+        {
+          value: '22.8 s',
+          label: 'Mean time on the power task',
+        },
+        {
+          value: '5.3/7',
+          label: 'Ease rating for that task',
+        },
       ],
       evidence: [
         {
-          label: 'Strong task areas',
+          label: 'How to read 7/9',
           value:
-            'Emergency contact, weather warnings, destination information, and guided-tour tasks were generally successful.',
+            'Each person counts once, even if they made several errors. This figure doesn’t tell us how many eventually finished.',
         },
         {
-          label: 'Key issue',
+          label: 'What we measured',
           value:
-            'Low Power Mode existed, but participants did not consistently discover where to activate it.',
-        },
-        {
-          label: 'Design implication',
-          value:
-            'Battery access and power-saving prompts needed to be more visible, contextual, and directly tied to battery state.',
+            'I tracked completion, time, errors, attempts and ease ratings alongside participant comments. These numbers describe the tested prototype.',
         },
       ],
     },
     {
+      anchor: 8,
+      type: 'text',
+      heading: 'What participants were asked to do',
+      body: [
+        'Check a weather warning, contact a ranger through Emergency, start a guided tour of Mammoth Hot Springs, find Yellowstone Lake information, look up safety tips for a long hike and turn on Low Power Mode.',
+      ],
+      detail: true,
+    },
+    {
+      anchor: 10,
+      focus: { x: 0.91, y: 0.12 },
       type: 'image',
       image: 'trekassistPostTestConcept',
       light: true,
-      heading: 'Findings and Iteration',
-      alt: 'TrekAssist post-usability-test prototype concept screens',
+      heading: 'Making the setting easier to spot',
+      alt: 'Revised screens with the power setting at top right and red weather and emergency controls across the park guide',
       body: [
-        'Emergency, weather, destination, and guided-tour tasks were generally successful, which suggested that the large-button structure and persistent safety elements helped users recognize where to go.',
-        'Low Power Mode was technically available before testing, but it depended on users finding the right settings path. After testing, the battery icon and settings relationship became a redesign priority, pointing toward contextual low-battery prompts and more visible power controls.',
-        'Testing also showed that purely grayscale screens reduced visual appeal and made some information harder to distinguish. The final direction used color selectively for safety distinction, orientation, hierarchy, and warmth.',
-        'These findings connect to two design priorities: clearer battery and settings access for Low Power Mode, and selective color for alert differentiation. The revised screens show the design direction; this case does not report a participant retest after those changes. The task metrics above describe the tested prototype, not measured improvement in the final version.',
+        'I used those findings to revise battery access with the team. In the upper-right screen of this board, the settings list names Low Power under Battery and Device Care. The switch is visible alongside that list.',
+        'Participants also found some information hard to distinguish in grayscale. We used color sparingly on alerts, the active switch and the map marker. A prompt at low charge remained an idea to test. We have no second round of task times or error counts.',
       ],
     },
     {
+      anchor: 11,
       type: 'image',
       image: 'trekassistSettings',
       light: true,
-      heading: 'Low Power Discoverability',
+      heading: 'A closer look at the battery setting',
       alt: 'TrekAssist settings screen with battery and low power options',
       body: [
-        'Because Low Power Mode existed but was hard to find, the relationship between settings and battery state became a key iteration area. For a solar-powered outdoor device, power-saving controls should appear when users need them, not sit quietly as secondary preferences.',
+        'The left column tells a hiker which group contains the setting. The switch at the bottom of the right column shows the state directly. A useful follow-up test would start outside Settings and record the first place a hiker taps.',
       ],
+      detail: true,
     },
     {
-      type: 'gallery',
-      heading: 'Final Prototype Flows',
-      images: [
-        'trekassistGuidedTours',
-        'trekassistGuidedTourMammoth',
-        'trekassistSafetyScreen',
-      ],
+      anchor: 2,
+      type: 'text',
+      heading: 'An e-ink guide that refreshes once a second',
       body: [
-        'The final prototype balanced exploration and safety through scannable guided-tour cards, destination detail pages, and preventative safety content. TrekAssist supports people before, during, and after route decisions, instead of only reacting once something goes wrong.',
+        'We designed a Figma prototype for a solar-powered park guide. The target screen was 800 × 600 with limited color and a maximum refresh rate of 1 Hz. An animated transition could lose most of its frames, so the destination, warnings and available actions had to make sense in a still image.',
       ],
     },
     {
+      anchor: 1,
+      type: 'image',
+      image: 'trekassistHomeAlert',
+      alt: 'TrekAssist home screen with weather alert and navigation options',
+      heading: 'Where the warning stays visible',
+      body: [
+        'On the home screen, the thunderstorm warning stays above the four main choices after the alert is dismissed. The battery and Settings icons share the top right.',
+      ],
+      light: true,
+    },
+    {
+      anchor: 7,
+      type: 'gallery',
+      heading: 'The difference between an alert and a call',
+      images: ['trekassistAlertModal', 'trekassistEmergencyConfirmation', 'trekassistMapMammoth'],
+      body: [
+        'I worked on the weather and emergency flows. A visitor can dismiss the warning and still read it on the map. Calling a ranger changes what happens outside the screen, so the prototype asks for confirmation before the call.',
+      ],
+      imageAlts: [
+        'Thunderstorm warning with an Okay button',
+        'Emergency dialog asking whether to call the park ranger',
+        'Map with a weather ribbon at the top and an Emergency button at lower left',
+      ],
+    },
+    {
+      anchor: 3,
+      type: 'text',
+      heading: 'What belongs on every screen?',
+      body: [
+        'A visitor planning a trip has time to browse destinations. When the weather changes, the same person needs to notice a warning without leaving the map. We separated the actions that can wait from the information that needs to stay visible.',
+      ],
+      detail: true,
+    },
+    {
+      anchor: 4,
+      type: 'timeline',
+      heading: 'How we got to the prototype',
+      items: [
+        {
+          title: 'Map two routes',
+          description: 'Compare starting from a destination with starting from a safety need.',
+        },
+        {
+          title: 'Prototype',
+          description: 'Design large, static controls for the e-ink screen.',
+        },
+        {
+          title: 'Test',
+          description: 'Observe nine people completing six tasks.',
+        },
+        {
+          title: 'Revise',
+          description: 'Revisit power controls, alerts, map markers and emergency access.',
+        },
+      ],
+      detail: true,
+    },
+    {
+      anchor: 5,
+      type: 'image',
+      image: 'trekassistDiscoveryFlow',
+      light: true,
+      heading: 'Route planning and discovery',
+      alt: 'TrekAssist discovery user interface flow diagram',
+      body: [
+        'We mapped how to reach a place or a guided tour, then checked where a visitor might need to switch from browsing to getting help.',
+      ],
+      detail: true,
+    },
+    {
+      anchor: 6,
+      type: 'image',
+      image: 'trekassistSafetyFlow',
+      light: true,
+      heading: 'Emergency paths on the map',
+      alt: 'TrekAssist safety user interface flow diagram',
+      body: [
+        'The map keeps weather at the top and Emergency at the lower left. This diagram traces the safety actions available alongside navigation.',
+      ],
+      detail: true,
+    },
+    {
+      anchor: 12,
+      type: 'gallery',
+      heading: 'A guided tour and hiking advice',
+      images: ['trekassistGuidedTours', 'trekassistGuidedTourMammoth', 'trekassistSafetyScreen'],
+      body: [
+        'The tour list leads to the Mammoth Hot Springs detail page. Safety tips are also available before a visitor picks a route.',
+      ],
+      detail: true,
+      imageAlts: [
+        'List of guided tours in Yellowstone',
+        'Mammoth Hot Springs tour details',
+        'Safety guidance for visitors planning a hike',
+      ],
+    },
+    {
+      anchor: 13,
       type: 'outcome',
       image: 'trekassistGrandPrismaticBg',
       backgroundOverlayOpacity: 0.68,
-      heading: 'Reflection',
+      heading: 'What I’d measure next',
       body: [
-        'TrekAssist showed how much interface design changes when the product moves from a phone app to a constrained outdoor device. Safety and battery features cannot merely exist. Under stress, they need to be discoverable, visually distinct, and easy to understand.',
-        'The e-ink display, limited refresh rate, and solar-powered battery forced the team to simplify layouts, avoid unnecessary motion, and be selective with color. The result is a process-led UX/HFE case study about visitor safety, outdoor readability, power conservation, and park exploration.',
+        'The average time tells me how long the task took. It doesn’t tell me whether someone tried the battery icon first. I’d compare the original and revised paths using first taps, errors and completion time.',
       ],
     },
   ],

@@ -18,7 +18,7 @@ export const clipmoriProject = {
     items: [
       { label: '问题', value: '找回之前复制的内容，确认后再次粘贴。' },
       { label: '设计决定', value: '把横向历史卡片与搜索、完整内容预览、粘贴格式选择组合在一起。' },
-      { label: '结果与范围', value: '原生 macOS 早期版本。历史保存在本机但未加密，目前不提供自动更新。' },
+      { label: '结果与范围', value: '9 月的早期版本把历史保存在本机，未加密，需要手动更新。' },
     ],
   },
   "summary": {
@@ -51,7 +51,7 @@ export const clipmoriProject = {
       "body": [],
       "src": "/projects/clipmori/demo-zh.mp4",
       "poster": "/projects/clipmori/cover-zh.webp",
-      "caption": "20 秒无声功能导览，使用真实界面和示例数据剪辑，展示浏览、搜索、预览与收藏。应用当前界面以简体中文为主。"
+      "caption": "20 秒无声功能导览，使用真实界面和示例数据剪辑，展示浏览、搜索、预览与收藏。演示版本的界面以简体中文为主。"
     },
     {
       "type": "timeline",
@@ -77,7 +77,7 @@ export const clipmoriProject = {
       "heading": "从实现到交付",
       "body": [
         "使用 SwiftUI、AppKit 和 SwiftData 实现，配有隔离回归测试、实机验证记录，以及签名和公证的安装包。",
-        "目前是早期版本，暂不提供自动更新。历史与备份未加密，文件记录只保存引用。",
+        "案例记录的是 9 月的早期版本。当时需要手动更新，历史与备份未加密，文件记录只保存引用。下载链接指向最新发布的版本。",
         "查看源码：https://github.com/princeniu/LocalPaste"
       ]
     }
