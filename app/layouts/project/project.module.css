@@ -19,6 +19,7 @@
 
   .project {
     position: relative;
+    isolation: isolate;
     width: 100%;
     display: flex;
     justify-content: center;
@@ -138,6 +139,9 @@
   .backgroundImage {
     --imageHeight: 800px;
 
+    /* Decorative art must stay behind the overview, links and chapter menu. */
+    z-index: -1;
+    pointer-events: none;
     position: absolute;
     top: 0;
     right: 0;
@@ -244,18 +248,6 @@
     }
   }
 
-  @keyframes projectFadeSlide {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, var(--space3XL), 0);
-    }
-
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
   .details {
     position: relative;
 
@@ -270,32 +262,14 @@
 
   .title {
     margin-bottom: 0.5em;
-
-    @media (--mediaUseMotion) {
-      opacity: 0;
-      animation: projectFadeSlide 1.4s var(--bezierFastoutSlowin) var(--initDelay)
-        forwards;
-    }
   }
 
   .description {
     padding-bottom: var(--spaceL);
-
-    @media (--mediaUseMotion) {
-      opacity: 0;
-      animation: projectFadeSlide 1.4s var(--bezierFastoutSlowin)
-        calc(var(--initDelay) + 100ms) forwards;
-    }
   }
 
   .linkButton {
     padding-left: var(--spaceXS);
-
-    @media (--mediaUseMotion) {
-      opacity: 0;
-      animation: projectFadeSlide 1.4s var(--bezierFastoutSlowin)
-        calc(var(--initDelay) + 200ms) forwards;
-    }
   }
 
   .meta {
@@ -318,11 +292,6 @@
     font-size: var(--fontSizeBodyS);
     font-weight: var(--fontWeightRegular);
     border-top: 1px solid color-mix(in lab, var(--text) 20%, transparent);
-
-    @media (--mediaUseMotion) {
-      opacity: 0;
-      animation: projectFadeSlide 1.5s var(--bezierFastoutSlowin) var(--delay) forwards;
-    }
 
     @media (--mediaMobile) {
       padding: var(--spaceM) 0;
@@ -471,7 +440,7 @@
     gap: var(--spaceM);
   }
   & > div { padding: var(--spaceM) 0; border-top: 1px solid color-mix(in lab, var(--text) 18%, transparent); }
-  & dt { color: var(--primaryText); font-size: var(--fontSizeBodyS); margin-bottom: var(--spaceS); }
+  & dt { color: color-mix(in lab, var(--primaryText) 86%, var(--text)); font-size: var(--fontSizeBodyS); margin-bottom: var(--spaceS); }
   & dd { margin: 0; color: var(--textBody); font-size: var(--fontSizeBodyM); line-height: var(--lineHeightBody); }
 }
 .rolesInline {

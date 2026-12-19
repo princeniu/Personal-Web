@@ -7,10 +7,8 @@ import { tokens } from '~/components/theme-provider/theme';
 import { Transition } from '~/components/transition';
 import { useParallax } from '~/hooks';
 import { forwardRef, useRef } from 'react';
-import { classes, cssProps, msToNum, numToMs } from '~/utils/style';
+import { classes, cssProps, msToNum } from '~/utils/style';
 import styles from './project.module.css';
-
-const initDelay = 300;
 
 export function ProjectHeader({
   title,
@@ -23,10 +21,7 @@ export function ProjectHeader({
 }) {
   return (
     <Section className={classes(styles.header, className)} as="section">
-      <div
-        className={styles.headerContent}
-        style={cssProps({ initDelay: numToMs(initDelay) })}
-      >
+      <div className={styles.headerContent}>
         <div className={styles.details}>
           <Heading className={styles.title} level={2} as="h1">
             {title}
@@ -63,12 +58,8 @@ export function ProjectHeader({
         )}
         {!facts?.length && !!roles?.length && (
           <ul className={styles.meta}>
-            {roles?.map((role, index) => (
-              <li
-                className={styles.metaItem}
-                style={cssProps({ delay: numToMs(initDelay + 300 + index * 140) })}
-                key={role}
-              >
+            {roles.map(role => (
+              <li className={styles.metaItem} key={role}>
                 <Text secondary>{role}</Text>
               </li>
             ))}

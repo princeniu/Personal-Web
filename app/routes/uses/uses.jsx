@@ -1,5 +1,3 @@
-import usesBackgroundPlaceholder from '~/assets/uses-background-placeholder.jpg';
-import usesBackground from '~/assets/uses-background.mp4';
 import { usesContent as enUses } from '~/data/site-content';
 import { usesContent as zhUses } from '~/data/content/zh/site-content';
 import { Footer } from '~/components/footer';
@@ -7,7 +5,6 @@ import { Link } from '~/components/link';
 import { List, ListItem } from '~/components/list';
 import { Table, TableBody, TableCell, TableHeadCell, TableRow } from '~/components/table';
 import {
-  ProjectBackground,
   ProjectContainer,
   ProjectHeader,
   ProjectSection,
@@ -36,11 +33,6 @@ export const Uses = () => {
   return (
     <>
       <ProjectContainer className={styles.uses}>
-        <ProjectBackground
-          src={usesBackground}
-          placeholder={usesBackgroundPlaceholder}
-          opacity={0.7}
-        />
         <ProjectHeader
           title={content.heroTitle}
           description={content.heroDescription}

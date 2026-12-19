@@ -1,15 +1,9 @@
 import { animate, useReducedMotion, useSpring } from 'framer-motion';
 import { useInViewport } from '~/hooks';
-import {
-  createRef,
-  startTransition,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AmbientLight,
+  Cache,
   Color,
   DirectionalLight,
   Group,
@@ -22,24 +16,27 @@ import {
   PlaneGeometry,
   SRGBColorSpace,
   Scene,
+  Texture,
   ShaderMaterial,
-  Vector3,
   WebGLRenderTarget,
   WebGLRenderer,
 } from 'three';
-import { HorizontalBlurShader, VerticalBlurShader } from 'three-stdlib';
-import { resolveSrcFromSrcSet } from '~/utils/image';
-import { classes, cssProps, numToMs } from '~/utils/style';
 import {
-  cleanRenderer,
-  cleanScene,
-  modelLoader,
-  removeLights,
-  textureLoader,
-} from '~/utils/three';
+  DRACOLoader,
+  GLTFLoader,
+  HorizontalBlurShader,
+  VerticalBlurShader,
+} from 'three-stdlib';
+import { classes, cssProps, numToMs } from '~/utils/style';
+import { cleanRenderer, cleanScene, removeLights } from '~/utils/three';
 import { ModelAnimationType } from './device-models';
 import { throttle } from '~/utils/throttle';
 import styles from './model.module.css';
+
+// These are only needed for a device model, never for the intro sphere.
+Cache.enabled = true;
+const draco = new DRACOLoader().setDecoderPath('/draco/');
+const modelLoader = new GLTFLoader().setDRACOLoader(draco);
 
 const MeshType = {
   Frame: 'Frame',
@@ -108,7 +105,10 @@ export const Model = ({
       return undefined;
     }
 
-    renderer.current.setPixelRatio(2);
+    const surface = canvas.current;
+    const onContextLost = () => setWebglFailed(true);
+    surface.addEventListener('webglcontextlost', onContextLost);
+    renderer.current.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.current.setSize(clientWidth, clientHeight);
     renderer.current.outputColorSpace = SRGBColorSpace;
 
@@ -222,6 +222,7 @@ export const Model = ({
     setWebglReady(true);
 
     return () => {
+      surface.removeEventListener('webglcontextlost', onContextLost);
       renderTarget.current?.dispose();
       renderTargetBlur.current?.dispose();
       removeLights(lights.current);
@@ -362,6 +363,7 @@ export const Model = ({
     >
       {!webglFailed && <canvas className={styles.canvas} ref={canvas} />}
       {webglReady &&
+        !webglFailed &&
         models.map((model, index) => (
           <Device
             key={JSON.stringify(model.position)}
@@ -372,6 +374,7 @@ export const Model = ({
             renderFrame={renderFrame}
             index={index}
             setLoaded={setLoaded}
+            setWebglFailed={setWebglFailed}
             onLoad={onLoad}
             model={model}
           />
@@ -388,170 +391,116 @@ const Device = ({
   index,
   showDelay,
   setLoaded,
+  setWebglFailed,
   onLoad,
   show,
 }) => {
-  const [loadDevice, setLoadDevice] = useState();
   const reduceMotion = useReducedMotion();
-  const placeholderScreen = createRef();
+  const { url, position, texture, animation } = model;
+  const { x, y, z } = position;
 
   useEffect(() => {
-    const applyScreenTexture = async (texture, node) => {
-      texture.colorSpace = SRGBColorSpace;
-      texture.flipY = false;
-      texture.anisotropy = renderer.current.capabilities.getMaxAnisotropy();
-      texture.generateMipmaps = false;
+    if (!show) return;
+    let cancelled = false;
+    let device;
+    let motion;
 
-      // Decode the texture to prevent jank on first render
-      await renderer.current.initTexture(texture);
+    async function load() {
+      const image = new Image();
+      if (texture.sizes) image.sizes = texture.sizes;
+      if (texture.srcSet) image.srcset = texture.srcSet;
+      if (texture.src) image.src = texture.src;
+      const [gltf] = await Promise.all([modelLoader.loadAsync(url), image.decode()]);
+      if (cancelled) {
+        cleanScene(gltf.scene);
+        return;
+      }
 
-      node.material.color = new Color(0xffffff);
-      node.material.transparent = true;
-      node.material.map = texture;
-    };
-
-    // Generate promises to await when ready
-    const load = async () => {
-      const { texture, position, url } = model;
-      let loadFullResTexture;
-      let playAnimation;
-
-      const [placeholder, gltf] = await Promise.all([
-        await textureLoader.loadAsync(texture.placeholder),
-        await modelLoader.loadAsync(url),
-      ]);
-
-      modelGroup.current.add(gltf.scene);
-
-      gltf.scene.traverse(async node => {
-        if (node.material) {
-          node.material.color = new Color(0x1f2025);
-        }
-
-        if (node.name === MeshType.Screen) {
-          // Create a copy of the screen mesh so we can fade it out
-          // over the full resolution screen texture
-          placeholderScreen.current = node.clone();
-          placeholderScreen.current.material = node.material.clone();
-          node.parent.add(placeholderScreen.current);
-          placeholderScreen.current.material.opacity = 1;
-          placeholderScreen.current.position.z += 0.001;
-
-          applyScreenTexture(placeholder, placeholderScreen.current);
-
-          loadFullResTexture = async () => {
-            const image = await resolveSrcFromSrcSet(texture);
-            const fullSize = await textureLoader.loadAsync(image);
-            await applyScreenTexture(fullSize, node);
-
-            animate(1, 0, {
-              onUpdate: value => {
-                placeholderScreen.current.material.opacity = value;
-                renderFrame();
-              },
-            });
-          };
-        }
+      device = gltf.scene;
+      const screen = device.getObjectByName(MeshType.Screen);
+      if (!screen) throw new Error('Missing device screen');
+      device.traverse(node => {
+        if (node.material) node.material.color = new Color(0x1f2025);
       });
+      const map = new Texture(image);
+      map.colorSpace = SRGBColorSpace;
+      map.flipY = false;
+      map.anisotropy = renderer.current.capabilities.getMaxAnisotropy();
+      map.generateMipmaps = false;
+      map.needsUpdate = true;
+      screen.material.color = new Color(0xffffff);
+      screen.material.transparent = true;
+      screen.material.map = map;
+      renderer.current.initTexture(map);
 
-      const targetPosition = new Vector3(position.x, position.y, position.z);
-
-      if (reduceMotion) {
-        gltf.scene.position.set(...targetPosition.toArray());
+      device.position.set(x, y, z);
+      modelGroup.current.add(device);
+      if (!reduceMotion && animation === ModelAnimationType.SpringUp) {
+        device.position.y = y - 1;
+        motion = animate(y - 1, y, {
+          type: 'spring',
+          delay: (300 * index + showDelay) / 1000,
+          stiffness: 60,
+          damping: 20,
+          mass: 1,
+          onUpdate: value => {
+            device.position.y = value;
+            renderFrame();
+          },
+        });
+      } else if (!reduceMotion && animation === ModelAnimationType.LaptopOpen) {
+        const frame = device.getObjectByName(MeshType.Frame);
+        frame.rotation.x = MathUtils.degToRad(90);
+        motion = animate(frame.rotation.x, 0, {
+          type: 'spring',
+          delay: (300 * index + showDelay + 300) / 1000,
+          stiffness: 80,
+          damping: 20,
+          onUpdate: value => {
+            frame.rotation.x = value;
+            renderFrame();
+          },
+        });
       }
-
-      // Simple slide up animation
-      if (model.animation === ModelAnimationType.SpringUp) {
-        playAnimation = () => {
-          const startPosition = new Vector3(
-            targetPosition.x,
-            targetPosition.y - 1,
-            targetPosition.z
-          );
-
-          gltf.scene.position.set(...startPosition.toArray());
-
-          animate(startPosition.y, targetPosition.y, {
-            type: 'spring',
-            delay: (300 * index + showDelay) / 1000,
-            stiffness: 60,
-            damping: 20,
-            mass: 1,
-            restSpeed: 0.0001,
-            restDelta: 0.0001,
-            onUpdate: value => {
-              gltf.scene.position.y = value;
-              renderFrame();
-            },
-          });
-        };
-      }
-
-      // Swing the laptop lid open
-      if (model.animation === ModelAnimationType.LaptopOpen) {
-        playAnimation = () => {
-          const frameNode = gltf.scene.children.find(
-            node => node.name === MeshType.Frame
-          );
-          const startRotation = new Vector3(MathUtils.degToRad(90), 0, 0);
-          const endRotation = new Vector3(0, 0, 0);
-
-          gltf.scene.position.set(...targetPosition.toArray());
-          frameNode.rotation.set(...startRotation.toArray());
-
-          return animate(startRotation.x, endRotation.x, {
-            type: 'spring',
-            delay: (300 * index + showDelay + 300) / 1000,
-            stiffness: 80,
-            damping: 20,
-            restSpeed: 0.0001,
-            restDelta: 0.0001,
-            onUpdate: value => {
-              frameNode.rotation.x = value;
-              renderFrame();
-            },
-          });
-        };
-      }
-
-      return { loadFullResTexture, playAnimation };
-    };
-
-    setLoadDevice({ start: load });
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    if (!loadDevice || !show) return;
-    let animation;
-
-    const onModelLoad = async () => {
-      const { loadFullResTexture, playAnimation } = await loadDevice.start();
-
+      renderFrame();
       setLoaded(true);
       onLoad?.();
+    }
 
-      if (!reduceMotion) {
-        animation = playAnimation();
-      }
-
-      await loadFullResTexture();
-
-      if (reduceMotion) {
-        renderFrame();
-      }
-    };
-
-    startTransition(() => {
-      onModelLoad();
+    load().catch(() => {
+      if (!cancelled) setWebglFailed(true);
     });
 
     return () => {
-      animation?.stop();
+      cancelled = true;
+      motion?.stop();
+      if (device) {
+        device.removeFromParent();
+        cleanScene(device);
+      }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loadDevice, show]);
+  }, [
+    animation,
+    index,
+    modelGroup,
+    onLoad,
+    reduceMotion,
+    renderFrame,
+    renderer,
+    setLoaded,
+    setWebglFailed,
+    show,
+    showDelay,
+    texture.sizes,
+    texture.src,
+    texture.srcSet,
+    url,
+    x,
+    y,
+    z,
+  ]);
+
+  return null;
 };
 
 export default Model;

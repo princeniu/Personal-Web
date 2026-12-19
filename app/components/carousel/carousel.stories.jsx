@@ -9,7 +9,7 @@ export const Images = () => (
   <StoryContainer>
     <Carousel
       style={{ maxWidth: 800, width: '100%' }}
-      placeholder="/site-preview.png"
+      label="Portfolio previews"
       images={[
         {
           src: '/site-preview.png',

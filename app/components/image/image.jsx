@@ -93,7 +93,7 @@ const ImageElements = ({
 
   useEffect(() => {
     // Images may finish loading between the server response and hydration.
-    if (imageRef.current?.complete && imageRef.current.naturalWidth > 0) onLoad();
+    if (imageRef.current?.complete) onLoad();
   }, [onLoad, src, srcSet]);
 
   // Defer video loading until the element is actually in the viewport so
@@ -205,6 +205,7 @@ const ImageElements = ({
           data-loaded={loaded}
           data-cover={cover}
           onLoad={onLoad}
+          onError={onLoad}
           ref={imageRef}
           decoding="async"
           loading={loading}

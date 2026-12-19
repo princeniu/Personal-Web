@@ -179,3 +179,36 @@ test('pending contact fields protect the submitted text and become editable on r
     assert.match(render(false), /Unsent text/);
   }
 });
+
+test('the gallery exposes native images and links even before scripts run', () => {
+  let hydrated = false;
+  const { Carousel } = loadModule('app/components/carousel/carousel.jsx', {
+    '@remix-run/react': { useLocation: () => ({ pathname: '/projects/example' }) },
+    '~/hooks/useHydrated': { useHydrated: () => hydrated },
+    '~/i18n/route': { getLocaleFromPathname: () => 'en' },
+    '~/i18n/ui': {
+      getUiStrings: () => ({
+        previousSlide: 'Previous', nextSlide: 'Next', jumpToSlide: n => 'Slide ' + n,
+      }),
+    },
+  });
+  const render = () => renderToStaticMarkup(React.createElement(Carousel, {
+    label: 'Booking',
+    width: 428,
+    height: 1000,
+    images: [
+      { src: '/list.jpg', alt: 'Restaurant list' },
+      { src: '/detail.jpg', alt: 'Party size' },
+    ],
+  }));
+  const basic = render();
+  assert.match(basic, /<img[^>]+alt="Restaurant list"/);
+  assert.match(basic, /<a href="\/detail.jpg" aria-label="Party size">2<\/a>/);
+  assert.doesNotMatch(basic, /<button|<canvas/);
+  hydrated = true;
+  const enhanced = render();
+  assert.match(enhanced, /Slide 1 of 2. Restaurant list/);
+  assert.match(enhanced, /aria-label="Next"/);
+  assert.match(enhanced, /aria-label="Slide 1" aria-pressed="true"/);
+  assert.match(enhanced, /aria-label="Slide 2" aria-pressed="false"/);
+});
