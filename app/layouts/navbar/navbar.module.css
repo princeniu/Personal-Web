@@ -20,7 +20,21 @@
     }
 
     @media (--mediaMobile), (--mediaMobileLS) {
+      --spaceOuter: 16px;
+      top: var(--spaceOuter);
+      left: var(--spaceOuter);
       bottom: auto;
+
+      &::before {
+        content: '';
+        position: fixed;
+        z-index: -1;
+        inset: 0 0 auto;
+        height: 70px;
+        pointer-events: none;
+        background: color-mix(in srgb, var(--background) 92%, transparent);
+        backdrop-filter: blur(12px);
+      }
     }
   }
 
@@ -41,10 +55,72 @@
     justify-content: space-between;
     align-items: center;
     flex: 1 1 auto;
-    max-width: var(--space2XL);
+    /* Keep the last links reachable when larger type outgrows a fixed rail. */
+    min-height: 0;
+    width: calc(var(--space2XL) + var(--spaceL));
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding-block: var(--spaceXS);
+
+    & > * {
+      flex: none;
+    }
+
+    @media (max-height: 820px) {
+      padding-block: 0;
+
+      & .navLink {
+        padding-inline: var(--spaceS);
+      }
+
+      & .navActions {
+        margin-top: var(--spaceXS);
+        padding-top: var(--spaceS);
+      }
+    }
 
     @media (--mediaMobile), (--mediaMobileLS) {
       display: none;
+    }
+  }
+
+  .basicMenu {
+    display: none;
+    position: fixed;
+    top: var(--spaceOuter);
+    right: var(--spaceOuter);
+    background: var(--background);
+
+    @media (--mediaMobile), (--mediaMobileLS) {
+      display: block;
+    }
+
+    & summary {
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      margin-left: auto;
+      width: 44px;
+      height: 44px;
+      color: var(--textTitle);
+    }
+
+    & summary::-webkit-details-marker {
+      display: none;
+    }
+
+    & nav {
+      max-height: 72svh;
+      overflow: auto;
+      padding: var(--spaceS) var(--spaceXL);
+      border: 1px solid color-mix(in lab, var(--text) 24%, transparent);
+    }
+
+    & a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--textBody);
     }
   }
 
@@ -86,7 +162,8 @@
       position: absolute;
       inset-inline-start: var(--spaceS);
       inset-inline-end: var(--spaceS);
-      block-size: 4px;
+      inset-block-end: 5px;
+      block-size: 3px;
       background: var(--accent);
       transform: scaleY(0) translateZ(0);
       transform-origin: bottom;

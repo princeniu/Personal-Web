@@ -4,7 +4,8 @@ import { useTheme } from '~/components/theme-provider';
 import { tokens } from '~/components/theme-provider/theme';
 import { Transition } from '~/components/transition';
 import { useScrollToHash, useWindowSize } from '~/hooks';
-import { Link as RouterLink, useLocation } from '@remix-run/react';
+import { useHydrated } from '~/hooks/useHydrated';
+import { Link as RouterLink, useLocation, useMatches } from '@remix-run/react';
 import { useEffect, useRef, useState } from 'react';
 import { getLocaleFromPathname, localizePath, stripLocaleFromPathname } from '~/i18n/route';
 import { localeLabels, supportedLocales } from '~/i18n/locales';
@@ -28,6 +29,14 @@ export const Navbar = () => {
   const displayRole = isZh ? 'Designer-Builder' : config.role;
   const basePathname = stripLocaleFromPathname(location.pathname);
   const localizedCurrentPath = `${basePathname}${location.hash}`;
+  const hydrated = useHydrated();
+  const matches = useMatches();
+  const project = matches.at(-1)?.data?.project;
+  const category = new URLSearchParams(location.search).get('category');
+  const filter = project?.indexLayout && project.categories.some(item => item.id === category)
+    ? `?category=${encodeURIComponent(category)}`
+    : '';
+  const languagePath = `${basePathname}${filter}${hydrated ? location.hash : ''}`;
   const windowSize = useWindowSize();
   const headerRef = useRef();
   const menuToggleRef = useRef();
@@ -102,7 +111,7 @@ export const Navbar = () => {
     };
 
     // Currently only the light theme has dark full-width elements
-    if (theme === 'light') {
+    if (theme === 'light' && !isMobile) {
       navItemMeasurements = Array.from(navItems).map(item => {
         const rect = item.getBoundingClientRect();
 
@@ -121,7 +130,7 @@ export const Navbar = () => {
       document.removeEventListener('scroll', handleInversion);
       resetNavTheme();
     };
-  }, [theme, windowSize, location.key]);
+  }, [theme, windowSize, location.key, isMobile]);
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -252,12 +261,26 @@ export const Navbar = () => {
       >
         <Monogram highlight />
       </RouterLink>
-      <NavToggle
-        onClick={() => setMenuOpen(!menuOpen)}
-        menuOpen={menuOpen}
-        data-hidden={menuOpen}
-        ref={menuToggleRef}
-      />
+      {hydrated ? (
+        <NavToggle
+          onClick={() => setMenuOpen(!menuOpen)}
+          menuOpen={menuOpen}
+          data-hidden={menuOpen}
+          ref={menuToggleRef}
+        />
+      ) : (
+        <details className={styles.basicMenu}>
+          <summary aria-label={getUiStrings(locale).menu}><Icon icon="menu" /></summary>
+          <nav aria-label={getUiStrings(locale).menu}>
+            {navLinks.map(({ label, zhLabel, pathname }) => (
+              <a key={pathname} href={localizePath(pathname, locale)}>
+                {isZh ? zhLabel : label}
+              </a>
+            ))}
+            <LanguageToggle currentLocale={locale} pathname={languagePath} />
+          </nav>
+        </details>
+      )}
       <nav className={styles.nav}>
         <div className={styles.navList} data-locale={locale}>
           {navLinks.map(({ label, zhLabel, pathname }) => {
@@ -284,7 +307,7 @@ export const Navbar = () => {
           <LanguageToggle
             className={styles.languageToggle}
             currentLocale={locale}
-            pathname={localizedCurrentPath}
+            pathname={languagePath}
           />
         </div>
         <NavbarIcons desktop />
@@ -334,7 +357,7 @@ export const Navbar = () => {
                 <LanguageToggle
                   className={styles.mobileLanguageToggle}
                   currentLocale={locale}
-                  pathname={localizedCurrentPath}
+                  pathname={languagePath}
                   onClick={() => setMenuOpen(false)}
                 />
               </div>
@@ -344,7 +367,7 @@ export const Navbar = () => {
           </div>
         )}
       </Transition>
-      {!isMobile && <ThemeToggle data-navbar-item />}
+      {hydrated && !isMobile && <ThemeToggle data-navbar-item />}
     </header>
   );
 };

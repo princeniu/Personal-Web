@@ -83,6 +83,12 @@ export const loader = async ({ request, context }) => {
   );
 };
 
+// Initial document navigations may share the router's "default" key.
+// Keep a saved position for one case from overriding another case's hash.
+function scrollKey({ key, pathname, hash }) {
+  return key === 'default' ? pathname + hash : key;
+}
+
 export default function App() {
   let { canonicalUrl, locale, alternateLinks, theme } = useLoaderData();
   const fetcher = useFetcher();
@@ -155,7 +161,7 @@ export default function App() {
             <Outlet />
           </main>
         </ThemeProvider>
-        <ScrollRestoration />
+        <ScrollRestoration getKey={scrollKey} />
         <Scripts />
       </body>
     </html>
@@ -178,7 +184,7 @@ export function ErrorBoundary() {
       </head>
       <body data-theme="dark">
         <Error error={error} />
-        <ScrollRestoration />
+        <ScrollRestoration getKey={scrollKey} />
         <Scripts />
       </body>
     </html>
