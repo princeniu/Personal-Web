@@ -1,4 +1,9 @@
 @layer layout {
+  @keyframes headerBackdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
   .navbar {
     --headerNavFontSize: calc((16 / 16) * 1rem);
 
@@ -34,6 +39,15 @@
         pointer-events: none;
         background: color-mix(in srgb, var(--background) 92%, transparent);
         backdrop-filter: blur(12px);
+      }
+
+      /* Let the homepage animation reach the top edge until the page scrolls. */
+      @supports (animation-timeline: scroll()) {
+        :global(body:has(#intro)) &::before {
+          animation: headerBackdrop linear both;
+          animation-timeline: scroll(root);
+          animation-range: 0px 48px;
+        }
       }
     }
   }

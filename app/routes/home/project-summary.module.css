@@ -6,7 +6,7 @@
   grid-template-columns: minmax(0, 1fr) 46%;
   gap: clamp(32px, 5vw, 86px);
   align-items: center;
-  padding-block: var(--space2XL) var(--space3XL);
+  padding-block: clamp(var(--space3XL), 10svh, var(--space4XL));
   border-top: 1px solid var(--workRule);
 
   &::before {
@@ -30,19 +30,12 @@
   @media (max-width: 880px) {
     &, &[data-reverse='true'] {
       grid-template-columns: 100%;
-      gap: var(--spaceL);
-      padding-block: var(--spaceXL) var(--space2XL);
+      gap: var(--spaceXL);
+      padding-block: var(--space2XL) var(--space3XL);
 
       & .visual {
         grid-area: auto;
       }
-    }
-  }
-
-  @media (--mediaMobile) {
-    &, &[data-reverse='true'] {
-      gap: var(--spaceM);
-      padding-block: var(--spaceL) var(--spaceXL);
     }
   }
 }
@@ -80,12 +73,12 @@
 
   @media (--mediaMobile) {
     & h2 {
-      margin-block: var(--spaceS);
+      margin-block: var(--spaceM);
     }
 
     & a {
       height: 46px;
-      margin-top: var(--spaceM);
+      margin-top: var(--spaceL);
     }
   }
 }
