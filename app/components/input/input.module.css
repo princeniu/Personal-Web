@@ -94,7 +94,15 @@
     }
   }
 
+  @keyframes showError {
+    from { opacity: 0; transform: translateY(calc(-1 * var(--spaceS))); }
+  }
+
   .errorMessage {
+    @media (--mediaUseMotion) {
+      animation: showError var(--durationM) var(--bezierFastoutSlowin);
+    }
+
     display: grid;
     grid-template-columns: auto 1fr;
     align-items: center;

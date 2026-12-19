@@ -1,5 +1,5 @@
 import { useLocation } from '@remix-run/react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useHydrated } from '~/hooks/useHydrated';
 import { getLocaleFromPathname } from '~/i18n/route';
 import { getUiStrings } from '~/i18n/ui';
@@ -15,6 +15,52 @@ export function Carousel({ width, height, images, renderAction, style, label }) 
   const [index, setIndex] = useState(0);
   const strip = useRef();
   const drag = useRef();
+  const canvas = useRef();
+  const effect = useRef();
+
+  useEffect(() => {
+    if (!hydrated || !window.IntersectionObserver || navigator.connection?.saveData)
+      return;
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const node = strip.current;
+    let near = false;
+    let active = true;
+    function update() {
+      if (!near || !motion.matches) {
+        effect.current?.dispose();
+        effect.current = undefined;
+        return;
+      }
+      import('./liquid')
+        .then(({ createLiquid }) => {
+          if (active && near && motion.matches && !effect.current) {
+            effect.current = createLiquid(canvas.current, node);
+            // A wrap or an End key can target a slide outside the browser's
+            // lazy loading range. Only prepare this gallery as it approaches.
+            if (effect.current) {
+              for (const image of node.children) image.loading = 'eager';
+            }
+          }
+        })
+        .catch(() => {}); // Native scroll and controls are always available.
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        near = entry.isIntersecting;
+        update();
+      },
+      { rootMargin: '280px' }
+    );
+    observer.observe(node);
+    motion.addEventListener('change', update);
+    return () => {
+      active = false;
+      observer.disconnect();
+      motion.removeEventListener('change', update);
+      effect.current?.dispose();
+      effect.current = undefined;
+    };
+  }, [hydrated]);
   const total = images.length;
   const count =
     locale === 'zh'
@@ -23,11 +69,20 @@ export function Carousel({ width, height, images, renderAction, style, label }) 
 
   function go(next) {
     const target = (next + total) % total;
-    strip.current.scrollTo({ left: target * strip.current.clientWidth });
+    const node = strip.current;
+    const width = node.getBoundingClientRect().width;
+    const atRest = Math.abs(node.scrollLeft - index * width) < 1;
+    const liquid = atRest && effect.current?.jump(index, target, Math.sign(next - index));
+    // No intermediate slide should be announced during a direct jump.
+    const direct = liquid || Math.abs(target - index) > 1;
+    if (direct) setIndex(target);
+    node.scrollTo({ left: target * width, behavior: direct ? 'instant' : 'auto' });
   }
 
   function onScroll({ currentTarget }) {
-    const { scrollLeft, clientWidth } = currentTarget;
+    const { scrollLeft } = currentTarget;
+    const clientWidth = currentTarget.getBoundingClientRect().width;
+    if (clientWidth) effect.current?.scroll(scrollLeft / clientWidth);
     if (clientWidth && !drag.current) {
       setIndex(Math.max(0, Math.min(total - 1, Math.round(scrollLeft / clientWidth))));
     }
@@ -43,6 +98,7 @@ export function Carousel({ width, height, images, renderAction, style, label }) 
 
   // Leave touch and trackpads to the browser. A mouse can still drag the image.
   function startDrag(event) {
+    effect.current?.stop();
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
     const node = event.currentTarget;
     node.setPointerCapture(event.pointerId);
@@ -71,41 +127,44 @@ export function Carousel({ width, height, images, renderAction, style, label }) 
       aria-label={label}
       aria-roledescription={locale === 'zh' ? '轮播图' : 'carousel'}
     >
-      <div
-        className={styles.strip}
-        style={{ aspectRatio: `${width} / ${height}` }}
-        ref={strip}
-        role={hydrated ? 'img' : 'group'}
-        aria-label={hydrated ? `${count} ${images[index].alt}` : label}
-        aria-live="polite"
-        aria-atomic
-        data-enhanced={hydrated}
-        onScroll={onScroll}
-        onPointerDown={startDrag}
-        onPointerMove={event => {
-          if (drag.current) {
-            event.currentTarget.scrollLeft =
-              drag.current.scroll + drag.current.x - event.clientX;
-          }
-        }}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
-        onLostPointerCapture={endDrag}
-      >
-        {images.map((image, i) => (
-          <img
-            key={image.src ?? i}
-            src={image.src}
-            srcSet={image.srcSet}
-            sizes={image.sizes}
-            width={image.width}
-            height={image.height}
-            alt={image.alt}
-            loading="lazy"
-            decoding="async"
-            draggable="false"
-          />
-        ))}
+      <div className={styles.stage}>
+        <div
+          className={styles.strip}
+          style={{ aspectRatio: `${width} / ${height}` }}
+          ref={strip}
+          role={hydrated ? 'img' : 'group'}
+          aria-label={hydrated ? `${count} ${images[index].alt}` : label}
+          aria-live="polite"
+          aria-atomic
+          data-enhanced={hydrated}
+          onScroll={onScroll}
+          onPointerDown={startDrag}
+          onPointerMove={event => {
+            if (drag.current) {
+              event.currentTarget.scrollLeft =
+                drag.current.scroll + drag.current.x - event.clientX;
+            }
+          }}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onLostPointerCapture={endDrag}
+        >
+          {images.map((image, i) => (
+            <img
+              key={image.src ?? i}
+              src={image.src}
+              srcSet={image.srcSet}
+              sizes={image.sizes}
+              width={image.width}
+              height={image.height}
+              alt={image.alt}
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            />
+          ))}
+        </div>
+        {hydrated && <canvas className={styles.liquid} ref={canvas} aria-hidden />}
       </div>
       {hydrated && (
         <div className={styles.nav}>
@@ -116,7 +175,7 @@ export function Carousel({ width, height, images, renderAction, style, label }) 
             aria-label={ui.previousSlide}
             onClick={() => go(index - 1)}
           >
-            <span aria-hidden>←</span>
+            <ArrowLeft />
           </button>
           {images.map((image, i) => (
             <button
@@ -136,7 +195,7 @@ export function Carousel({ width, height, images, renderAction, style, label }) 
             aria-label={ui.nextSlide}
             onClick={() => go(index + 1)}
           >
-            <span aria-hidden>→</span>
+            <ArrowRight />
           </button>
         </div>
       )}
@@ -154,5 +213,21 @@ export function Carousel({ width, height, images, renderAction, style, label }) 
         <div className={styles.action}>{hydrated && renderAction(index)}</div>
       )}
     </div>
+  );
+}
+
+function ArrowLeft() {
+  return (
+    <svg aria-hidden fill="currentColor" width="18" height="42" viewBox="0 0 18 42">
+      <path d="M18.03 1.375L16.47.125-.031 20.75l16.5 20.625 1.562-1.25L2.53 20.75z" />
+    </svg>
+  );
+}
+
+function ArrowRight() {
+  return (
+    <svg aria-hidden fill="currentColor" width="18" height="42" viewBox="0 0 18 42">
+      <path d="M-.03 1.375L1.53.125l16.5 20.625-16.5 20.625-1.562-1.25 15.5-19.375z" />
+    </svg>
   );
 }

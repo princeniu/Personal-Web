@@ -38,3 +38,24 @@
   font-size: var(--fontSizeBodyS);
   line-height: var(--lineHeightBody);
 }
+
+@media (--mediaUseMotion) {
+  .frame[data-reveal='true']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .frame[data-reveal='true']::before:global {
+    animation: reveal 1.8s var(--bezierFastoutSlowin) 300ms;
+  }
+
+  a:focus-visible .frame[data-reveal='true']::before {
+    display: none;
+  }
+}

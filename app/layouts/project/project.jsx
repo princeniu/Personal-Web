@@ -13,6 +13,7 @@ import styles from './project.module.css';
 export function ProjectHeader({
   title,
   description,
+  titleAction,
   linkLabel = 'Visit website',
   url,
   roles,
@@ -23,15 +24,18 @@ export function ProjectHeader({
     <Section className={classes(styles.header, className)} as="section">
       <div className={styles.headerContent}>
         <div className={styles.details}>
-          <Heading className={styles.title} level={2} as="h1">
+          <Heading className={styles.title} data-entrance="title" level={2} as="h1">
             {title}
+            {titleAction}
           </Heading>
-          <Text className={styles.description} size="xl" as="p">
+          <Text className={styles.description} data-entrance="summary" size="xl" as="p">
             {description}
           </Text>
           {!!facts?.length && !!roles?.length && (
-            <ul className={styles.rolesInline}>
-              {roles.map(role => <li key={role}>{role}</li>)}
+            <ul className={styles.rolesInline} data-entrance="roles">
+              {roles.map(role => (
+                <li key={role}>{role}</li>
+              ))}
             </ul>
           )}
           {!!url && (
@@ -39,6 +43,7 @@ export function ProjectHeader({
               secondary
               iconHoverShift
               className={styles.linkButton}
+              data-entrance="actions"
               icon="chevron-right"
               href={url}
             >
@@ -48,8 +53,12 @@ export function ProjectHeader({
         </div>
         {!!facts?.length && (
           <dl className={styles.facts}>
-            {facts.map(fact => (
-              <div key={fact.label}>
+            {facts.map((fact, index) => (
+              <div
+                key={fact.label}
+                data-entrance="item"
+                style={cssProps({ order: index })}
+              >
                 <dt>{fact.label}</dt>
                 <dd>{fact.value}</dd>
               </div>
@@ -58,8 +67,13 @@ export function ProjectHeader({
         )}
         {!facts?.length && !!roles?.length && (
           <ul className={styles.meta}>
-            {roles.map(role => (
-              <li className={styles.metaItem} key={role}>
+            {roles.map((role, index) => (
+              <li
+                className={styles.metaItem}
+                key={role}
+                data-entrance="item"
+                style={cssProps({ order: index })}
+              >
                 <Text secondary>{role}</Text>
               </li>
             ))}

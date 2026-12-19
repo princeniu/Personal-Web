@@ -101,6 +101,7 @@ export const trekassistProject = {
       anchor: 1,
       type: 'image',
       image: 'trekassistHomeAlert',
+      reveal: true,
       alt: 'TrekAssist 首页，包含天气警报和导航选项',
       heading: '关掉弹窗后，预警还在',
       body: ['首页弹窗关掉后，雷暴预警还留在四个主入口上方。右上角并排放着电池图标和设置齿轮。'],

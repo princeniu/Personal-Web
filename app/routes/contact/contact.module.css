@@ -26,7 +26,7 @@
 }
 
 .divider {
-  margin-block: var(--spaceXL) var(--space2XL);
+  margin-block: var(--space2XL) var(--space3XL);
 }
 
 .input + .input {
@@ -78,10 +78,12 @@
 }
 
 .button {
-  margin-top: var(--space2XL);
+  --buttonLoaderDelay: var(--durationL);
+  margin-top: calc(var(--spaceXL) * 2);
 }
 
 .complete {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   gap: var(--spaceL);
@@ -98,6 +100,7 @@
   color: var(--textTitle);
   background-color: color-mix(in lab, var(--error) 10%, transparent);
   border-inline-start: 3px solid var(--error);
+  clip-path: polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);
   scroll-margin-top: var(--space5XL);
 }
 
@@ -105,4 +108,50 @@
   flex: 0 0 auto;
   margin-right: var(--spaceS);
   color: var(--error);
+}
+
+@keyframes contactEnter {
+  from { opacity: 0; transform: translateY(var(--rise, var(--space3XL))); }
+}
+
+@keyframes contactExit {
+  to { opacity: 0; transform: translateY(calc(-1 * var(--space2XL))); }
+}
+
+@media (--mediaUseMotion) {
+  .title, .divider { --rise: var(--space5XL); }
+  .title { --delay: 360ms; }
+  .divider { --delay: 380ms; }
+  .input { --delay: 500ms; }
+  .input + .input { --delay: 600ms; }
+  .button { --delay: 700ms; }
+  .privacyNote { --delay: 900ms; --rise: 0px; }
+  .footer { --delay: var(--durationXL); --rise: 0px; }
+
+  .form > :is(.title, .divider, .input, .button, .privacyNote),
+  .footer, .complete > *, .formError {
+    animation: contactEnter var(--durationXL) var(--bezierFastoutSlowin) var(--delay, 0s) backwards;
+  }
+
+  .complete > p { --delay: var(--durationXS); }
+  .complete > a { --delay: var(--durationM); }
+  .formError { --rise: var(--spaceS); animation-duration: var(--durationM); }
+
+  .form[data-status='exiting'] {
+    pointer-events: none;
+    animation: contactExit 350ms var(--bezierFastoutSlowin) forwards;
+  }
+
+  .button[data-loading='true'] > svg {
+    transition: transform var(--bezierFastoutSlowin) var(--durationXL),
+      opacity var(--durationS) ease var(--durationS);
+    transform: translateX(var(--space5XL));
+    opacity: 0;
+  }
+
+  /* A field can be focused or autofilled before the entrance finishes. */
+  .form > :focus-within, .complete > a:focus-visible, .footer:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

@@ -41,10 +41,14 @@ export function CaseOpening({ project, locale, onJump }) {
         </nav>
         <div className={styles.spread}>
           <div>
-            <h1>{title}</h1>
-            <p className={styles.context}>{context}</p>
-            <p className={styles.description}>{description}</p>
-            <div className={styles.actions}>
+            <h1 data-entrance="title">{title}</h1>
+            <p className={styles.context} data-entrance="roles">
+              {context}
+            </p>
+            <p className={styles.description} data-entrance="summary">
+              {description}
+            </p>
+            <div className={styles.actions} data-entrance="actions">
               <a href={`#case-${slug}-${jump}`} onClick={onJump}>
                 {action} ↓
               </a>
@@ -57,7 +61,7 @@ export function CaseOpening({ project, locale, onJump }) {
           </div>
           <figure>
             <Inspector image={image} alt={alt} focus={opening.focus}>
-              <WorkImage image={image} crop={crop} alt={alt} eager />
+              <WorkImage reveal image={image} crop={crop} alt={alt} eager />
               <span className={styles.controls}>
                 <span className={styles.expand}>
                   {zh ? '查看原图' : 'View full image'} ↗

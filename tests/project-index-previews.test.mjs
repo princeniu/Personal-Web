@@ -45,3 +45,20 @@ test('Shengjian and Clipmori retain their complete existing cover images', () =>
     }
   }
 });
+
+test('paired previews lead with the decision and keep the related screen', () => {
+  for (const locale of ['en', 'zh']) {
+    const phone = getProjectIndexPreview('helmline', locale);
+    const park = getProjectIndexPreview('trekassist', locale);
+    assert.equal(phone.layout, 'pair');
+    assert.equal(park.layout, 'pair');
+    assert.deepEqual(phone.images.map(image => path.basename(image.src)), [
+      `helmline-screen-${locale}-03.webp`,
+      `helmline-screen-${locale}-01.webp`,
+    ]);
+    assert.deepEqual(park.images.map(image => path.basename(image.src)), [
+      'trekassist-settings.jpg',
+      'trekassist-map-mammoth.jpg',
+    ]);
+  }
+});

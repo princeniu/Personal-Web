@@ -115,6 +115,7 @@ export const porscheProject = {
       anchor: 1,
       type: 'image',
       image: 'porscheHome',
+      reveal: true,
       alt: 'Porsche Digital Interface home screen',
       heading: 'The home screen in full',
       body: [

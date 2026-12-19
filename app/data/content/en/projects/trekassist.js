@@ -108,6 +108,7 @@ export const trekassistProject = {
       anchor: 1,
       type: 'image',
       image: 'trekassistHomeAlert',
+      reveal: true,
       alt: 'TrekAssist home screen with weather alert and navigation options',
       heading: 'Where the warning stays visible',
       body: [

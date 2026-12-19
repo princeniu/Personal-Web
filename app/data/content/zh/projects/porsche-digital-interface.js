@@ -107,6 +107,7 @@ export const porscheProject = {
       anchor: 1,
       type: 'image',
       image: 'porscheHome',
+      reveal: true,
       alt: 'Porsche Digital Interface 主屏幕',
       heading: '完整的车机首页',
       body: ['司机可以从网格里选择下一项任务，常用控件单独放在左侧。'],

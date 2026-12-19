@@ -149,7 +149,9 @@
     height: var(--imageHeight);
     overflow: hidden;
     opacity: 0;
-    transition: opacity 2s ease;
+    @media (--mediaUseMotion) {
+      transition: opacity 2s ease;
+    }
     transform: translateZ(0);
     isolation: isolate;
 
@@ -452,4 +454,27 @@
   padding: 0;
   color: var(--textLight);
   font-size: var(--fontSizeBodyS);
+}
+
+/* Both case layouts share the original sequence. Only the keyframes hide
+   elements, so a skipped animation always leaves readable content. */
+@keyframes projectFadeSlide {
+  from { opacity: 0; transform: translate3d(0, var(--space3XL), 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (--mediaUseMotion) {
+  .project [data-entrance] {
+    animation: projectFadeSlide 1.4s var(--bezierFastoutSlowin) var(--entry, 300ms) backwards;
+  }
+
+  .project [data-entrance='roles'] { --entry: 350ms; }
+  .project [data-entrance='summary'] { --entry: 400ms; }
+  .project [data-entrance='actions'] { --entry: 500ms; }
+  .project [data-entrance='item'] { --entry: calc(600ms + var(--order) * 140ms); }
+
+  .project [data-entrance]:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

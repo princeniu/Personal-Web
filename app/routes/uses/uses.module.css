@@ -11,3 +11,27 @@
     margin-top: 0;
   }
 }
+
+.toggle {
+  display: inline-grid;
+  vertical-align: middle;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: var(--spaceS);
+  color: var(--textLight);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  &:hover, &:focus-visible { color: var(--primaryText); }
+}
+
+@media (--mediaUseMotion) {
+  .section:global {
+    animation: fade-in 1s ease 1s backwards;
+  }
+
+  .section:focus-within {
+    opacity: 1 !important;
+  }
+}

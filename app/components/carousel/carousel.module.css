@@ -87,3 +87,67 @@
     background: var(--primaryText);
   }
 }
+
+@layer components {
+  .carousel { position: relative; container-type: inline-size; }
+  .stage { position: relative; }
+  .liquid {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  @media (--mediaUseMotion) {
+    .liquid[data-active] { display: block; }
+    .stage:has(.liquid[data-active]) .strip { opacity: 0; }
+  }
+
+  .nav button:not(.dot) svg {
+    width: 12px;
+    height: 28px;
+    fill: currentColor;
+  }
+
+  .nav button:focus-visible {
+    outline: 2px solid var(--primaryText);
+    outline-offset: 1px;
+  }
+
+  /* Place the original clipped controls beside the slide. With narrow
+     galleries reserve the row below the picture for navigation. */
+  @media (--mediaUseMotion) {
+    .dot::after { transition: background var(--durationL) var(--bezierFastoutSlowin); }
+  }
+
+  @container (min-width: 620px) {
+    .nav button:not(.dot) {
+      position: absolute;
+      top: calc((100% - 44px - 44px - var(--spaceS)) / 2);
+      transform: translateY(-50%);
+      z-index: 1;
+      width: clamp(48px, 7cqw, 70px);
+      height: clamp(48px, 7cqw, 70px);
+      color: var(--white);
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: color-mix(in lab, var(--black) 48%, transparent);
+        clip-path: polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);
+        transition: background var(--durationM) var(--bezierFastoutSlowin);
+      }
+
+      &:hover::before, &:focus-visible::before {
+        background: color-mix(in lab, var(--black) 72%, transparent);
+      }
+
+      & svg { position: relative; width: 18px; height: 42px; }
+      &[data-prev] { left: var(--spaceM); }
+      &[data-next] { right: var(--spaceM); }
+    }
+  }
+}

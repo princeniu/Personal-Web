@@ -1,11 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from '@remix-run/react';
 import { Footer } from '~/components/footer';
 import { Carousel } from '~/components/carousel';
 import { Button } from '~/components/button';
 import { Image } from '~/components/image';
 import { Section } from '~/components/section';
-import { useScrollToHash } from '~/hooks';
+import { useReducedMotion } from 'framer-motion';
+import { useInViewport, useScrollToHash } from '~/hooks';
 import { localizePath } from '~/i18n/route';
 import { ThemeProvider } from '~/components/theme-provider';
 import {
@@ -154,6 +155,7 @@ const ProjectImageSection = ({ section }) => (
         image: section.image,
         alt: section.alt,
         focus: section.focus,
+        reveal: section.reveal,
         sizes: imageSizes,
       })}
     </ProjectSectionContent>
@@ -391,6 +393,44 @@ const ProjectOutcome = ({ section }) => {
   );
 };
 
+// The original E-Tongue walkthrough loops only while it is on screen.
+// Keep native controls and the poster even when autoplay is unavailable.
+const videoViewport = { threshold: 0.35 };
+function DemoVideo({ loop, ...props }) {
+  const video = useRef();
+  const reduced = useReducedMotion();
+  const visible = useInViewport(video, false, videoViewport, !!loop);
+  const automatic = !!loop && visible && !reduced && !navigator.connection?.saveData;
+  const pausedByUser = useRef(false);
+
+  useEffect(() => {
+    if (!loop) return;
+    const element = video.current;
+    if (!automatic) {
+      element.pause();
+    } else if (!pausedByUser.current) {
+      element.play()?.catch(() => {});
+    }
+  }, [automatic, loop]);
+
+  // All three demonstrations are silent and have adjacent written descriptions.
+  return (
+    // eslint-disable-next-line jsx-a11y/media-has-caption
+    <video
+      ref={video}
+      muted={loop}
+      loop={automatic}
+      onPause={() => {
+        if (automatic) pausedByUser.current = true;
+      }}
+      onPlay={() => {
+        pausedByUser.current = false;
+      }}
+      {...props}
+    />
+  );
+}
+
 const ProjectSectionRenderer = ({ section }) => {
   switch (section.type) {
     case 'video': {
@@ -402,9 +442,8 @@ const ProjectSectionRenderer = ({ section }) => {
           <ProjectSectionContent>
             {renderTextRow(section)}
             <figure className={styles.videoFigure}>
-              {/* These product demos have no spoken dialogue; adjacent captions describe their content. */}
-              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-              <video
+              <DemoVideo
+                loop={section.loop}
                 style={
                   section.image
                     ? { aspectRatio: section.image.width / section.image.height }
@@ -420,7 +459,7 @@ const ProjectSectionRenderer = ({ section }) => {
               >
                 <source src={src} type="video/mp4" />
                 <a href={src}>{section.heading}</a>
-              </video>
+              </DemoVideo>
               <figcaption id={captionId}>{section.caption}</figcaption>
             </figure>
           </ProjectSectionContent>
@@ -439,7 +478,6 @@ const ProjectSectionRenderer = ({ section }) => {
             <div className={isPortrait ? styles.portraitHero : undefined}>
               <Inspector image={section.image} alt={section.alt}>
                 <ProjectImage
-                  reveal={section.belowOpening}
                   raised
                   src={section.image.src}
                   srcSet={section.image.srcSet}
@@ -638,7 +676,7 @@ export const ProjectCase = ({ project, nextProjects = [], locale = 'en' }) => {
   return (
     <>
       <ProjectContainer className={styles.caseContainer}>
-        {!project.opening && project.background && (
+        {project.background && (
           <ProjectBackground
             src={project.background.src}
             srcSet={project.background.srcSet}

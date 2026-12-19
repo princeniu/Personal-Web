@@ -1,4 +1,7 @@
 import { Button } from '~/components/button';
+import { useReducedMotion } from 'framer-motion';
+import { DecoderText } from '~/components/decoder-text';
+import { Transition } from '~/components/transition';
 import { Divider } from '~/components/divider';
 import { contactContent as enContact } from '~/data/site-content';
 import { contactContent as zhContact } from '~/data/content/zh/site-content';
@@ -37,6 +40,7 @@ export const Contact = () => {
   const locale = getLocaleFromPathname(location.pathname);
   const content = locale === 'zh' ? zhContact : enContact;
   const hydrated = useHydrated();
+  const reduced = useReducedMotion();
   const formRef = useRef();
   const feedbackRef = useRef();
   const routeActionData = useActionData();
@@ -51,7 +55,8 @@ export const Contact = () => {
 
   useEffect(() => {
     if (!actionData || sending) return;
-    const invalid = formRef.current?.querySelector('[aria-invalid="true"]');
+    const invalid =
+      !actionData.success && formRef.current?.querySelector('[aria-invalid="true"]');
     (invalid || feedbackRef.current)?.focus();
   }, [actionData, sending]);
 
@@ -98,7 +103,7 @@ export const Contact = () => {
 
   return (
     <Section className={styles.contact}>
-      {actionData?.success ? (
+      {actionData?.success && (
         <div className={styles.complete} role="status" tabIndex={-1} ref={feedbackRef}>
           <Heading level={3} as="h1">
             {content.successTitle}
@@ -115,96 +120,105 @@ export const Contact = () => {
             {content.backLabel}
           </Button>
         </div>
-      ) : (
-        <Form
-          className={styles.form}
-          ref={formRef}
-          method="post"
-          noValidate={hydrated}
-          onSubmit={handleSubmit}
-          aria-busy={sending}
-        >
-          <Heading level={3} as="h1">
-            {content.title}
-          </Heading>
-          <Divider className={styles.divider} />
-          <Input
-            className={styles.botkiller}
-            autoComplete="off"
-            label="Name"
-            name="name"
-            maxLength={MAX_EMAIL_LENGTH}
-          />
-          <Input
-            required
-            className={styles.input}
-            autoComplete="email"
-            label={content.emailLabel}
-            type="email"
-          readOnly={sending}
-            name="email"
-            maxLength={MAX_EMAIL_LENGTH}
-            {...email}
-            error={
-              (email.error && content.errorEmailInvalid) ||
-              (email.value === actionData?.values?.email && errors?.email)
-            }
-          />
-          <Input
-            required
-            multiline
-            className={styles.input}
-            autoComplete="off"
-            label={content.messageLabel}
-          readOnly={sending}
-            name="message"
-            maxLength={MAX_MESSAGE_LENGTH}
-            {...message}
-            error={
-              (message.error && content.errorMessageRequired) ||
-              (message.value === actionData?.values?.message && errors?.message)
-            }
-          />
-          {errors?.form && (
-            <div
-              className={styles.formError}
-              ref={feedbackRef}
-              tabIndex={-1}
-              role="alert"
-            >
-              <Icon className={styles.formErrorIcon} icon="error" />
-              {errors.form}
-            </div>
-          )}
-          <Button
-            className={styles.button}
-            disabled={sending}
-            loading={sending}
-            loadingText={content.sendingLabel}
-            icon="send"
-            type="submit"
-          >
-            {content.sendLabel}
-          </Button>
-          <p className={styles.privacyNote}>{content.privacyNote}</p>
-          <div className={styles.directContact}>
-            <p>{content.directContactLabel}</p>
-            <div className={styles.directContactLinks}>
-              <a href={`mailto:${config.email}`}>
-                {content.emailLinkLabel}: {config.email}
-              </a>
-              <a
-                href={`https://www.linkedin.com/in/${config.linkedin}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {content.linkedinLinkLabel}
-              </a>
-            </div>
-          </div>
-        </Form>
       )}
-      <Footer />
+      <Transition unmount in={!actionData?.success} timeout={reduced ? 0 : 350}>
+        {({ status }) => (
+          <Form
+            data-status={status}
+            inert={status === 'exiting' ? '' : undefined}
+            className={styles.form}
+            ref={formRef}
+            method="post"
+            noValidate={hydrated}
+            onSubmit={handleSubmit}
+            aria-busy={sending}
+          >
+            <Heading className={styles.title} level={3} as="h1">
+              {hydrated && !reduced ? (
+                <DecoderText key={locale} text={content.title} delay={300} />
+              ) : (
+                content.title
+              )}
+            </Heading>
+            <Divider className={styles.divider} />
+            <Input
+              className={styles.botkiller}
+              autoComplete="off"
+              label="Name"
+              name="name"
+              maxLength={MAX_EMAIL_LENGTH}
+            />
+            <Input
+              required
+              className={styles.input}
+              autoComplete="email"
+              label={content.emailLabel}
+              type="email"
+              readOnly={sending}
+              name="email"
+              maxLength={MAX_EMAIL_LENGTH}
+              {...email}
+              error={
+                (email.error && content.errorEmailInvalid) ||
+                (email.value === actionData?.values?.email && errors?.email)
+              }
+            />
+            <Input
+              required
+              multiline
+              className={styles.input}
+              autoComplete="off"
+              label={content.messageLabel}
+              readOnly={sending}
+              name="message"
+              maxLength={MAX_MESSAGE_LENGTH}
+              {...message}
+              error={
+                (message.error && content.errorMessageRequired) ||
+                (message.value === actionData?.values?.message && errors?.message)
+              }
+            />
+            {errors?.form && (
+              <div
+                className={styles.formError}
+                ref={feedbackRef}
+                tabIndex={-1}
+                role="alert"
+              >
+                <Icon className={styles.formErrorIcon} icon="error" />
+                {errors.form}
+              </div>
+            )}
+            <Button
+              className={styles.button}
+              disabled={sending}
+              loading={sending}
+              loadingText={content.sendingLabel}
+              icon="send"
+              type="submit"
+            >
+              {content.sendLabel}
+            </Button>
+            <p className={styles.privacyNote}>{content.privacyNote}</p>
+            <div className={styles.directContact}>
+              <p>{content.directContactLabel}</p>
+              <div className={styles.directContactLinks}>
+                <a href={`mailto:${config.email}`}>
+                  {content.emailLinkLabel}: {config.email}
+                </a>
+                <a
+                  href={`https://www.linkedin.com/in/${config.linkedin}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {content.linkedinLinkLabel}
+                </a>
+              </div>
+            </div>
+          </Form>
+        )}
+      </Transition>
+      <Footer className={styles.footer} />
     </Section>
   );
 };

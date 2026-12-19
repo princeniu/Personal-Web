@@ -39,6 +39,7 @@ export const etongueProject = {
     {
       anchor: 7,
       type: 'video',
+      loop: true,
       image: 'etongueEarlyPrototype',
       heading: '早期原型演示',
       alt: '早期 E-Tongue 感官平台原型的视频演示',
