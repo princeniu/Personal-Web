@@ -46,56 +46,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://princeniu.com/projects/shengjian</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/projects/clipmori</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/projects/helmline</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/projects/sayit</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/projects/knowledgeos</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/projects/trekassist</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/projects/porsche-digital-interface</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/projects/posture-checker</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/projects/etongue-sensory-platform</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/projects/little-lemon</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://princeniu.com/projects/clipmori</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -147,56 +97,6 @@
   </url>
   <url>
     <loc>https://princeniu.com/zh/projects/all-work</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/zh/projects/shengjian</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/zh/projects/clipmori</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/zh/projects/helmline</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/zh/projects/sayit</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/zh/projects/knowledgeos</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/zh/projects/trekassist</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/zh/projects/porsche-digital-interface</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/zh/projects/posture-checker</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/zh/projects/etongue-sensory-platform</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://princeniu.com/zh/projects/little-lemon</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

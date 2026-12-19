@@ -1,6 +1,6 @@
 import { json, redirect } from '@remix-run/cloudflare';
 import { useLoaderData } from '@remix-run/react';
-import { baseMeta } from '~/utils/meta';
+import { baseMeta, projectMeta } from '~/utils/meta';
 import { getProjectPage } from '~/data/portfolio.server';
 import { ProjectCase } from './projects/project-case';
 import {
@@ -36,13 +36,7 @@ export const meta = ({ data, params }) => {
     });
   }
 
-  return baseMeta({
-    title: project.title,
-    description: project.description,
-    prefix: '项目',
-    path: `/zh/projects/${project.slug}`,
-    locale: 'zh',
-  });
+  return projectMeta(project, 'zh');
 };
 
 export default function ZhProjectRoute() {

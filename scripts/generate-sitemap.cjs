@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const config = require('../app/config.json');
+const { portfolioProjects } = require('../app/data/project-content.js');
 
 const SITE_URL = config.url;
 
@@ -14,28 +15,14 @@ const staticRoutes = [
 // Slugs intentionally excluded from the public sitemap.
 const SITEMAP_EXCLUDED_SLUGS = new Set();
 
-function readProjectSlugs() {
-  const projectsDir = path.resolve(__dirname, '../app/data/content/en/projects');
-  const slugs = [];
-  const files = fs.readdirSync(projectsDir).filter(f => f.endsWith('.js'));
-  const re = /['"]?\bslug\b['"]?\s*:\s*['"]([^'"]+)['"]/g;
-
-  for (const file of files) {
-    const content = fs.readFileSync(path.join(projectsDir, file), 'utf8');
-    let match;
-    while ((match = re.exec(content)) !== null) {
-      slugs.push(match[1]);
-    }
-  }
-  return slugs;
-}
-
 const localizeRoute = route => ({
   ...route,
   path: route.path === '/' ? '/zh' : `/zh${route.path}`,
 });
 
-const projectRoutes = readProjectSlugs()
+const projectRoutes = portfolioProjects
+  .map(project => project.slug)
+  .sort()
   .filter(slug => !SITEMAP_EXCLUDED_SLUGS.has(slug))
   .map(slug => ({
     path: `/projects/${slug}`,

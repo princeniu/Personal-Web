@@ -88,6 +88,13 @@ test('sitemap only publishes intended public project routes', () => {
   // Regenerate so the assertions exercise the generator, not a stale artifact
   execSync('node ./scripts/generate-sitemap.cjs', { stdio: 'pipe' });
   const sitemap = readFileSync('public/sitemap.xml', 'utf8');
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+  assert.equal(new Set(urls).size, urls.length, 'duplicate sitemap URLs');
+  for (const { slug } of portfolioProjects) {
+    for (const prefix of ['', '/zh']) {
+      assert.ok(urls.includes(`https://princeniu.com${prefix}/projects/${slug}`));
+    }
+  }
 
   assert.match(sitemap, /https:\/\/princeniu\.com\/projects\/all-work/);
   assert.match(sitemap, /https:\/\/princeniu\.com\/zh\/projects\/all-work/);
